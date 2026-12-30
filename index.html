@@ -333,6 +333,45 @@ nav::-webkit-scrollbar {
   color: var(--ivory);
   font-family: 'Cormorant Garamond', serif;
 }
+ #practice {
+  counter-reset: practice;
+}
+
+#practice h2 {
+  text-align: center;
+}
+
+#practice .panel {
+  counter-increment: practice;
+  background: #F5E6EA;
+  border: 1px solid #B98D9B;
+  box-shadow: inset 0 0 0 5px #F5E6EA,
+              inset 0 0 0 6px #B98D9B;
+  border-radius: 6px;
+  padding: 24px 16px;
+  margin-bottom: 14px;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  font-style: italic;
+  color: #90475D;
+}
+
+#practice .panel::before {
+  content: counter(practice, decimal-leading-zero);
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+#practice > p {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+}
 </style>
 </head>
 
