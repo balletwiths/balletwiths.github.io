@@ -542,16 +542,19 @@ nav::-webkit-scrollbar {
   text-align: center;
 }
 
-#barre h2 {
+#barre h2, #warmup > h2 {
   text-align: center;
 }
 
-#barre > p {
+#barre > p, #warmup > p {
+  text-align: center;
   font-size: 19px;
   line-height: 1.5;
 }
-
-#barre > button {
+#barre > button, #warmup > button {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
   background: var(--burgundy);
   color: var(--ivory);
   font-family: inherit;
