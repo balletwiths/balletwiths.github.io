@@ -282,7 +282,7 @@
 
     room.innerHTML = `
       <div class="dr-preview" id="dancerPreview">
-        Your dancer will appear here.
+        ${window.BalletDancerModel.draw(dancer)}
       </div>
       <div class="dr-group">
         <span class="dr-label">Dancer</span>
