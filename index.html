@@ -539,13 +539,31 @@ nav::-webkit-scrollbar {
 </nav>
 
 <script>
-function showPage(id) {
-  document.querySelectorAll('.page').forEach(function(page) {
+function showPage(id, updateUrl = true) {
+  const target = document.getElementById(id);
+
+  if (!target || !target.classList.contains('page')) {
+    id = 'home';
+  }
+
+  document.querySelectorAll('.page').forEach(page => {
     page.classList.remove('active');
   });
+
   document.getElementById(id).classList.add('active');
+
+  if (updateUrl && location.hash !== '#' + id) {
+    history.pushState(null, '', '#' + id);
+  }
+
   window.scrollTo(0, 0);
 }
+
+window.addEventListener('hashchange', () => {
+  showPage(location.hash.slice(1) || 'home', false);
+});
+
+showPage(location.hash.slice(1) || 'home', false);
 </script>
 
 <style>
