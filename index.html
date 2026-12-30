@@ -458,7 +458,7 @@ nav::-webkit-scrollbar {
 </section>
 <section id="practice" class="page">
   <h2>Guided Practice</h2>
-  <div class="panel">Warm-up</div>
+<button type="button" class="panel" onclick="showPage('warmup')" style="display:block;width:100%;cursor:pointer;">Warm-up</button>
   <div class="panel">Barre</div>
   <div class="panel">Centre</div>
   <div class="panel">Adagio</div>
@@ -468,7 +468,38 @@ nav::-webkit-scrollbar {
   <div class="panel">Post-class stretching</div>
   <p>Guided lessons coming soon.</p>
 </section>
+<section id="warmup" class="page">
+  <h2>Warm-up</h2>
 
+  <button type="button" onclick="showPage('practice')">
+    ← Guided Practice
+  </button>
+
+  <p>Prepare your body for the art of ballet.</p>
+
+  <div class="panel">
+    <h3>Choose your level</h3>
+
+    <label for="warmupLevel">Difficulty</label>
+    <select id="warmupLevel">
+      <option>Absolute Beginner</option>
+      <option>Beginner</option>
+      <option>Beginner / Intermediate</option>
+      <option>Intermediate</option>
+      <option>Advanced</option>
+    </select>
+
+    <h3>Duration</h3>
+
+    <label for="warmupDuration">Practice duration</label>
+    <select id="warmupDuration">
+      <option>5 minutes</option>
+      <option>10 minutes</option>
+      <option>15 minutes</option>
+      <option>20 minutes</option>
+    </select>
+  </div>
+</section>
 <section id="atelier" class="page">
   <h2>The Combination Atelier</h2>
   <div class="panel">
