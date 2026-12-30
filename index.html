@@ -958,7 +958,7 @@ render();
 renderSaved();
 })();
 </script>
- <script>
+<script type="text/plain">
 (function () {
   const page = document.getElementById('warmup');
   const duration = document.getElementById('warmupDuration');
@@ -1079,5 +1079,376 @@ renderSaved();
   display();
 })();
  </script>
+
+ <script>
+(function () {
+  const get = id => document.getElementById(id);
+  const page = get('warmup');
+  const duration = get('warmupDuration');
+  const exercises = get('warmupExercises');
+
+  const settings = document.createElement('div');
+
+  settings.innerHTML = `
+    <h3>Resting breaks</h3>
+    <label for="warmupRest">Rest between exercises</label>
+    <select id="warmupRest">
+      ${Array.from({length: 13}, (_, i) =>
+        '<option value="' + i * 5 + '">' +
+        (i === 0 ? 'No resting breaks' : i * 5 + ' seconds') +
+        '</option>'
+      ).join('')}
+    </select>
+
+    <h3>Sound preferences</h3>
+    <label style="display:flex;align-items:center;gap:12px">
+      <input id="warmupSound" type="checkbox" checked
+        style="accent-color:#90475D">
+      Audible countdown and chimes
+    </label>
+
+    <p id="warmupEstimate"></p>
+  `;
+
+  exercises.after(settings);
+
+  const panel = document.createElement('div');
+  panel.className = 'panel';
+  panel.style.textAlign = 'center';
+
+  panel.innerHTML = `
+    <h3>Your warm-up session</h3>
+
+    <p id="warmupCurrent">Ready to begin?</p>
+
+    <p id="warmupPhase">Exercise time remaining</p>
+
+    <div id="warmupClock"
+      style="font-size:48px;color:#90475D;font-variant-numeric:lining-nums tabular-nums">
+      00:00
+    </div>
+
+    <div style="background:#D8BEC6;height:6px;border-radius:10px;margin:18px 0;overflow:hidden">
+      <div id="warmupBar"
+        style="background:#90475D;height:100%;width:0%">
+      </div>
+    </div>
+
+    <p id="warmupProgress"></p>
+
+    <hr style="border:0;border-top:1px solid #D8BEC6">
+
+    <p>Total session remaining</p>
+
+    <div id="warmupTotal"
+      style="font-size:30px;color:#90475D;font-variant-numeric:lining-nums tabular-nums">
+      00:00
+    </div>
+
+    <p id="warmupNext"></p>
+
+    <button type="button" id="warmupStart">
+      Start warm-up
+    </button>
+    <button type="button" id="warmupPause" disabled>
+      Pause
+    </button>
+    <button type="button" id="warmupReset">
+      Reset
+    </button>
+  `;
+
+  page.appendChild(panel);
+
+  const rest = get('warmupRest');
+  const sound = get('warmupSound');
+  const start = get('warmupStart');
+  const pause = get('warmupPause');
+  const reset = get('warmupReset');
+
+  let audio = null;
+  let timer = null;
+  let stages = [];
+  let index = 0;
+  let remaining = 0;
+  let deadline = 0;
+  let lastSecond = -1;
+  let active = false;
+  let paused = false;
+
+  function format(seconds) {
+    seconds = Math.max(0, Math.ceil(seconds));
+    return String(Math.floor(seconds / 60)).padStart(2, '0')
+      + ':' +
+      String(seconds % 60).padStart(2, '0');
+  }
+
+  function selected() {
+    return Array.from(
+      exercises.querySelectorAll('input:checked')
+    ).map(input => input.closest('label').textContent.trim());
+  }
+
+  function unlockAudio() {
+    if (!sound.checked) return;
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!audio && Audio) audio = new Audio();
+      if (audio) audio.resume().catch(() => {});
+    } catch (error) {}
+  }
+
+  function beep(frequency, delay, length) {
+    if (!sound.checked || !audio ||
+        audio.state !== 'running') return;
+
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+    const time = audio.currentTime + delay;
+
+    oscillator.type = 'sine';
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(0.001, time);
+    gain.gain.exponentialRampToValueAtTime(0.12, time + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + length);
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+
+    oscillator.start(time);
+    oscillator.stop(time + length);
+  }
+
+  function chime() {
+    beep(660, 0, 0.2);
+    beep(880, 0.22, 0.3);
+  }
+
+  function finishSound() {
+    beep(523, 0, 0.3);
+    beep(659, 0.3, 0.3);
+    beep(784, 0.6, 0.6);
+  }
+
+  function estimate() {
+    const count = selected().length;
+    const exerciseTime = count ? parseInt(duration.value) * 60 : 0;
+    const restTime = Math.max(0, count - 1) * Number(rest.value);
+
+    get('warmupEstimate').textContent =
+      'Total session duration: ' + format(exerciseTime + restTime);
+
+    if (!active) {
+      get('warmupTotal').textContent =
+        format(exerciseTime + restTime);
+      get('warmupClock').textContent =
+        format(count ? Math.ceil(exerciseTime / count) : 0);
+    }
+  }
+
+  function lockSettings(locked) {
+    duration.disabled = locked;
+    rest.disabled = locked;
+    get('warmupLevel').disabled = locked;
+
+    exercises.querySelectorAll('input').forEach(input => {
+      input.disabled = locked;
+    });
+  }
+
+  function display() {
+    const stage = stages[index];
+    if (!stage) return;
+
+    get('warmupCurrent').textContent = stage.name;
+
+    get('warmupPhase').textContent = stage.rest
+      ? 'Rest time remaining'
+      : 'Exercise time remaining';
+
+    get('warmupClock').textContent = format(remaining);
+
+    get('warmupProgress').textContent = stage.rest
+      ? 'Rest & prepare'
+      : 'Exercise ' + stage.number + ' of ' + stage.count;
+
+    const future = stages.slice(index + 1)
+      .reduce((sum, item) => sum + item.seconds, 0);
+
+    get('warmupTotal').textContent =
+      format(remaining + future);
+
+    get('warmupBar').style.width =
+      Math.min(100, Math.max(0,
+        remaining / stage.seconds * 100)) + '%';
+
+    const next = stages.slice(index + 1)
+      .find(item => !item.rest);
+
+    get('warmupNext').textContent = next
+      ? 'Up next: ' + next.name
+      : 'Final exercise';
+  }
+
+  function finish() {
+    clearInterval(timer);
+    timer = null;
+    active = false;
+    paused = false;
+
+    get('warmupCurrent').textContent = 'Beautifully done!';
+    get('warmupPhase').textContent = '';
+    get('warmupClock').textContent = '00:00';
+    get('warmupTotal').textContent = '00:00';
+    get('warmupProgress').textContent = 'Warm-up complete.';
+    get('warmupNext').textContent = '';
+    get('warmupBar').style.width = '0%';
+
+    start.disabled = false;
+    pause.disabled = true;
+    pause.textContent = 'Pause';
+
+    lockSettings(false);
+    finishSound();
+  }
+
+  function tick() {
+    if (!active || paused) return;
+
+    const now = Date.now();
+    let changed = false;
+
+    while (now >= deadline) {
+      index++;
+
+      if (index >= stages.length) {
+        finish();
+        return;
+      }
+
+      deadline += stages[index].seconds * 1000;
+      lastSecond = -1;
+      changed = true;
+    }
+
+    remaining = Math.ceil((deadline - now) / 1000);
+
+    if (changed) chime();
+
+    if (remaining <= 3 && remaining > 0 &&
+        remaining !== lastSecond) {
+      beep(740, 0, 0.12);
+    }
+
+    lastSecond = remaining;
+    display();
+  }
+
+  start.onclick = function () {
+    const names = selected();
+
+    if (!names.length) {
+      alert('Please select at least one exercise.');
+      return;
+    }
+
+    unlockAudio();
+    clearInterval(timer);
+
+    const total = parseInt(duration.value) * 60;
+    const base = Math.floor(total / names.length);
+    const extra = total % names.length;
+    const restSeconds = Number(rest.value);
+
+    stages = [];
+
+    names.forEach((name, i) => {
+      stages.push({
+        name: name,
+        seconds: base + (i < extra ? 1 : 0),
+        rest: false,
+        number: i + 1,
+        count: names.length
+      });
+
+      if (restSeconds > 0 && i < names.length - 1) {
+        stages.push({
+          name: 'Rest & prepare',
+          seconds: restSeconds,
+          rest: true
+        });
+      }
+    });
+
+    index = 0;
+    remaining = stages[0].seconds;
+    deadline = Date.now() + remaining * 1000;
+    lastSecond = -1;
+    active = true;
+    paused = false;
+
+    start.disabled = true;
+    pause.disabled = false;
+    pause.textContent = 'Pause';
+
+    lockSettings(true);
+    display();
+    chime();
+
+    timer = setInterval(tick, 100);
+  };
+
+  pause.onclick = function () {
+    if (!active) return;
+
+    if (!paused) {
+      tick();
+      if (!active) return;
+
+      remaining = Math.max(0, (deadline - Date.now()) / 1000);
+      paused = true;
+      clearInterval(timer);
+      timer = null;
+      pause.textContent = 'Resume';
+    } else {
+      unlockAudio();
+      paused = false;
+      deadline = Date.now() + remaining * 1000;
+      pause.textContent = 'Pause';
+      timer = setInterval(tick, 100);
+    }
+  };
+
+  reset.onclick = function () {
+    clearInterval(timer);
+    timer = null;
+    active = false;
+    paused = false;
+    stages = [];
+    index = 0;
+
+    get('warmupCurrent').textContent = 'Ready to begin?';
+    get('warmupPhase').textContent = 'Exercise time remaining';
+    get('warmupProgress').textContent = '';
+    get('warmupNext').textContent = '';
+    get('warmupBar').style.width = '0%';
+
+    start.disabled = false;
+    pause.disabled = true;
+    pause.textContent = 'Pause';
+
+    lockSettings(false);
+    estimate();
+  };
+
+  duration.addEventListener('change', estimate);
+  rest.addEventListener('change', estimate);
+  exercises.addEventListener('change', estimate);
+  sound.addEventListener('change', unlockAudio);
+
+  estimate();
+})();
+     </script>
 </body>
 </html>
