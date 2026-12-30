@@ -293,6 +293,23 @@ margin-top: 0;
   font-size: 15px;
   font-weight: 600;
  }
+ nav {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+nav button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 12px 9px;
+}
+
+nav::-webkit-scrollbar {
+  display: none;
+}
 </style>
 </head>
 
@@ -453,7 +470,10 @@ margin-top: 0;
   <button onclick="showPage('atelier')">Atelier</button>
   <button onclick="showPage('dictionary')">Dictionary</button>
   <button onclick="showPage('classroom')">Study</button>
+  <button onclick="showPage('music')">Music</button>
   <button onclick="showPage('journal')">Journal</button>
+  <button onclick="showPage('notes')">Notes</button>
+  <button onclick="showPage('planner')">Planner</button>
 </nav>
 
 <script>
