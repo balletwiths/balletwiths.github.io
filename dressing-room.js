@@ -153,3 +153,277 @@
   };
 
 })();
+
+/* Dressing Room interface */
+
+(function () {
+  const room = document.getElementById("dressingRoomControls");
+  const api = window.BalletDressingRoom;
+
+  if (!room || !api) return;
+
+  const style = document.createElement("style");
+
+  style.textContent = `
+    #practice details,
+    #practice details summary,
+    #dressingRoomControls,
+    #dressingRoomControls button,
+    #dressingRoomControls select {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    #dressingRoomControls {
+      font-size: 19px;
+      text-align: center;
+    }
+
+    .dr-group {
+      margin: 20px 0;
+    }
+
+    .dr-label {
+      display: block;
+      color: var(--burgundy);
+      font-size: 21px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .dr-options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #dressingRoomControls .dr-swatch {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid #B58D99;
+      cursor: pointer;
+    }
+
+    #dressingRoomControls .dr-selected {
+      outline: 2px solid var(--burgundy);
+      outline-offset: 3px;
+    }
+
+    #dressingRoomControls .dr-button {
+      background: var(--ivory);
+      color: var(--burgundy);
+      border: 1px solid var(--burgundy);
+      border-radius: 5px;
+      padding: 10px 16px;
+      font-size: 19px;
+      cursor: pointer;
+    }
+
+    #dressingRoomControls .dr-active,
+    #dressingRoomControls .dr-save {
+      background: var(--burgundy);
+      color: white;
+    }
+
+    #dressingRoomControls input[type="color"] {
+      width: 36px;
+      height: 36px;
+      padding: 2px;
+      background: var(--ivory);
+      border: 1px solid #B58D99;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .dr-preview {
+      background: var(--ivory);
+      border: 1px solid #D8B5C0;
+      border-radius: 8px;
+      padding: 24px 12px;
+      margin: 16px 0;
+      color: var(--burgundy);
+      font-style: italic;
+    }
+
+    .dr-status {
+      min-height: 26px;
+      color: var(--burgundy);
+      font-size: 17px;
+    }
+  `;
+
+  document.head.appendChild(style);
+
+  const names = {
+    skin: "Skin tone",
+    hair: "Natural hair colour",
+    outfit: "Leotard / shirt",
+    tights: "Tights",
+    shoes: "Ballet slippers"
+  };
+
+  const colourNames = {
+    skin: [
+      "Very fair", "Fair", "Medium",
+      "Tan", "Deep", "Very deep"
+    ],
+    hair: [
+      "Black", "Dark brown", "Light brown",
+      "Auburn", "Blonde", "Grey", "White"
+    ]
+  };
+
+  function render() {
+    const dancer = api.getAppearance();
+
+    room.innerHTML = `
+      <div class="dr-preview" id="dancerPreview">
+        Your dancer will appear here.
+      </div>
+      <div class="dr-group">
+        <span class="dr-label">Dancer</span>
+        <div class="dr-options" id="drGender"></div>
+      </div>
+      <div id="drColours"></div>
+      <div class="dr-group">
+        <span class="dr-label">Viewing angle</span>
+        <div class="dr-options" id="drView"></div>
+      </div>
+      <div class="dr-options">
+        <button type="button" class="dr-button dr-save"
+          id="drSave">Save my dancer</button>
+        <button type="button" class="dr-button"
+          id="drReset">Restore defaults</button>
+      </div>
+      <p class="dr-status" id="drStatus"
+        role="status"></p>
+    `;
+
+    function choices(id, key, values) {
+      const container = document.getElementById(id);
+
+      values.forEach(function (value) {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "dr-button";
+        button.textContent =
+          value.charAt(0).toUpperCase() + value.slice(1);
+
+        const selected = dancer[key] === value;
+
+        button.setAttribute("aria-pressed", selected);
+
+        if (selected) {
+          button.classList.add("dr-active");
+        }
+
+        button.onclick = function () {
+          api.update(key, value);
+          render();
+        };
+
+        container.appendChild(button);
+      });
+    }
+
+    choices("drGender", "gender", ["female", "male"]);
+    choices("drView", "view", ["front", "side", "back"]);
+
+    Object.keys(names).forEach(function (key) {
+      const group = document.createElement("div");
+      group.className = "dr-group";
+
+      const label = document.createElement("span");
+      label.className = "dr-label";
+      label.textContent = names[key];
+
+      const options = document.createElement("div");
+      options.className = "dr-options";
+
+      api.palettes[key].forEach(function (colour, index) {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "dr-swatch";
+        button.style.backgroundColor = colour;
+
+        const name = colourNames[key]
+          ? colourNames[key][index]
+          : colour;
+
+        button.title = name;
+        button.setAttribute(
+          "aria-label", names[key] + ": " + name
+        );
+
+        const selected =
+          dancer[key].toLowerCase() === colour.toLowerCase();
+
+        button.setAttribute("aria-pressed", selected);
+
+        if (selected) {
+          button.classList.add("dr-selected");
+        }
+
+        button.onclick = function () {
+          api.update(key, colour);
+          render();
+        };
+
+        options.appendChild(button);
+      });
+
+      if (["outfit", "tights", "shoes"].includes(key)) {
+        const picker = document.createElement("input");
+
+        picker.type = "color";
+        picker.value = dancer[key];
+        picker.title = "Choose a custom colour";
+        picker.setAttribute(
+          "aria-label", "Custom " + names[key] + " colour"
+        );
+
+        picker.oninput = function () {
+          api.update(key, picker.value);
+        };
+
+        picker.onchange = function () {
+          render();
+        };
+
+        options.appendChild(picker);
+      }
+
+      group.appendChild(label);
+      group.appendChild(options);
+
+      document.getElementById("drColours")
+        .appendChild(group);
+    });
+
+    document.getElementById("drSave").onclick = function () {
+      const saved = api.save();
+
+      document.getElementById("drStatus").textContent =
+        saved
+          ? "Your dancer has been saved."
+          : "Unable to save on this device.";
+    };
+
+    document.getElementById("drReset").onclick = function () {
+      api.reset();
+      render();
+
+      document.getElementById("drStatus").textContent =
+        "Default appearance restored. Save to keep it.";
+    };
+  }
+
+  render();
+
+})();
