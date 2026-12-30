@@ -1,0 +1,295 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#76283F">
+<title>Ballet with S</title>
+
+<style>
+:root {
+  --burgundy: #76283F;
+  --ivory: #FAF6EF;
+  --pink: #EFD9DF;
+  --text: #59454B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: var(--burgundy);
+  color: var(--ivory);
+  text-align: center;
+  padding: 48px 20px;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+}
+
+h1 {
+  font-size: 46px;
+  margin: 12px 0;
+}
+
+h2 {
+  color: var(--burgundy);
+  font-size: 30px;
+}
+
+.subtitle {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 24px 18px 110px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.tile {
+  background: var(--pink);
+  border: 1px solid #E1C5CE;
+  border-radius: 16px;
+  padding: 22px 15px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--burgundy);
+  font-family: inherit;
+}
+
+.tile h3 {
+  font-size: 22px;
+  margin: 12px 0 8px;
+}
+
+.tile p {
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.number {
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--ivory);
+  border-top: 1px solid #DFC8CF;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 4px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+nav button {
+  background: none;
+  border: none;
+  color: var(--burgundy);
+  font-size: 12px;
+  padding: 8px 4px;
+  cursor: pointer;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.panel {
+  background: var(--pink);
+  padding: 22px;
+  border-radius: 16px;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+footer {
+  text-align: center;
+  margin-top: 35px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: var(--burgundy);
+}
+
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  h1 {
+    font-size: 64px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="subtitle">The classical ballet companion</div>
+  <h1>Ballet with S</h1>
+  <div class="subtitle">Grace · Knowledge · Artistry</div>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+  <h2>Welcome to your studio</h2>
+  <p>A space for every dancer, every method and every stage of the journey.</p>
+
+  <div class="grid">
+
+    <button class="tile" onclick="showPage('practice')">
+      <span class="number">01 / TRAIN</span>
+      <h3>Guided Practice</h3>
+      <p>Warm-up, barre, centre and recovery.</p>
+    </button>
+
+    <button class="tile" onclick="showPage('atelier')">
+      <span class="number">02 / CREATE</span>
+      <h3>The Combination Atelier</h3>
+      <p>Design your own combinations and classes.</p>
+    </button>
+
+    <button class="tile" onclick="showPage('dictionary')">
+      <span class="number">03 / DISCOVER</span>
+      <h3>Ballet Dictionary</h3>
+      <p>Explore classical ballet terminology.</p>
+    </button>
+
+    <button class="tile" onclick="showPage('classroom')">
+      <span class="number">04 / LEARN</span>
+      <h3>The Ballet Classroom</h3>
+      <p>Quizzes, vocabulary and technique revision.</p>
+    </button>
+
+    <button class="tile" onclick="showPage('music')">
+      <span class="number">05 / LISTEN</span>
+      <h3>Music Studio</h3>
+      <p>Musicality, rhythm, tempo and counts.</p>
+    </button>
+
+    <button class="tile" onclick="showPage('journal')">
+      <span class="number">06 / GROW</span>
+      <h3>My Ballet Journal</h3>
+      <p>Record your personal ballet journey.</p>
+    </button>
+
+  </div>
+</section>
+
+<section id="practice" class="page">
+  <h2>Guided Practice</h2>
+  <div class="panel">Warm-up</div>
+  <div class="panel">Barre</div>
+  <div class="panel">Centre</div>
+  <div class="panel">Adagio</div>
+  <div class="panel">Petit Allegro</div>
+  <div class="panel">Grand Allegro</div>
+  <div class="panel">Cool-down</div>
+  <div class="panel">Post-class stretching</div>
+  <p>Guided lessons coming soon.</p>
+</section>
+
+<section id="atelier" class="page">
+  <h2>The Combination Atelier</h2>
+  <div class="panel">
+    Your personal choreography workspace.
+    Create combinations with customised positions,
+    directions, accents, port de bras and musical counts.
+  </div>
+  <p>Combination builder coming soon.</p>
+</section>
+
+<section id="dictionary" class="page">
+  <h2>Ballet Dictionary</h2>
+  <div class="panel">
+    Explore ballet terminology across classical training traditions.
+  </div>
+  <p>Searchable dictionary coming soon.</p>
+</section>
+
+<section id="classroom" class="page">
+  <h2>The Ballet Classroom</h2>
+  <div class="panel">
+    Learn, revise and test your ballet knowledge.
+  </div>
+  <p>Interactive quizzes coming soon.</p>
+</section>
+
+<section id="music" class="page">
+  <h2>Music Studio</h2>
+  <div class="panel">
+    Develop your musicality, rhythm and understanding of ballet counts.
+  </div>
+  <p>Musical practice tools coming soon.</p>
+</section>
+
+<section id="journal" class="page">
+  <h2>My Ballet Journal</h2>
+  <div class="panel">
+    Every class is another page in your story.
+  </div>
+  <p>Personal progress tracking coming soon.</p>
+</section>
+
+<footer>
+  Yours, S.
+  <br><br>
+  <a href="https://www.instagram.com/ballet.with.s/"
+     style="color:#76283F">
+    @ballet.with.s
+  </a>
+</footer>
+
+</main>
+
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('practice')">Practice</button>
+  <button onclick="showPage('atelier')">Atelier</button>
+  <button onclick="showPage('dictionary')">Dictionary</button>
+  <button onclick="showPage('classroom')">Study</button>
+  <button onclick="showPage('journal')">Journal</button>
+</nav>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(function(page) {
+    page.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
