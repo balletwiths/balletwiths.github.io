@@ -291,5 +291,285 @@ function showPage(id) {
 }
 </script>
 
+<style>
+#atelier label {
+  display:block;
+  margin:16px 0 6px;
+  color:#76283F;
+}
+#atelier input, #atelier select {
+  width:100%;
+  padding:12px;
+  border:1px solid #D9BCC5;
+  border-radius:8px;
+  background:#FAF6EF;
+  font-size:16px;
+  color:#59454B;
+}
+#atelier button {
+  background:#76283F;
+  color:#FAF6EF;
+  border:0;
+  border-radius:8px;
+  padding:12px 16px;
+  margin:8px 4px 8px 0;
+  font-size:15px;
+}
+#atelier .movement {
+  background:#EFD9DF;
+  padding:16px;
+  margin:12px 0;
+  border-radius:12px;
+}
+</style>
+
+<script>
+(function(){
+const atelier = document.getElementById('atelier');
+
+atelier.innerHTML = `
+<h2>The Combination Atelier</h2>
+<p>Create your own ballet combinations.</p>
+
+<label>Combination name</label>
+<input id="comboName" placeholder="My jeté combination">
+
+<label>Class section</label>
+<select id="classSection">
+<option>Barre</option>
+<option>Centre</option>
+<option>Adagio</option>
+<option>Petit allegro</option>
+<option>Grand allegro</option>
+<option>Turns</option>
+</select>
+
+<label>Movement</label>
+<select id="movement">
+<option>Plié</option>
+<option>Battement tendu</option>
+<option>Battement jeté / dégagé</option>
+<option>Rond de jambe</option>
+<option>Battement fondu</option>
+<option>Battement frappé</option>
+<option>Développé</option>
+<option>Grand battement</option>
+<option>Relevé</option>
+<option>Glissade</option>
+<option>Assemblé</option>
+<option>Pas de bourrée</option>
+<option>Balancé</option>
+<option>Chassé</option>
+<option>Pas de chat</option>
+<option>Pirouette</option>
+<option>Piqué turn</option>
+<option>Grand jeté</option>
+</select>
+
+<label>Starting foot position</label>
+<select id="feet">
+<option>First</option>
+<option>Second</option>
+<option>Third</option>
+<option>Fourth</option>
+<option>Fifth</option>
+<option>Sixth / parallel</option>
+</select>
+
+<label>Working leg</label>
+<select id="leg">
+<option>Right</option>
+<option>Left</option>
+<option>Alternate</option>
+<option>Both</option>
+</select>
+
+<label>Direction</label>
+<select id="direction">
+<option>Devant</option>
+<option>À la seconde</option>
+<option>Derrière</option>
+<option>En croix</option>
+<option>En dehors</option>
+<option>En dedans</option>
+<option>Not applicable</option>
+</select>
+
+<label>Accent</label>
+<select id="accent">
+<option>Neutral</option>
+<option>In</option>
+<option>Out</option>
+</select>
+
+<label>Plié variation</label>
+<select id="variation">
+<option>Normal</option>
+<option>Return in demi-plié</option>
+<option>Begin in plié and straighten</option>
+<option>Maintain plié</option>
+<option>Finish on demi-pointe</option>
+</select>
+
+<label>Port de bras</label>
+<select id="arms">
+<option>Preparatory</option>
+<option>First position</option>
+<option>Second position</option>
+<option>Third position</option>
+<option>Fourth position</option>
+<option>Fifth position</option>
+<option>At the barre</option>
+<option>Custom</option>
+</select>
+
+<label>Musical counts</label>
+<input id="counts" type="number" min="1" value="2">
+
+<label>Repetitions</label>
+<input id="reps" type="number" min="1" value="1">
+
+<label>Additional instructions</label>
+<input id="notes" placeholder="Arm pathway, head, timing...">
+
+<button id="addMovement">+ Add movement</button>
+
+<h2>Your combination</h2>
+<div id="sequence"></div>
+
+<button id="saveCombo">Save combination</button>
+<button id="clearCombo">Clear</button>
+
+<h2>Saved combinations</h2>
+<div id="savedCombos"></div>
+<p id="comboStatus" role="status"></p>
+`;
+
+const get = id => document.getElementById(id);
+let sequence = [];
+let saved = [];
+
+try {
+saved = JSON.parse(localStorage.getItem('balletCombos') || '[]');
+} catch(e) {}
+
+function render(){
+get('sequence').replaceChildren();
+
+sequence.forEach((step,i)=>{
+const card = document.createElement('div');
+card.className = 'movement';
+
+const heading = document.createElement('strong');
+heading.textContent = (i+1)+'. '+step.movement;
+card.appendChild(heading);
+
+const details = document.createElement('p');
+details.textContent = [
+step.feet, step.leg, step.direction,
+'Accent: '+step.accent,
+step.variation, step.arms,
+step.counts+' counts × '+step.reps,
+step.notes
+].filter(Boolean).join(' · ');
+card.appendChild(details);
+
+const remove = document.createElement('button');
+remove.textContent = 'Remove';
+remove.onclick = ()=>{
+sequence.splice(i,1);
+render();
+};
+card.appendChild(remove);
+get('sequence').appendChild(card);
+});
+}
+
+function renderSaved(){
+get('savedCombos').replaceChildren();
+
+saved.forEach((combo,i)=>{
+const card = document.createElement('div');
+card.className = 'movement';
+
+const title = document.createElement('strong');
+title.textContent = combo.name+' · '+combo.section;
+card.appendChild(title);
+
+const open = document.createElement('button');
+open.textContent = 'Open';
+open.onclick = ()=>{
+get('comboName').value = combo.name;
+get('classSection').value = combo.section;
+sequence = JSON.parse(JSON.stringify(combo.steps));
+render();
+};
+card.appendChild(open);
+
+const del = document.createElement('button');
+del.textContent = 'Delete';
+del.onclick = ()=>{
+if(!confirm('Delete this combination?')) return;
+saved.splice(i,1);
+persist();
+renderSaved();
+};
+card.appendChild(del);
+get('savedCombos').appendChild(card);
+});
+}
+
+function persist(){
+try {
+localStorage.setItem('balletCombos',JSON.stringify(saved));
+return true;
+} catch(e){
+get('comboStatus').textContent = 'Device storage unavailable.';
+return false;
+}
+}
+
+get('addMovement').onclick = ()=>{
+const step = {};
+['movement','feet','leg','direction',
+'accent','variation','arms','counts',
+'reps','notes'].forEach(id=>{
+step[id] = get(id).value;
+});
+if(Number(step.counts)<1 || Number(step.reps)<1){
+alert('Enter positive counts and repetitions.');
+return;
+}
+sequence.push(step);
+render();
+};
+
+get('saveCombo').onclick = ()=>{
+if(!sequence.length){
+alert('Add a movement first.');
+return;
+}
+saved.push({
+name:get('comboName').value.trim() || 'Untitled combination',
+section:get('classSection').value,
+steps:JSON.parse(JSON.stringify(sequence))
+});
+if(persist()){
+get('comboStatus').textContent = 'Combination saved!';
+}
+renderSaved();
+};
+
+get('clearCombo').onclick = ()=>{
+sequence = [];
+render();
+};
+
+render();
+renderSaved();
+})();
+</script>
+</body>
+</html>
 </body>
 </html>
