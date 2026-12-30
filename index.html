@@ -940,5 +940,126 @@ render();
 renderSaved();
 })();
 </script>
+ <script>
+(function () {
+  const page = document.getElementById('warmup');
+  const duration = document.getElementById('warmupDuration');
+
+  const panel = document.createElement('div');
+  panel.className = 'panel';
+  panel.style.textAlign = 'center';
+
+  panel.innerHTML = `
+    <h3>Your warm-up session</h3>
+    <p id="warmupCurrent">Ready to begin?</p>
+    <div id="warmupClock" style="font-size:48px;color:#90475D;">05:00</div>
+    <p id="warmupProgress"></p>
+    <button id="warmupStart">Start warm-up</button>
+    <button id="warmupPause" disabled>Pause</button>
+    <button id="warmupReset">Reset</button>
+  `;
+
+  page.appendChild(panel);
+
+  const clock = document.getElementById('warmupClock');
+  const current = document.getElementById('warmupCurrent');
+  const progress = document.getElementById('warmupProgress');
+  const start = document.getElementById('warmupStart');
+  const pause = document.getElementById('warmupPause');
+  const reset = document.getElementById('warmupReset');
+
+  let timer = null;
+  let total = 300;
+  let remaining = 300;
+  let deadline = 0;
+  let exercises = [];
+
+  function display() {
+    clock.textContent =
+      String(Math.floor(remaining / 60)).padStart(2, '0') +
+      ':' +
+      String(remaining % 60).padStart(2, '0');
+  }
+
+  function tick() {
+    remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    display();
+
+    if (remaining === 0) {
+      clearInterval(timer);
+      timer = null;
+      current.textContent = 'Beautifully done!';
+      progress.textContent = 'Warm-up complete.';
+      start.disabled = false;
+      pause.disabled = true;
+      return;
+    }
+
+    const index = Math.min(
+      exercises.length - 1,
+      Math.floor((total - remaining) * exercises.length / total)
+    );
+
+    current.textContent = exercises[index];
+    progress.textContent =
+      'Exercise ' + (index + 1) + ' of ' + exercises.length;
+  }
+
+  function run() {
+    deadline = Date.now() + remaining * 1000;
+    timer = setInterval(tick, 200);
+    tick();
+  }
+
+  start.onclick = function () {
+    exercises = Array.from(
+      document.querySelectorAll('#warmupExercises input:checked')
+    ).map(input => input.closest('label').textContent.trim());
+
+    if (!exercises.length) {
+      alert('Please select at least one exercise.');
+      return;
+    }
+
+    total = parseInt(duration.value) * 60;
+    remaining = total;
+    start.disabled = true;
+    pause.disabled = false;
+    pause.textContent = 'Pause';
+    run();
+  };
+
+  pause.onclick = function () {
+    if (timer !== null) {
+      tick();
+      if (remaining === 0) return;
+      clearInterval(timer);
+      timer = null;
+      pause.textContent = 'Resume';
+    } else {
+      pause.textContent = 'Pause';
+      run();
+    }
+  };
+
+  reset.onclick = function () {
+    clearInterval(timer);
+    timer = null;
+    remaining = parseInt(duration.value) * 60;
+    current.textContent = 'Ready to begin?';
+    progress.textContent = '';
+    start.disabled = false;
+    pause.disabled = true;
+    pause.textContent = 'Pause';
+    display();
+  };
+
+  duration.addEventListener('change', function () {
+    if (!start.disabled) reset.onclick();
+  });
+
+  display();
+})();
+ </script>
 </body>
 </html>
