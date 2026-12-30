@@ -696,6 +696,85 @@ nav::-webkit-scrollbar {
   <p id="pliesMistakes">—</p>
   </div>
  </section>
+ <script>
+(function () {
+  const level = document.getElementById("pliesLevel");
+  const position = document.getElementById("pliesPosition");
+  const exercise = document.getElementById("pliesExercise");
+
+  const lessons = [
+    [
+      "Bend both knees smoothly, keeping your heels on the floor and your knees aligned with your toes. Lengthen upwards as you straighten.",
+      "Avoid lifting the heels, rolling the ankles inward or forcing turnout."
+    ],
+    [
+      "Begin with a demi-plié and continue into a controlled deeper bend. Allow the heels to rise naturally when necessary, except in second position. Lower the heels as early as possible on the ascent.",
+      "Avoid sitting at the bottom, forcing depth or losing alignment."
+    ],
+    [
+      "Lengthen the spine and gently fold forward from the hips, allowing the arm to follow the movement. Return with control.",
+      "Avoid locking the knees, pulling on the barre or forcing the stretch."
+    ],
+    [
+      "Lengthen upwards before gently extending the upper back. Keep the pelvis stable and return smoothly.",
+      "Avoid collapsing into the lower back or throwing the head backwards."
+    ],
+    [
+      "Raise the free arm overhead and lengthen sideways towards the barre. Keep both sides of the waist supported.",
+      "Avoid twisting the torso, lifting the shoulder or shifting the hips."
+    ],
+    [
+      "Raise the free arm overhead and lengthen sideways away from the barre, towards the centre of the room.",
+      "Avoid pulling on the barre, twisting or forcing the side bend."
+    ]
+  ];
+
+  function updatePlies() {
+    const i = exercise.selectedIndex;
+    const pos = position.value;
+    const slow = level.selectedIndex < 2;
+    const counts = slow ? 4 : 2;
+
+    let alignment = " Begin in " + pos.toLowerCase() + ".";
+
+    if (position.selectedIndex === 2) {
+      alignment += " Use third position as a comfortable alternative to fifth.";
+    }
+
+    if (i === 6) {
+      document.getElementById("pliesInstructions").textContent =
+        "Begin in " + pos.toLowerCase() +
+        ". Perform two demi-pliés, one grand plié, followed by port de bras forward, backward, towards the barre and towards the centre. Work within your comfortable range.";
+
+      document.getElementById("pliesCounts").textContent =
+        "Each demi-plié: " + (counts * 2) +
+        " counts. Grand plié: 8 counts. Each port de bras: 8 counts.";
+
+      document.getElementById("pliesMistakes").textContent =
+        "Avoid rushing transitions, forcing turnout, losing posture or holding your breath.";
+    } else {
+      document.getElementById("pliesInstructions").textContent =
+        lessons[i][0] + alignment;
+
+      document.getElementById("pliesCounts").textContent =
+        i === 0
+        ? counts + " counts down, " + counts + " counts up."
+        : i === 1
+        ? "4 counts down, 4 counts up."
+        : "4 counts into the movement, 4 counts to return.";
+
+      document.getElementById("pliesMistakes").textContent =
+        lessons[i][1];
+    }
+  }
+
+  [level, position, exercise].forEach(function (field) {
+    field.addEventListener("change", updatePlies);
+  });
+
+  updatePlies();
+})();
+ </script>
 <section id="warmup" class="page">
   <h2>Warm-up</h2>
 
