@@ -603,7 +603,7 @@ nav::-webkit-scrollbar {
 
   <p>Develop strength, precision and classical technique at the barre.</p>
 
-  <div class="panel">Pliés</div>
+  <button type="button" class="panel" onclick="showPage('plies')" style="display:block;width:100%;cursor:pointer;">Pliés</button>
   <div class="panel">Battements tendus</div>
   <div class="panel">Battements jetés</div>
   <div class="panel">Ronds de jambe</div>
@@ -611,6 +611,28 @@ nav::-webkit-scrollbar {
   <div class="panel">Battements frappés</div>
   <div class="panel">Adagio</div>
   <div class="panel">Grands battements</div>
+ </section>
+ <section id="plies" class="page">
+  <h2>Pliés</h2>
+
+  <button type="button" onclick="showPage('barre')">
+    ← Barre
+  </button>
+
+  <p>Develop control, alignment and fluidity through the foundation of classical ballet.</p>
+
+  <div class="panel">
+    <h3>Choose your level</h3>
+
+    <label for="pliesLevel">Difficulty</label>
+    <select id="pliesLevel">
+      <option>Absolute Beginner</option>
+      <option>Beginner</option>
+      <option>Beginner / Intermediate</option>
+      <option>Intermediate</option>
+      <option>Advanced</option>
+    </select>
+  </div>
  </section>
 <section id="warmup" class="page">
   <h2>Warm-up</h2>
