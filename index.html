@@ -536,6 +536,61 @@ nav::-webkit-scrollbar {
   <div class="panel">Post-class stretching</div>
   <p>Guided lessons coming soon.</p>
 </section>
+ <style>
+#barre {
+  font-family: 'Cormorant Garamond', serif;
+  text-align: center;
+}
+
+#barre h2 {
+  text-align: center;
+}
+
+#barre > p {
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+#barre > button {
+  background: var(--burgundy);
+  color: var(--ivory);
+  font-family: inherit;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  cursor: pointer;
+}
+
+#barre {
+  counter-reset: barreExercise;
+}
+
+#barre > .panel {
+  counter-increment: barreExercise;
+  background: var(--pink);
+  color: var(--burgundy);
+  border: 1px solid #B58D99;
+  box-shadow: inset 0 0 0 5px var(--pink),
+              inset 0 0 0 6px #B58D99;
+  border-radius: 8px;
+  padding: 28px 16px;
+  margin: 15px 0;
+  font-size: 25px;
+  font-style: italic;
+  text-align: center;
+}
+
+#barre > .panel::before {
+  content: counter(barreExercise, decimal-leading-zero);
+  display: block;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+ </style>
  <section id="barre" class="page">
   <h2>Barre</h2>
 
