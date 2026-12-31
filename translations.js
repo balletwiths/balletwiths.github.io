@@ -1,0 +1,264 @@
+(() => {
+  const languages = {
+    en: "English",
+    nl: "Nederlands",
+    fr: "Français",
+    it: "Italiano",
+    ar: "العربية",
+    zh: "中文",
+    ja: "日本語",
+    ko: "한국어",
+    ru: "Русский",
+    uk: "Українська",
+    de: "Deutsch",
+    pl: "Polski"
+  };
+
+  const translations = {
+    en: {
+      home: "Home",
+      language: "Language",
+      subtitle: "The Art of Classical Ballet",
+      tagline: "Grace · Knowledge · Artistry",
+      practice: "Guided Practice",
+      atelier: "The Combination Atelier",
+      dictionary: "Ballet Dictionary",
+      classroom: "The Ballet Classroom",
+      music: "Music Studio",
+      journal: "My Ballet Journal"
+    },
+
+    nl: {
+      home: "Home",
+      language: "Taal",
+      subtitle: "De kunst van het klassieke ballet",
+      tagline: "Gratie · Kennis · Kunstzinnigheid",
+      practice: "Begeleide oefeningen",
+      atelier: "Het combinatieatelier",
+      dictionary: "Balletwoordenboek",
+      classroom: "Het balletklaslokaal",
+      music: "Muziekstudio",
+      journal: "Mijn balletdagboek"
+    },
+
+    fr: {
+      home: "Accueil",
+      language: "Langue",
+      subtitle: "L’art du ballet classique",
+      tagline: "Grâce · Savoir · Art",
+      practice: "Pratique guidée",
+      atelier: "L’atelier des enchaînements",
+      dictionary: "Dictionnaire de ballet",
+      classroom: "La classe de ballet",
+      music: "Studio musical",
+      journal: "Mon journal de ballet"
+    },
+
+    it: {
+      home: "Home",
+      language: "Lingua",
+      subtitle: "L’arte del balletto classico",
+      tagline: "Grazia · Conoscenza · Arte",
+      practice: "Pratica guidata",
+      atelier: "L’atelier delle combinazioni",
+      dictionary: "Dizionario di balletto",
+      classroom: "L’aula di balletto",
+      music: "Studio musicale",
+      journal: "Il mio diario di balletto"
+    },
+
+    ar: {
+      home: "الرئيسية",
+      language: "اللغة",
+      subtitle: "فن الباليه الكلاسيكي",
+      tagline: "الرشاقة · المعرفة · الفن",
+      practice: "التدريب الموجّه",
+      atelier: "ورشة التمارين المركّبة",
+      dictionary: "قاموس الباليه",
+      classroom: "صف الباليه",
+      music: "استوديو الموسيقى",
+      journal: "يومياتي في الباليه"
+    },
+
+    zh: {
+      home: "首页",
+      language: "语言",
+      subtitle: "古典芭蕾艺术",
+      tagline: "优雅 · 知识 · 艺术",
+      practice: "指导练习",
+      atelier: "芭蕾组合工作室",
+      dictionary: "芭蕾词典",
+      classroom: "芭蕾课堂",
+      music: "音乐工作室",
+      journal: "我的芭蕾日记"
+    },
+
+    ja: {
+      home: "ホーム",
+      language: "言語",
+      subtitle: "クラシックバレエの芸術",
+      tagline: "優雅さ · 知識 · 芸術性",
+      practice: "ガイド付き練習",
+      atelier: "コンビネーション・アトリエ",
+      dictionary: "バレエ辞典",
+      classroom: "バレエ教室",
+      music: "音楽スタジオ",
+      journal: "私のバレエ日記"
+    },
+
+    ko: {
+      home: "홈",
+      language: "언어",
+      subtitle: "클래식 발레의 예술",
+      tagline: "우아함 · 지식 · 예술성",
+      practice: "가이드 연습",
+      atelier: "콤비네이션 아틀리에",
+      dictionary: "발레 사전",
+      classroom: "발레 교실",
+      music: "음악 스튜디오",
+      journal: "나의 발레 일기"
+    },
+
+    ru: {
+      home: "Главная",
+      language: "Язык",
+      subtitle: "Искусство классического балета",
+      tagline: "Грация · Знание · Артистизм",
+      practice: "Практические занятия",
+      atelier: "Мастерская комбинаций",
+      dictionary: "Балетный словарь",
+      classroom: "Балетный класс",
+      music: "Музыкальная студия",
+      journal: "Мой балетный дневник"
+    },
+
+    uk: {
+      home: "Головна",
+      language: "Мова",
+      subtitle: "Мистецтво класичного балету",
+      tagline: "Грація · Знання · Артистизм",
+      practice: "Практичні заняття",
+      atelier: "Майстерня комбінацій",
+      dictionary: "Балетний словник",
+      classroom: "Балетний клас",
+      music: "Музична студія",
+      journal: "Мій балетний щоденник"
+    },
+
+    de: {
+      home: "Startseite",
+      language: "Sprache",
+      subtitle: "Die Kunst des klassischen Balletts",
+      tagline: "Anmut · Wissen · Kunst",
+      practice: "Angeleitete Übungen",
+      atelier: "Das Kombinationsatelier",
+      dictionary: "Ballettwörterbuch",
+      classroom: "Das Ballettklassenzimmer",
+      music: "Musikstudio",
+      journal: "Mein Balletttagebuch"
+    },
+
+    pl: {
+      home: "Strona główna",
+      language: "Język",
+      subtitle: "Sztuka baletu klasycznego",
+      tagline: "Gracja · Wiedza · Artyzm",
+      practice: "Ćwiczenia z instruktażem",
+      atelier: "Pracownia kombinacji",
+      dictionary: "Słownik baletowy",
+      classroom: "Klasa baletowa",
+      music: "Studio muzyczne",
+      journal: "Mój dziennik baletowy"
+    }
+  };
+
+  let currentLanguage = "en";
+
+  try {
+    currentLanguage =
+      localStorage.getItem("balletLanguage") || "en";
+  } catch (error) {}
+
+  if (!languages[currentLanguage]) {
+    currentLanguage = "en";
+  }
+
+  function translate(key) {
+    return translations[currentLanguage]?.[key]
+      ?? translations.en[key]
+      ?? key;
+  }
+
+  function applyLanguage() {
+    document.documentElement.lang = currentLanguage;
+
+    document.documentElement.dir =
+      currentLanguage === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-i18n]")
+      .forEach(element => {
+        element.textContent =
+          translate(element.dataset.i18n);
+      });
+
+    const selector =
+      document.getElementById("languageSelect");
+
+    if (selector) {
+      selector.value = currentLanguage;
+    }
+  }
+
+  function setLanguage(code) {
+    if (!languages[code]) return;
+
+    currentLanguage = code;
+
+    try {
+      localStorage.setItem("balletLanguage", code);
+    } catch (error) {}
+
+    applyLanguage();
+  }
+
+  window.BalletLanguage = {
+    languages,
+    translate,
+    setLanguage,
+    applyLanguage,
+    getLanguage: () => currentLanguage
+  };
+
+  function initialise() {
+    const selector =
+      document.getElementById("languageSelect");
+
+    if (selector) {
+      selector.replaceChildren();
+
+      Object.entries(languages)
+        .forEach(([code, name]) => {
+          const option =
+            document.createElement("option");
+
+          option.value = code;
+          option.textContent = name;
+          selector.appendChild(option);
+        });
+
+      selector.addEventListener("change", () => {
+        setLanguage(selector.value);
+      });
+    }
+
+    applyLanguage();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded", initialise
+    );
+  } else {
+    initialise();
+  }
+})();
