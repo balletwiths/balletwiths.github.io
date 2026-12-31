@@ -586,26 +586,47 @@ border-radius: 0;
     0 0 12px rgba(205, 170, 110, 0.3);
 }
 
-#home .home-carousel .tile.is-focused::after {
-  content: "✧";
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  color: #B89A65;
-  font-size: 24px;
-  pointer-events: none;
-  animation: balletSparkle 2s ease-in-out infinite;
-  text-shadow: -8px 18px 0 #D4BA8A;
+#home .home-carousel .tile {
+  position: relative;
 }
 
-@keyframes balletSparkle {
+.ballet-star {
+  position: absolute;
+  color: #FFF9E5;
+  font-size: 12px;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  text-shadow:
+    0 0 3px #FFFFFF,
+    0 0 6px #FFD98A,
+    0 0 10px #E8B85C;
+}
+
+.tile.is-focused .ballet-star {
+  animation: starTwinkle 2.8s infinite;
+}
+
+@keyframes starTwinkle {
   0%, 100% {
-    opacity: 0.4;
-    transform: scale(0.85);
+    opacity: 0;
+    transform: scale(0.2);
   }
-  50% {
+  45% {
     opacity: 1;
-    transform: scale(1.15);
+    transform: scale(1);
+  }
+  70% {
+    opacity: 0.3;
+    transform: scale(0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile.is-focused .ballet-star {
+    animation: none;
+    opacity: 1;
   }
 }
 
@@ -2012,6 +2033,46 @@ renderSaved();
   new ResizeObserver(updateFocus).observe(carousel);
 
   updateFocus();
+})();
+ </script>
+ <script>
+(function () {
+  const cards = document.querySelectorAll(
+    '#home .home-carousel .tile'
+  );
+
+  const positions = [
+    [5, 5], [25, 4], [48, 5],
+    [72, 4], [91, 6],
+    [4, 23], [94, 29],
+    [5, 49], [94, 53],
+    [4, 76], [94, 79],
+    [7, 92], [27, 94],
+    [70, 94], [91, 92]
+  ];
+
+  cards.forEach(card => {
+    positions.forEach(([x, y]) => {
+      const star = document.createElement('span');
+
+      star.className = 'ballet-star';
+      star.textContent = '✦';
+      star.setAttribute('aria-hidden', 'true');
+
+      star.style.left = x + '%';
+      star.style.top = y + '%';
+      star.style.fontSize =
+        (5 + Math.random() * 7) + 'px';
+
+      star.style.animationDelay =
+        (-Math.random() * 4) + 's';
+
+      star.style.animationDuration =
+        (1.8 + Math.random() * 2.5) + 's';
+
+      card.appendChild(star);
+    });
+  });
 })();
  </script>
 </body>
