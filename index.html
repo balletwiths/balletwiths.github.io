@@ -458,16 +458,20 @@ nav::-webkit-scrollbar {
   top: 16px;
   left: 16px;
   z-index: 1100;
-  background: var(--ivory);
-  color: var(--burgundy);
-  border: 1px solid var(--burgundy);
-  border-radius: 6px;
+  background: transparent;
+color: var(--ivory);
+border: none;
+border-radius: 0;
   width: 44px;
   height: 44px;
   padding: 0;
   font-size: 24px;
   cursor: pointer;
 }
+
+ #menuToggle[aria-expanded="true"] {
+  color: var(--burgundy);
+ }
 
 #slideMenu {
   position: fixed;
@@ -563,7 +567,7 @@ nav::-webkit-scrollbar {
   <button onclick="showPage('journal')">My Ballet Journal</button>
  <button onclick="showPage('notes')">My Ballet Notes</button>
 <button onclick="showPage('planner')">My Ballet Planner</button>
-
+<button onclick="showPage('contact')">Contact me</button>
   <p style="text-align:center; font-style:italic; margin-top:35px;">
     Yours, S.
   </p>
@@ -612,7 +616,20 @@ nav::-webkit-scrollbar {
 </header>
 
 <main>
+<section id="contact" class="page">
+  <h2>Contact me</h2>
+  <p>For questions, suggestions and ballet-related enquiries.</p>
 
+  <div class="panel">
+    <h3>Instagram</h3>
+    <a href="https://www.instagram.com/ballet.with.s/" target="_blank" rel="noopener noreferrer" style="color:var(--burgundy);">@ballet.with.s</a>
+  </div>
+
+  <div class="panel">
+    <h3>Email</h3>
+    <a href="mailto:balletwith.s@gmail.com" style="color:var(--burgundy);">balletwith.s@gmail.com</a>
+  </div>
+</section>
 <section id="home" class="page active">
   <h2>Welcome to your studio</h2>
   <p>A space for every dancer, every method and every stage of the journey.</p>
@@ -1033,17 +1050,9 @@ nav::-webkit-scrollbar {
 
 <footer>
   <span role="img" aria-label="Yours, S." style="display:inline-block; width:160px; max-width:80%; background:var(--burgundy); mask:url('yours-s.burgundy.png') center / contain no-repeat; -webkit-mask:url('yours-s.burgundy.png') center / contain no-repeat; height:80px;"></span>
-  <br><br>
-  <a href="https://www.instagram.com/ballet.with.s/"
-     style="color:var(--burgundy)">
-    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ballet with S on Instagram">
-  <rect x="3" y="3" width="18" height="18" rx="5"/>
-  <circle cx="12" cy="12" r="4"/>
-  <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
-    </svg>
-  </a>
-</footer>
 
+</footer>
+ 
 </main>
 
 <nav>
