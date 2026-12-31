@@ -223,7 +223,11 @@
 
       holder.add(dancer);
       pivot.add(holder);
-
+const floor = new THREE.GridHelper(
+  2, 20, 0x76283F, 0xCDB5BE
+);
+floor.position.y = 0;
+scene.add(floor);
       const target = new THREE.Vector3(
         0, 0.85, 0
       );
