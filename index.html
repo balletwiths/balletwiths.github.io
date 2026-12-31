@@ -495,7 +495,7 @@ border-radius: 0;
   visibility: hidden;
 }
  #menuToggle[aria-expanded="true"] {
-  color: var(--burgundy);
+  visibility: hidden;
  }
 #languagePanel {
   position: fixed;
@@ -524,7 +524,8 @@ border-radius: 0;
   color: var(--burgundy);
 }
 
-#languageClose {
+#languageClose,
+#slideMenu #menuClose {
   position: absolute;
   top: 16px;
   left: 16px;
@@ -812,6 +813,7 @@ border-radius: 0;
 <div id="menuOverlay"></div>
 
 <aside id="slideMenu" aria-label="Main navigation">
+ <button type="button" id="menuClose" aria-label="Close navigation menu">×</button>
   <h2 style="text-align:center;">
   <img src="ballet-with-s.ivory.png"
        alt="Ballet with S."
