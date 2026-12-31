@@ -179,7 +179,7 @@
     }
 
     .dr-group {
-      margin: 20px 0;
+      margin: 6px 0;
     }
 
     .dr-label {
@@ -187,7 +187,7 @@
       color: var(--burgundy);
       font-size: 21px;
       font-weight: 600;
-      margin-bottom: 10px;
+      margin-bottom: 4px;
     }
 
     .dr-options {
@@ -195,7 +195,7 @@
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
     }
 
     #dressingRoomControls .dr-swatch {
@@ -239,15 +239,27 @@
       cursor: pointer;
     }
 
-    .dr-preview {
-      background: var(--ivory);
-      border: 1px solid #D8B5C0;
-      border-radius: 8px;
-      padding: 24px 12px;
-      margin: 16px 0;
-      color: var(--burgundy);
-      font-style: italic;
-    }
+.dr-preview {
+  background: var(--ivory);
+  border: 1px solid #D8B5C0;
+  border-radius: 8px;
+  padding: 6px;
+  margin: 6px 0;
+  color: var(--burgundy);
+  font-style: italic;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dr-preview svg {
+  display: block;
+  width: auto !important;
+  height: 34dvh !important;
+  max-width: 100%;
+  max-height: 300px;
+  touch-action: none;
+}
 
     .dr-status {
       min-height: 26px;
@@ -288,7 +300,14 @@
         <span class="dr-label">Dancer</span>
         <div class="dr-options" id="drGender"></div>
       </div>
-      <div id="drColours"></div>
+      <div class="dr-options" id="drCategories">
+  <button type="button" class="dr-button" data-part="skin">Skin</button>
+  <button type="button" class="dr-button" data-part="hair">Hair</button>
+  <button type="button" class="dr-button" data-part="outfit">Outfit</button>
+  <button type="button" class="dr-button" data-part="tights">Tights</button>
+  <button type="button" class="dr-button" data-part="shoes">Shoes</button>
+</div>
+<div id="drColours"></div>
       <div class="dr-group">
         <span class="dr-label">Viewing angle</span>
         <div class="dr-options" id="drView"></div>
@@ -311,8 +330,11 @@
 
         button.type = "button";
         button.className = "dr-button";
-        button.textContent =
-          value.charAt(0).toUpperCase() + value.slice(1);
+        button.textContent = key === "gender"
+  ? (value === "female" ? "♀" : "♂")
+  : value.charAt(0).toUpperCase() + value.slice(1);
+
+button.setAttribute("aria-label", value);
 
         const selected = dancer[key] === value;
 
@@ -334,7 +356,23 @@
     choices("drGender", "gender", ["female", "male"]);
     choices("drView", "view", ["front", "side", "back"]);
 
-    Object.keys(names).forEach(function (key) {
+    const activePart = room.dataset.activePart || "outfit";
+
+room.querySelectorAll("#drCategories button").forEach(function (button) {
+  const selected = button.dataset.part === activePart;
+
+  button.classList.toggle("dr-active", selected);
+  button.setAttribute("aria-pressed", selected);
+
+  button.onclick = function () {
+    room.dataset.activePart = button.dataset.part;
+    render();
+  };
+});
+
+Object.keys(names).filter(function (key) {
+  return key === activePart;
+}).forEach(function (key) {
       const group = document.createElement("div");
       group.className = "dr-group";
 
