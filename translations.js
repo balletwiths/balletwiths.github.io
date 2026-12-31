@@ -17,6 +17,9 @@ tr: "Türkçe"
 
   const translations = {
     en: {
+      contact: "Contact me",
+contactDesc: "For questions, suggestions and ballet-related enquiries.",
+email: "Email",
       train: "TRAIN",
 create: "CREATE",
 discover: "DISCOVER",
@@ -47,6 +50,9 @@ welcomeDesc: "A space for every dancer, every method and every stage of the jour
       journal: "My Ballet Journal"
     },
     tr: {
+      contact: "İletişim",
+contactDesc: "Sorularınız, önerileriniz ve baleyle ilgili konular için.",
+email: "E-posta",
       train: "ANTRENMAN",
 create: "YARAT",
 discover: "KEŞFET",
@@ -80,6 +86,8 @@ welcomeDesc: "Her dansçıya, her yönteme ve yolculuğun her aşamasına açık
       contact: "İletişim"
     },
     nl: {
+      contactDesc: "Voor vragen, suggesties en balletgerelateerde zaken.",
+email: "E-mail",
       train: "TRAINEN",
 create: "CREËREN",
 discover: "ONTDEKKEN",
@@ -114,6 +122,8 @@ contact: "Contact",
     },
 
     fr: {
+      contactDesc: "Pour toute question, suggestion ou demande concernant le ballet.",
+email: "E-mail",
       train: "S’ENTRAÎNER",
 create: "CRÉER",
 discover: "DÉCOUVRIR",
@@ -145,6 +155,8 @@ welcomeDesc: "Un espace pour chaque danseur, chaque méthode et chaque étape du
     },
 
     it: {
+      contactDesc: "Per domande, suggerimenti e richieste relative al balletto.",
+email: "E-mail",
       train: "ALLENARSI",
 create: "CREARE",
 discover: "SCOPRIRE",
@@ -176,6 +188,8 @@ welcomeDesc: "Uno spazio per ogni danzatore, ogni metodo e ogni fase del percors
     },
 
     ar: {
+      contactDesc: "للأسئلة والاقتراحات والاستفسارات المتعلقة بالباليه.",
+email: "البريد الإلكتروني",
       train: "تدرّب",
 create: "ابتكر",
 discover: "اكتشف",
@@ -206,7 +220,8 @@ welcomeDesc: "مساحة لكل راقص، ولكل منهج، ولكل مرحل
       journal: "يومياتي في الباليه"
     },
 
-    zh: {
+    zh: {contactDesc: "如有任何问题、建议或芭蕾相关咨询，欢迎联系。",
+email: "电子邮件",
       train: "训练",
 create: "创作",
 discover: "探索",
@@ -237,7 +252,8 @@ welcomeDesc: "为每一位舞者、每一种训练体系和每一个成长阶段
       journal: "我的芭蕾日记"
     },
 
-    ja: {
+    ja: {contactDesc: "ご質問、ご提案、バレエに関するお問い合わせはこちらへ。",
+email: "メール",
       train: "練習",
 create: "創作",
 discover: "発見",
@@ -269,6 +285,8 @@ welcomeDesc: "すべてのダンサー、すべてのメソッド、そして成
     },
 
     ko: {
+      contactDesc: "질문, 제안 및 발레 관련 문의를 환영합니다.",
+email: "이메일",
       train: "연습",
 create: "창작",
 discover: "발견",
@@ -300,6 +318,8 @@ welcomeDesc: "모든 무용수, 모든 메소드, 그리고 여정의 모든 단
     },
 
     ru: {
+      contactDesc: "Для вопросов, предложений и обращений, связанных с балетом.",
+email: "Электронная почта",
       train: "ТРЕНИРОВАТЬСЯ",
 create: "СОЗДАВАТЬ",
 discover: "ОТКРЫВАТЬ",
@@ -331,6 +351,8 @@ welcomeDesc: "Пространство для каждого танцора, к�
     },
 
     uk: {
+      contactDesc: "Для запитань, пропозицій та звернень, пов’язаних із балетом.",
+email: "Електронна пошта",
       train: "ТРЕНУВАТИСЯ",
 create: "СТВОРЮВАТИ",
 discover: "ВІДКРИВАТИ",
@@ -362,6 +384,8 @@ welcomeDesc: "Простір для кожного танцівника, кож�
     },
 
     de: {
+      contactDesc: "Für Fragen, Anregungen und Anfragen rund um das Ballett.",
+email: "E-Mail",
       train: "TRAINIEREN",
 create: "GESTALTEN",
 discover: "ENTDECKEN",
@@ -392,7 +416,10 @@ welcomeDesc: "Ein Raum für alle Tanzenden, jede Methode und jede Etappe des Weg
       journal: "Mein Balletttagebuch"
     },
 
-    pl: {train: "TRENUJ",
+    pl: {
+      contactDesc: "W sprawie pytań, sugestii i zapytań dotyczących baletu.",
+email: "E-mail",
+      train: "TRENUJ",
 create: "TWÓRZ",
 discover: "ODKRYWAJ",
 learn: "UCZ SIĘ",
