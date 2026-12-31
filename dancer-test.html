@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1">
+  <title>Ballet with S. | Dancer Studio</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #FDFBF7;
+      color: #76283F;
+      font-family: Georgia, serif;
+      text-align: center;
+    }
+
+    h1 {
+      font-weight: normal;
+      font-style: italic;
+    }
+
+    #stage {
+      width: 92%;
+      height: 420px;
+      margin: 20px auto;
+      border: 1px solid #B99BA5;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    button {
+      background: #F5E6EA;
+      color: #76283F;
+      border: 1px solid #B99BA5;
+      border-radius: 5px;
+      padding: 12px 20px;
+      margin: 4px;
+      font-family: inherit;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #status {
+      padding: 12px;
+      font-size: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>The Dancer Studio</h1>
+  <p>Three-dimensional model testing</p>
+
+  <div id="stage"></div>
+
+  <button id="front">Front</button>
+  <button id="side">Side</button>
+  <button id="back">Back</button>
+  <button id="rotate">Rotate</button>
+
+  <p id="status">Loading 3D environment...</p>
+
+  <script type="module">
+
+    const status = document.getElementById("status");
+
+    try {
+
+      const THREE = await import(
+        "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      );
+
+      const stage = document.getElementById("stage");
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color("#FDFBF7");
+
+      const camera = new THREE.PerspectiveCamera(
+        35,
+        stage.clientWidth / stage.clientHeight,
+        0.1,
+        100
+      );
+
+      camera.position.set(0, 1.5, 5);
+      camera.lookAt(0, 1, 0);
+
+      const renderer = new THREE.WebGLRenderer({
+        antialias: true
+      });
+
+      renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio, 2)
+      );
+
+      renderer.setSize(
+        stage.clientWidth,
+        stage.clientHeight
+      );
+
+      stage.appendChild(renderer.domElement);
+
+      scene.add(
+        new THREE.HemisphereLight(
+          0xffffff, 0xb9a7a0, 2
+        )
+      );
+
+      const light = new THREE.DirectionalLight(
+        0xffffff, 3
+      );
+
+      light.position.set(3, 5, 4);
+      scene.add(light);
+
+      const geometry = new THREE.BoxGeometry(
+        0.8, 1.4, 0.5
+      );
+
+      const material = new THREE.MeshStandardMaterial({
+        color: "#90475D",
+        roughness: 0.5
+      });
+
+      const model = new THREE.Mesh(
+        geometry, material
+      );
+
+      model.position.y = 1;
+      scene.add(model);
+
+      const marker = new THREE.Mesh(
+        new THREE.SphereGeometry(0.12, 24, 24),
+        new THREE.MeshStandardMaterial({
+          color: "#F5E6EA"
+        })
+      );
+
+      marker.position.set(0, 0.4, 0.25);
+      model.add(marker);
+
+      let rotating = false;
+
+      function setView(angle) {
+        rotating = false;
+        model.rotation.y = angle;
+      }
+
+      document.getElementById("front").onclick =
+        () => setView(0);
+
+      document.getElementById("side").onclick =
+        () => setView(Math.PI / 2);
+
+      document.getElementById("back").onclick =
+        () => setView(Math.PI);
+
+      document.getElementById("rotate").onclick =
+        () => { rotating = !rotating; };
+
+      renderer.setAnimationLoop(() => {
+        if (rotating) {
+          model.rotation.y += 0.01;
+        }
+
+        renderer.render(scene, camera);
+      });
+
+      window.addEventListener("resize", () => {
+        camera.aspect =
+          stage.clientWidth / stage.clientHeight;
+
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(
+          stage.clientWidth,
+          stage.clientHeight
+        );
+      });
+
+      status.textContent =
+        "3D environment ready. Model asset pending.";
+
+    } catch (error) {
+
+      status.textContent =
+        "Unable to load 3D environment: " +
+        error.message;
+
+    }
+
+  </script>
+
+</body>
+</html>
