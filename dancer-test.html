@@ -415,6 +415,11 @@ const rightFoot = scene.getObjectByName("RightFoot");
 
 const leftFootOriginal = leftFoot.quaternion.clone();
 const rightFootOriginal = rightFoot.quaternion.clone();
+      const leftToe = scene.getObjectByName("LeftToeBase");
+const rightToe = scene.getObjectByName("RightToeBase");
+
+const leftToeOriginal = leftToe.quaternion.clone();
+const rightToeOriginal = rightToe.quaternion.clone();
 const turnoutPanel = document.createElement("div");
 
 turnoutPanel.innerHTML = `
@@ -478,6 +483,10 @@ rightFoot.quaternion.copy(rightFootOriginal);
 
 leftFoot.rotateX(-radians * 1.45);
 rightFoot.rotateX(-radians * 1.40);
+  leftToe.quaternion.copy(leftToeOriginal);
+rightToe.quaternion.copy(rightToeOriginal);
+
+leftToe.rotateX(-3 * Math.PI / 180);
   document.getElementById("spacingValue")
     .textContent = spacing + "°";
 }
