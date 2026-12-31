@@ -449,6 +449,182 @@ welcomeDesc: "Przestrzeń dla każdego tancerza, każdej metody i każdego etapu
       journal: "Mój dziennik baletowy"
     }
   };
+
+  const practiceKeys = [
+  "personalise", "dressingRoom", "dressingRoomDesc",
+  "prepare", "warmup", "warmupDesc",
+  "foundation", "barre", "barreDesc",
+  "balance", "centre", "centreDesc",
+  "control", "adagio", "adagioDesc",
+  "elevation", "petitAllegro", "petitAllegroDesc",
+  "flight", "grandAllegro", "grandAllegroDesc",
+  "recover", "cooldown", "cooldownDesc",
+  "restore", "postClassStretching", "postClassStretchingDesc"
+];
+
+const practiceTranslations = {
+  en: [
+    "PERSONALISE", "The Dressing Room", "Personalise your character.",
+    "PREPARE", "Warm-up", "Prepare your body for class.",
+    "FOUNDATION", "Barre", "Develop strength, alignment and technique.",
+    "BALANCE", "Centre", "Explore balance and coordination.",
+    "CONTROL", "Adagio", "Develop grace, stability and control.",
+    "ELEVATION", "Petit Allegro", "Practise light and precise jumps.",
+    "FLIGHT", "Grand Allegro", "Explore expansive travelling jumps.",
+    "RECOVER", "Cool-down", "Gradually release muscular tension.",
+    "RESTORE", "Post-class Stretching", "Restore mobility and flexibility."
+  ],
+
+  nl: [
+    "PERSONALISEER", "De kleedkamer", "Personaliseer je personage.",
+    "BEREID JE VOOR", "Warming-up", "Bereid je lichaam voor op de les.",
+    "BASIS", "Barre", "Ontwikkel kracht, uitlijning en techniek.",
+    "BALANS", "Centre", "Ontdek balans en coördinatie.",
+    "CONTROLE", "Adagio", "Ontwikkel gratie, stabiliteit en controle.",
+    "SPRONGKRACHT", "Petit Allegro", "Oefen lichte en precieze sprongen.",
+    "VLUCHT", "Grand Allegro", "Ontdek grote, verplaatsende sprongen.",
+    "HERSTEL", "Cooling-down", "Verminder geleidelijk de spierspanning.",
+    "ONTSPAN", "Rekken na de les", "Herstel mobiliteit en flexibiliteit."
+  ],
+
+  fr: [
+    "PERSONNALISER", "Le vestiaire", "Personnalisez votre personnage.",
+    "PRÉPARATION", "Échauffement", "Préparez votre corps pour le cours.",
+    "FONDAMENTAUX", "Barre", "Développez la force, l’alignement et la technique.",
+    "ÉQUILIBRE", "Milieu", "Explorez l’équilibre et la coordination.",
+    "MAÎTRISE", "Adage", "Développez la grâce, la stabilité et la maîtrise.",
+    "ÉLÉVATION", "Petit Allegro", "Travaillez des sauts légers et précis.",
+    "ENVOL", "Grand Allegro", "Explorez les grands sauts avec déplacement.",
+    "RÉCUPÉRATION", "Retour au calme", "Relâchez progressivement les tensions musculaires.",
+    "DÉTENTE", "Étirements après le cours", "Retrouvez mobilité et souplesse."
+  ],
+
+  it: [
+    "PERSONALIZZA", "Il camerino", "Personalizza il tuo personaggio.",
+    "PREPARAZIONE", "Riscaldamento", "Prepara il corpo per la lezione.",
+    "FONDAMENTI", "Sbarra", "Sviluppa forza, allineamento e tecnica.",
+    "EQUILIBRIO", "Centro", "Esplora equilibrio e coordinazione.",
+    "CONTROLLO", "Adagio", "Sviluppa grazia, stabilità e controllo.",
+    "ELEVAZIONE", "Petit Allegro", "Esercitati con salti leggeri e precisi.",
+    "VOLO", "Grand Allegro", "Esplora ampi salti con spostamento.",
+    "RECUPERO", "Defaticamento", "Rilascia gradualmente la tensione muscolare.",
+    "RIGENERAZIONE", "Stretching dopo la lezione", "Ripristina mobilità e flessibilità."
+  ],
+
+  ar: [
+    "تخصيص", "غرفة تبديل الملابس", "خصص شخصيتك.",
+    "استعداد", "الإحماء", "هيئ جسمك للدرس.",
+    "الأساسيات", "تمارين البار", "طور القوة والمحاذاة والتقنية.",
+    "التوازن", "تمارين الوسط", "استكشف التوازن والتنسيق الحركي.",
+    "التحكم", "أداجيو", "طور الرشاقة والثبات والتحكم.",
+    "الارتفاع", "بيتي أليغرو", "تدرب على القفزات الخفيفة والدقيقة.",
+    "التحليق", "غراند أليغرو", "استكشف القفزات الواسعة مع الانتقال.",
+    "التعافي", "التهدئة", "خفف التوتر العضلي تدريجياً.",
+    "الاستعادة", "تمارين الإطالة بعد الدرس", "استعد القدرة على الحركة والمرونة."
+  ],
+
+  zh: [
+    "个性化", "更衣室", "自定义你的角色。",
+    "准备", "热身", "为芭蕾课程做好身体准备。",
+    "基础", "把杆练习", "培养力量、身体对位和技巧。",
+    "平衡", "中间练习", "探索平衡与协调能力。",
+    "控制", "慢板练习", "培养优雅、稳定性和控制力。",
+    "腾跃", "小跳练习", "练习轻盈而精准的跳跃。",
+    "飞跃", "大跳练习", "探索大幅度的移动跳跃。",
+    "恢复", "放松练习", "逐渐释放肌肉紧张。",
+    "舒展", "课后拉伸", "恢复活动能力和柔韧性。"
+  ],
+
+  ja: [
+    "カスタマイズ", "更衣室", "キャラクターをカスタマイズしましょう。",
+    "準備", "ウォームアップ", "レッスンに向けて体を準備しましょう。",
+    "基礎", "バーレッスン", "筋力、アライメント、技術を養いましょう。",
+    "バランス", "センターレッスン", "バランスと協調性を養いましょう。",
+    "コントロール", "アダージオ", "優雅さ、安定性、コントロールを養いましょう。",
+    "跳躍", "プティ・アレグロ", "軽やかで正確なジャンプを練習しましょう。",
+    "飛翔", "グラン・アレグロ", "大きく移動するジャンプを練習しましょう。",
+    "回復", "クールダウン", "筋肉の緊張を徐々にほぐしましょう。",
+    "リラックス", "レッスン後のストレッチ", "可動性と柔軟性を取り戻しましょう。"
+  ],
+
+  ko: [
+    "꾸미기", "탈의실", "나만의 캐릭터를 꾸며 보세요.",
+    "준비", "워밍업", "수업을 위해 몸을 준비하세요.",
+    "기초", "바 연습", "근력, 신체 정렬 및 테크닉을 향상시키세요.",
+    "균형", "센터 연습", "균형 감각과 협응력을 기르세요.",
+    "조절", "아다지오", "우아함, 안정성 및 조절 능력을 기르세요.",
+    "도약", "쁘띠 알레그로", "가볍고 정확한 점프를 연습하세요.",
+    "비상", "그랑 알레그로", "크게 이동하는 점프를 연습하세요.",
+    "회복", "쿨다운", "근육의 긴장을 서서히 풀어 주세요.",
+    "이완", "수업 후 스트레칭", "가동성과 유연성을 회복하세요."
+  ],
+
+  ru: [
+    "ПЕРСОНАЛИЗАЦИЯ", "Гардеробная", "Настройте своего персонажа.",
+    "ПОДГОТОВКА", "Разминка", "Подготовьте тело к занятию.",
+    "ОСНОВА", "Экзерсис у станка", "Развивайте силу, правильную постановку корпуса и технику.",
+    "РАВНОВЕСИЕ", "Экзерсис на середине", "Развивайте равновесие и координацию.",
+    "КОНТРОЛЬ", "Адажио", "Развивайте грацию, устойчивость и контроль.",
+    "ПРЫЖКИ", "Маленькое аллегро", "Отрабатывайте лёгкие и точные прыжки.",
+    "ПОЛЁТ", "Большое аллегро", "Осваивайте большие прыжки с продвижением.",
+    "ВОССТАНОВЛЕНИЕ", "Заминка", "Постепенно снимайте мышечное напряжение.",
+    "РАССЛАБЛЕНИЕ", "Растяжка после занятия", "Восстанавливайте подвижность и гибкость."
+  ],
+
+  uk: [
+    "ПЕРСОНАЛІЗАЦІЯ", "Гардеробна", "Налаштуйте свого персонажа.",
+    "ПІДГОТОВКА", "Розминка", "Підготуйте тіло до заняття.",
+    "ОСНОВА", "Екзерсис біля станка", "Розвивайте силу, правильне положення тіла й техніку.",
+    "РІВНОВАГА", "Екзерсис на середині", "Розвивайте рівновагу та координацію.",
+    "КОНТРОЛЬ", "Адажіо", "Розвивайте грацію, стійкість і контроль.",
+    "СТРИБКИ", "Мале алегро", "Відпрацьовуйте легкі й точні стрибки.",
+    "ПОЛІТ", "Велике алегро", "Опануйте великі стрибки з переміщенням.",
+    "ВІДНОВЛЕННЯ", "Заминка", "Поступово знімайте м’язове напруження.",
+    "РОЗСЛАБЛЕННЯ", "Розтягування після заняття", "Відновлюйте рухливість і гнучкість."
+  ],
+
+  de: [
+    "PERSONALISIEREN", "Die Garderobe", "Gestalte deinen Charakter.",
+    "VORBEREITUNG", "Aufwärmen", "Bereite deinen Körper auf den Unterricht vor.",
+    "GRUNDLAGEN", "Stangentraining", "Entwickle Kraft, Körperausrichtung und Technik.",
+    "BALANCE", "Mitte", "Erkunde Gleichgewicht und Koordination.",
+    "KONTROLLE", "Adagio", "Entwickle Anmut, Stabilität und Kontrolle.",
+    "SPRUNGHÖHE", "Petit Allegro", "Übe leichte und präzise Sprünge.",
+    "FLUG", "Grand Allegro", "Erkunde raumgreifende Sprünge.",
+    "ERHOLUNG", "Abwärmen", "Löse allmählich muskuläre Spannungen.",
+    "REGENERATION", "Dehnen nach dem Unterricht", "Stelle Beweglichkeit und Flexibilität wieder her."
+  ],
+
+  pl: [
+    "PERSONALIZACJA", "Garderoba", "Spersonalizuj swoją postać.",
+    "PRZYGOTOWANIE", "Rozgrzewka", "Przygotuj ciało do zajęć.",
+    "PODSTAWY", "Ćwiczenia przy drążku", "Rozwijaj siłę, prawidłowe ustawienie ciała i technikę.",
+    "RÓWNOWAGA", "Ćwiczenia na środku", "Rozwijaj równowagę i koordynację.",
+    "KONTROLA", "Adagio", "Rozwijaj grację, stabilność i kontrolę.",
+    "UNIESIENIE", "Petit Allegro", "Ćwicz lekkie i precyzyjne skoki.",
+    "LOT", "Grand Allegro", "Poznawaj obszerne skoki z przemieszczaniem.",
+    "REGENERACJA", "Wyciszenie", "Stopniowo zmniejszaj napięcie mięśniowe.",
+    "ROZLUŹNIENIE", "Rozciąganie po zajęciach", "Przywróć mobilność i elastyczność."
+  ],
+
+  tr: [
+    "KİŞİSELLEŞTİR", "Soyunma Odası", "Karakterini kişiselleştir.",
+    "HAZIRLIK", "Isınma", "Vücudunu derse hazırla.",
+    "TEMEL", "Bar Çalışmaları", "Gücünü, vücut hizanı ve tekniğini geliştir.",
+    "DENGE", "Orta Çalışmaları", "Denge ve koordinasyonunu geliştir.",
+    "KONTROL", "Adagio", "Zarafet, istikrar ve kontrolünü geliştir.",
+    "YÜKSELİŞ", "Petit Allegro", "Hafif ve kontrollü sıçramalar çalış.",
+    "UÇUŞ", "Grand Allegro", "Geniş ve ilerleyerek yapılan sıçramaları keşfet.",
+    "TOPARLANMA", "Soğuma", "Kas gerginliğini yavaşça azalt.",
+    "ESNEKLİK", "Ders Sonrası Esneme", "Hareket kabiliyetini ve esnekliğini geri kazan."
+  ]
+};
+
+Object.entries(practiceTranslations).forEach(([lang, values]) => {
+  practiceKeys.forEach((key, index) => {
+    translations[lang][key] = values[index];
+  });
+});
 const extraTranslations = {
   en: ["My Ballet Notes", "My Ballet Planner", "Contact me"],
   nl: ["Mijn balletaantekeningen", "Mijn balletplanner", "Neem contact met mij op"],
