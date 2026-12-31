@@ -723,7 +723,64 @@ armBones.forEach(name => {
     armPanel.appendChild(row);
   });
 });
-const boneNames = new Set();
+stage.style.position = "sticky";
+stage.style.top = "0";
+stage.style.zIndex = "100";
+stage.style.height = "36dvh";
+stage.style.background = "#FDFBF7";
+fitCamera();
+
+let jointControls = [];
+
+Array.from(armPanel.children).forEach(element => {
+  if (element.tagName === "H3") {
+    jointControls = [];
+    const controls = jointControls;
+
+    const reset = document.createElement("button");
+    reset.textContent = "Reset";
+    reset.onclick = () => {
+      controls.forEach(control => control(0));
+    };
+
+    element.appendChild(reset);
+  }
+
+  const slider = element.querySelector('input[type="range"]');
+  if (!slider) return;
+
+  slider.style.display = "none";
+
+  const number = document.createElement("input");
+  number.type = "number";
+  number.min = "-180";
+  number.max = "180";
+  number.step = "1";
+  number.value = slider.value;
+  number.style.cssText =
+    "width:65px;padding:8px;text-align:center;font-size:16px;";
+
+  const update = value => {
+    value = Math.max(-180, Math.min(180, value));
+    number.value = value;
+    slider.value = value;
+    slider.dispatchEvent(new Event("input"));
+  };
+
+  number.onchange = () => update(Number(number.value));
+
+  const minus = document.createElement("button");
+  minus.textContent = "−";
+  minus.onclick = () => update(Number(number.value) - 1);
+
+  const plus = document.createElement("button");
+  plus.textContent = "+";
+  plus.onclick = () => update(Number(number.value) + 1);
+
+  element.append(minus, number, plus);
+  jointControls.push(update);
+});
+      const boneNames = new Set();
 const morphNames = new Set();
 let meshCount = 0;
 let skinnedMeshCount = 0;
