@@ -469,7 +469,31 @@ border-radius: 0;
   font-size: 24px;
   cursor: pointer;
 }
+#languageToggle {
+  position: fixed;
+  top: 60px;
+  left: 16px;
+  z-index: 1099;
+  background: transparent;
+  color: var(--ivory);
+  border: none;
+  border-radius: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
 
+#languageToggle svg {
+  width: 22px;
+  height: 22px;
+}
+
+#menuToggle[aria-expanded="true"] + #languageToggle {
+  visibility: hidden;
+}
  #menuToggle[aria-expanded="true"] {
   color: var(--burgundy);
  }
@@ -707,7 +731,17 @@ border-radius: 0;
   aria-label="Open navigation menu"
   aria-controls="slideMenu"
   aria-expanded="false">☰</button>
-
+<button id="languageToggle" type="button"
+  aria-label="Choose language"
+  aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.5"
+    aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/>
+    <ellipse cx="12" cy="12" rx="4.5" ry="10"/>
+    <path d="M2 12h20 M4 7h16 M4 17h16"/>
+  </svg>
+</button>
 <div id="menuOverlay"></div>
 
 <aside id="slideMenu" aria-label="Main navigation">
@@ -729,7 +763,27 @@ border-radius: 0;
     Yours, S.
   </p>
 </aside>
+<div id="languagePanel" hidden>
+  <label for="languageSelector">Language</label>
+  <select id="languageSelector" aria-label="Choose language"></select>
+</div>
+ <script>
+(function () {
+  const globe = document.getElementById("languageToggle");
+  const panel = document.getElementById("languagePanel");
+  const selector = document.getElementById("languageSelector");
 
+  globe.addEventListener("click", function () {
+    panel.hidden = !panel.hidden;
+    globe.setAttribute("aria-expanded", String(!panel.hidden));
+  });
+
+  selector.addEventListener("change", function () {
+    panel.hidden = true;
+    globe.setAttribute("aria-expanded", "false");
+  });
+})();
+ </script>
  <script>
 (function () {
   const toggle = document.getElementById("menuToggle");
