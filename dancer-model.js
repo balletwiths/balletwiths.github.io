@@ -94,6 +94,24 @@
           L120 250
           Q${female ? 113 : 122} 225 134 197
           Q${female ? 139 : 128} 180 ${female ? 128 : 119} 155 Z"/>
+        <!-- Ballet skirt -->
+        ${a.skirtStyle === "wrap" ? `
+          <g fill="${a.skirt}" opacity="0.85">
+            <path d="M134 197 Q150 202 166 197
+              Q180 240 195 280
+              Q150 305 105 280
+              Q122 235 134 197 Z"/>
+            <path d="M166 199 Q148 244 112 283"
+              fill="none" stroke-opacity="0.5"/>
+          </g>
+        ` : a.skirtStyle === "pull-on" ? `
+          <g fill="${a.skirt}" opacity="0.85">
+            <path d="M134 197 Q150 202 166 197
+              L190 282 Q150 298 110 282 Z"/>
+            <path d="M134 197 Q150 202 166 197
+              L168 204 Q150 209 132 204 Z"/>
+          </g>
+        ` : ""}
 
         <!-- Faceless head -->
         <path fill="${skin}"
