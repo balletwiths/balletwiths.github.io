@@ -217,6 +217,23 @@ modelReport.textContent =
   "MODEL PARTS:\n" + modelParts.join("\n");
 
 document.body.appendChild(modelReport);
+      dancer.traverse((part) => {
+  if (!part.isMesh) return;
+
+  const materials = Array.isArray(part.material)
+    ? part.material
+    : [part.material];
+
+  materials.forEach((m) => {
+    modelReport.textContent +=
+      "\n\nMaterial: " + m.name +
+      "\nTexture: " + (m.map ? "Yes" : "No") +
+      "\nUV coordinates: " +
+      (part.geometry.attributes.uv ? "Yes" : "No") +
+      "\nVertex colours: " +
+      (part.geometry.attributes.color ? "Yes" : "No");
+  });
+});
       const bounds = new THREE.Box3()
         .setFromObject(dancer);
 
