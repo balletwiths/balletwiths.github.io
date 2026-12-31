@@ -677,6 +677,20 @@ border-radius: 0;
   cursor: pointer;
   padding: 4px 10px;
 }
+ #practice .home-carousel {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 14px;
+  padding-bottom: 12px;
+}
+
+#practice .home-carousel > .tile {
+  flex: 0 0 calc(50% - 7px);
+  min-width: 0;
+  scroll-snap-align: start;
+}
 </style>
 </head>
 
