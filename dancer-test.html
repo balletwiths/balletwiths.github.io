@@ -234,6 +234,35 @@ document.body.appendChild(modelReport);
       (part.geometry.attributes.color ? "Yes" : "No");
   });
 });
+      dancer.traverse((part) => {
+  if (!part.isMesh) return;
+
+  const materials = Array.isArray(part.material)
+    ? part.material
+    : [part.material];
+
+  materials.forEach((m) => {
+    if (!m.map || !m.map.image) return;
+
+    const image = m.map.image;
+    const canvas = document.createElement("canvas");
+
+    canvas.width = image.width;
+    canvas.height = image.height;
+
+    canvas.style.cssText =
+      "display:block;width:90%;height:auto;margin:20px auto;border:1px solid #B99BA5;";
+
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(image, 0, 0);
+
+    const heading = document.createElement("h2");
+    heading.textContent = "Texture Preview";
+
+    modelReport.after(heading);
+    heading.after(canvas);
+  });
+});
       const bounds = new THREE.Box3()
         .setFromObject(dancer);
 
