@@ -401,7 +401,56 @@
         "Dancer ready. Animations found: " +
         (clips.map(clip => clip.name).join(", ")
           || "None");
+const boneNames = new Set();
+const morphNames = new Set();
+let meshCount = 0;
+let skinnedMeshCount = 0;
 
+scene.traverse(function (object) {
+  if (object.isBone) {
+    boneNames.add(object.name);
+  }
+
+  if (object.isMesh) {
+    meshCount++;
+  }
+
+  if (object.isSkinnedMesh) {
+    skinnedMeshCount++;
+  }
+
+  if (object.morphTargetDictionary) {
+    Object.keys(object.morphTargetDictionary)
+      .forEach(function (name) {
+        morphNames.add(name);
+      });
+  }
+});
+
+const report = document.createElement("pre");
+
+report.style.cssText =
+  "white-space:pre-wrap;overflow-wrap:anywhere;" +
+  "text-align:left;padding:16px;margin:20px;" +
+  "background:#F5E6EA;border:1px solid #B58D99;" +
+  "font-size:13px;border-radius:8px;";
+
+report.textContent = [
+  "MODEL INSPECTION",
+  "",
+  "Meshes: " + meshCount,
+  "Skinned meshes: " + skinnedMeshCount,
+  "Bones: " + boneNames.size,
+  "Morph targets: " + morphNames.size,
+  "",
+  "BONE NAMES:",
+  ...boneNames,
+  "",
+  "MORPH TARGET NAMES:",
+  ...(morphNames.size ? morphNames : ["None found"])
+].join("\n");
+
+status.insertAdjacentElement("afterend", report);
     } catch (error) {
 
       status.textContent =
