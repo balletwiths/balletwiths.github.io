@@ -441,11 +441,136 @@ nav::-webkit-scrollbar {
 #warmup h3 {
   color: #90475D;
 }
+
+ #menuToggle {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1100;
+  background: var(--ivory);
+  color: var(--burgundy);
+  border: 1px solid var(--burgundy);
+  border-radius: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+#slideMenu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 290px;
+  max-width: 85vw;
+  height: 100dvh;
+  background: var(--ivory);
+  border-right: 4px double var(--burgundy);
+  box-sizing: border-box;
+  padding: 70px 20px 30px;
+  overflow-y: auto;
+  z-index: 1050;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.35s ease, visibility 0.35s;
+}
+
+#slideMenu.open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+#slideMenu button {
+  display: block;
+  width: 100%;
+  padding: 15px 8px;
+  background: transparent;
+  color: var(--burgundy);
+  border: none;
+  border-bottom: 1px solid #D8BEC6;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  text-align: left;
+  cursor: pointer;
+}
+
+#menuOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1040;
+  display: none;
+}
+
+#menuOverlay.open {
+  display: block;
+}
 </style>
 </head>
 
 <body>
+<button id="menuToggle" type="button"
+  aria-label="Open navigation menu"
+  aria-controls="slideMenu"
+  aria-expanded="false">☰</button>
 
+<div id="menuOverlay"></div>
+
+<aside id="slideMenu" aria-label="Main navigation">
+  <h2 style="text-align:center; font-style:italic;">
+    Ballet with S.
+  </h2>
+
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('practice')">Guided Practice</button>
+  <button onclick="showPage('atelier')">The Combination Atelier</button>
+  <button onclick="showPage('dictionary')">Ballet Dictionary</button>
+  <button onclick="showPage('classroom')">The Ballet Classroom</button>
+  <button onclick="showPage('music')">Music Studio</button>
+  <button onclick="showPage('journal')">My Ballet Journal</button>
+ <button onclick="showPage('notes')">My Ballet Notes</button>
+<button onclick="showPage('planner')">My Ballet Planner</button>
+
+  <p style="text-align:center; font-style:italic; margin-top:35px;">
+    Yours, S.
+  </p>
+</aside>
+
+ <script>
+(function () {
+  const toggle = document.getElementById("menuToggle");
+  const menu = document.getElementById("slideMenu");
+  const overlay = document.getElementById("menuOverlay");
+
+  function setMenu(open) {
+    menu.classList.toggle("open", open);
+    overlay.classList.toggle("open", open);
+    toggle.textContent = open ? "×" : "☰";
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label",
+      open ? "Close navigation menu" : "Open navigation menu");
+  }
+
+  toggle.addEventListener("click", function () {
+    setMenu(!menu.classList.contains("open"));
+  });
+
+  overlay.addEventListener("click", function () {
+    setMenu(false);
+  });
+
+  menu.querySelectorAll("button").forEach(function (button) {
+    button.addEventListener("click", function () {
+      setMenu(false);
+    });
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") setMenu(false);
+  });
+})();
+ </script>
 <header>
   <div class="subtitle">The Art of Classical Ballet</div>
   <h1>
