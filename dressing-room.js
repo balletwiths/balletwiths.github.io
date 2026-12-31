@@ -11,6 +11,8 @@
     skin: "#E5BD9D",
     hair: "#493026",
     outfit: "#76283F",
+     skirt: "#76283F",
+skirtStyle: "none",
     tights: "#EBC5CE",
     shoes: "#D6A4AF",
     view: "front"
@@ -46,6 +48,18 @@
       "#AF554F",
       "#C7B6A1"
     ],
+     skirt: [
+  "#76283F",
+  "#171717",
+  "#F4F0E7",
+  "#D9A5B5",
+  "#A99ABB",
+  "#A8B9CE",
+  "#839B89",
+  "#24354D",
+  "#AF554F",
+  "#C7B6A1"
+],
     tights: [
       "#EBC5CE",
       "#F4F0E7",
@@ -84,12 +98,15 @@
       }
     });
 
-    ["outfit", "tights", "shoes"].forEach(function (key) {
+    ["outfit", "skirt", "tights", "shoes"].forEach(function (key) {
       if (/^#[0-9a-f]{6}$/i.test(settings[key])) {
         result[key] = settings[key];
       }
     });
-
+if (["none", "wrap", "pull-on"].includes(settings.skirtStyle)) {
+  result.skirtStyle = settings.skirtStyle;
+}
+     
     return result;
   }
 
@@ -197,7 +214,21 @@
       align-items: center;
       gap: 6px;
     }
+#dressingRoomControls #drCategories {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 4px;
+  margin: 6px 0;
+}
 
+#dressingRoomControls #drCategories .dr-button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 6px 2px;
+  font-size: 15px;
+  white-space: nowrap;
+}
     #dressingRoomControls .dr-swatch {
       width: 36px;
       height: 36px;
@@ -266,6 +297,40 @@
       color: var(--burgundy);
       font-size: 17px;
     }
+    #drColours .dr-group .dr-options {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  padding: 6px;
+  max-width: 100%;
+  box-sizing: border-box;
+  touch-action: pan-x;
+}
+
+#drColours .dr-swatch,
+#drColours input[type="color"] {
+  flex-shrink: 0;
+}
+
+#dressingRoomControls .dr-button {
+  padding: 5px 10px;
+  font-size: 16px;
+}
+
+#dressingRoomControls .dr-label {
+  font-size: 17px;
+  margin-bottom: 2px;
+}
+
+.dr-preview svg {
+  height: 26dvh !important;
+  max-height: 240px;
+}
+
+#dressingRoomControls .dr-status {
+  min-height: 0;
+  margin: 4px 0;
+}
   `;
 
   document.head.appendChild(style);
@@ -274,6 +339,7 @@
     skin: "Skin tone",
     hair: "Natural hair colour",
     outfit: "Leotard / shirt",
+     skirt: "Skirt colour",
     tights: "Tights",
     shoes: "Ballet slippers"
   };
@@ -297,13 +363,14 @@
         ${window.BalletDancerModel.draw(dancer)}
       </div>
       <div class="dr-group">
-        <span class="dr-label">Dancer</span>
+        
         <div class="dr-options" id="drGender"></div>
       </div>
       <div class="dr-options" id="drCategories">
   <button type="button" class="dr-button" data-part="skin">Skin</button>
   <button type="button" class="dr-button" data-part="hair">Hair</button>
   <button type="button" class="dr-button" data-part="outfit">Outfit</button>
+  <button type="button" class="dr-button" data-part="skirt">Skirt</button>
   <button type="button" class="dr-button" data-part="tights">Tights</button>
   <button type="button" class="dr-button" data-part="shoes">Shoes</button>
 </div>
@@ -369,7 +436,14 @@ room.querySelectorAll("#drCategories button").forEach(function (button) {
     render();
   };
 });
+if (activePart === "skirt") {
+  const styles = document.createElement("div");
+  styles.className = "dr-options";
+  styles.id = "drSkirtStyles";
+  document.getElementById("drColours").appendChild(styles);
 
+  choices("drSkirtStyles", "skirtStyle", ["none", "wrap", "pull-on"]);
+}
 Object.keys(names).filter(function (key) {
   return key === activePart;
 }).forEach(function (key) {
@@ -416,7 +490,7 @@ Object.keys(names).filter(function (key) {
         options.appendChild(button);
       });
 
-      if (["outfit", "tights", "shoes"].includes(key)) {
+      if (["outfit", "skirt", "tights", "shoes"].includes(key)) {
         const picker = document.createElement("input");
 
         picker.type = "color";
