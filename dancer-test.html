@@ -333,6 +333,24 @@ picker.addEventListener("input", () => {
 
     modelReport.after(heading);
     heading.after(canvas);
+    const downloadButton = document.createElement("button");
+downloadButton.textContent = "Download Original Texture";
+downloadButton.style.cssText =
+  "display:block;margin:20px auto;padding:12px;cursor:pointer;";
+
+downloadButton.onclick = () => {
+  const original = document.createElement("canvas");
+  original.width = image.width;
+  original.height = image.height;
+  original.getContext("2d").drawImage(image, 0, 0);
+
+  const link = document.createElement("a");
+  link.download = "original-texture.png";
+  link.href = original.toDataURL("image/png");
+  link.click();
+};
+
+canvas.after(downloadButton);
   });
 });
       const bounds = new THREE.Box3()
