@@ -202,7 +202,7 @@
       });
 
     const selector =
-      document.getElementById("languageSelect");
+      document.getElementById("languageSelector");
 
     if (selector) {
       selector.value = currentLanguage;
@@ -231,7 +231,7 @@
 
   function initialise() {
     const selector =
-      document.getElementById("languageSelect");
+      document.getElementById("languageSelector");
 
     if (selector) {
       selector.replaceChildren();
