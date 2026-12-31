@@ -171,7 +171,28 @@
       journal: "Mój dziennik baletowy"
     }
   };
+const extraTranslations = {
+  en: ["My Ballet Notes", "My Ballet Planner", "Contact me"],
+  nl: ["Mijn balletaantekeningen", "Mijn balletplanner", "Neem contact met mij op"],
+  fr: ["Mes notes de ballet", "Mon agenda de ballet", "Contactez-moi"],
+  it: ["I miei appunti di balletto", "La mia agenda di balletto", "Contattami"],
+  ar: ["ملاحظاتي عن الباليه", "مخطط الباليه الخاص بي", "تواصل معي"],
+  zh: ["我的芭蕾笔记", "我的芭蕾计划", "联系我"],
+  ja: ["私のバレエノート", "私のバレエ手帳", "お問い合わせ"],
+  ko: ["나의 발레 노트", "나의 발레 플래너", "문의하기"],
+  ru: ["Мои балетные заметки", "Мой балетный планер", "Связаться со мной"],
+  uk: ["Мої балетні нотатки", "Мій балетний планер", "Зв’язатися зі мною"],
+  de: ["Meine Ballettnotizen", "Mein Ballettplaner", "Kontaktiere mich"],
+  pl: ["Moje notatki baletowe", "Mój planer baletowy", "Skontaktuj się ze mną"]
+};
 
+Object.entries(extraTranslations).forEach(([code, values]) => {
+  Object.assign(translations[code], {
+    notes: values[0],
+    planner: values[1],
+    contact: values[2]
+  });
+});
   let currentLanguage = "en";
 
   try {
