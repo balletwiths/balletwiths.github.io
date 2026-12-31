@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport"
     content="width=device-width, initial-scale=1">
+
   <title>Ballet with S. | Dancer Studio</title>
 
   <style>
@@ -23,7 +24,7 @@
 
     #stage {
       width: 92%;
-      height: 420px;
+      height: 440px;
       margin: 20px auto;
       border: 1px solid #B99BA5;
       border-radius: 8px;
@@ -35,11 +36,24 @@
       color: #76283F;
       border: 1px solid #B99BA5;
       border-radius: 5px;
-      padding: 12px 20px;
+      padding: 12px 16px;
       margin: 4px;
       font-family: inherit;
       font-size: 16px;
       cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.4;
+    }
+
+    button.active {
+      background: #76283F;
+      color: #FDFBF7;
+    }
+
+    .controls {
+      margin: 15px auto;
     }
 
     #status {
@@ -47,6 +61,16 @@
       font-size: 15px;
     }
   </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
 </head>
 
 <body>
@@ -56,12 +80,24 @@
 
   <div id="stage"></div>
 
-  <button id="front">Front</button>
-  <button id="side">Side</button>
-  <button id="back">Back</button>
-  <button id="rotate">Rotate</button>
+  <div class="controls">
+    <button id="front" disabled>Front</button>
+    <button id="side" disabled>Side</button>
+    <button id="back" disabled>Back</button>
+    <button id="rotate" disabled>Rotate</button>
+  </div>
 
-  <p id="status">Loading 3D environment...</p>
+  <div class="controls">
+    <h3>Movement</h3>
+
+    <button id="stand" disabled>Standing</button>
+    <button id="walk" disabled>Walking</button>
+    <button id="run" disabled>Running</button>
+  </div>
+
+  <p id="status" role="status">
+    Preparing the dancer...
+  </p>
 
   <script type="module">
 
@@ -69,24 +105,24 @@
 
     try {
 
-      const THREE = await import(
-        "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      const THREE = await import("three");
+
+      const { GLTFLoader } = await import(
+        "three/addons/loaders/GLTFLoader.js"
       );
 
       const stage = document.getElementById("stage");
 
       const scene = new THREE.Scene();
+
       scene.background = new THREE.Color("#FDFBF7");
 
       const camera = new THREE.PerspectiveCamera(
         35,
         stage.clientWidth / stage.clientHeight,
-        0.1,
+        0.01,
         100
       );
-
-      camera.position.set(0, 1.5, 5);
-      camera.lookAt(0, 1, 0);
 
       const renderer = new THREE.WebGLRenderer({
         antialias: true
@@ -101,93 +137,275 @@
         stage.clientHeight
       );
 
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+
       stage.appendChild(renderer.domElement);
 
       scene.add(
         new THREE.HemisphereLight(
-          0xffffff, 0xb9a7a0, 2
+          0xffffff,
+          0xb9a7a0,
+          2
         )
       );
 
-      const light = new THREE.DirectionalLight(
-        0xffffff, 3
+      const mainLight = new THREE.DirectionalLight(
+        0xffffff,
+        2.5
       );
 
-      light.position.set(3, 5, 4);
-      scene.add(light);
+      mainLight.position.set(3, 5, 4);
+      scene.add(mainLight);
 
-      const geometry = new THREE.BoxGeometry(
-        0.8, 1.4, 0.5
+      const fillLight = new THREE.DirectionalLight(
+        0xffffff,
+        1
       );
 
-      const material = new THREE.MeshStandardMaterial({
-        color: "#90475D",
-        roughness: 0.5
-      });
+      fillLight.position.set(-3, 3, -4);
+      scene.add(fillLight);
 
-      const model = new THREE.Mesh(
-        geometry, material
+      const pivot = new THREE.Group();
+      scene.add(pivot);
+
+      const loader = new GLTFLoader();
+
+      const gltf = await loader.loadAsync(
+        "./woman-base-character-rigged.glb",
+
+        (progress) => {
+
+          if (progress.total > 0) {
+
+            const percent = Math.round(
+              progress.loaded /
+              progress.total * 100
+            );
+
+            status.textContent =
+              "Loading dancer: " + percent + "%";
+
+          } else {
+
+            status.textContent =
+              "Loading dancer...";
+
+          }
+        }
       );
 
-      model.position.y = 1;
-      scene.add(model);
+      const dancer = gltf.scene;
 
-      const marker = new THREE.Mesh(
-        new THREE.SphereGeometry(0.12, 24, 24),
-        new THREE.MeshStandardMaterial({
-          color: "#F5E6EA"
-        })
+      const bounds = new THREE.Box3()
+        .setFromObject(dancer);
+
+      const size = bounds.getSize(
+        new THREE.Vector3()
       );
 
-      marker.position.set(0, 0.4, 0.25);
-      model.add(marker);
+      const center = bounds.getCenter(
+        new THREE.Vector3()
+      );
 
-      let rotating = false;
-
-      function setView(angle) {
-        rotating = false;
-        model.rotation.y = angle;
+      if (size.y <= 0) {
+        throw new Error("Invalid model dimensions.");
       }
 
-      document.getElementById("front").onclick =
-        () => setView(0);
+      const scale = 1.7 / size.y;
 
-      document.getElementById("side").onclick =
-        () => setView(Math.PI / 2);
+      const holder = new THREE.Group();
 
-      document.getElementById("back").onclick =
-        () => setView(Math.PI);
+      holder.scale.setScalar(scale);
 
-      document.getElementById("rotate").onclick =
-        () => { rotating = !rotating; };
+      dancer.position.x -= center.x;
+      dancer.position.y -= bounds.min.y;
+      dancer.position.z -= center.z;
 
-      renderer.setAnimationLoop(() => {
-        if (rotating) {
-          model.rotation.y += 0.01;
-        }
+      holder.add(dancer);
+      pivot.add(holder);
 
-        renderer.render(scene, camera);
-      });
+      const target = new THREE.Vector3(
+        0, 0.85, 0
+      );
 
-      window.addEventListener("resize", () => {
+      function fitCamera() {
+
         camera.aspect =
           stage.clientWidth / stage.clientHeight;
 
+        const verticalFov =
+          THREE.MathUtils.degToRad(camera.fov);
+
+        const horizontalFov = 2 * Math.atan(
+          Math.tan(verticalFov / 2) *
+          camera.aspect
+        );
+
+        const width = Math.hypot(
+          size.x, size.z
+        ) * scale;
+
+        const distance = Math.max(
+          0.85 / Math.tan(verticalFov / 2),
+          width / 2 / Math.tan(horizontalFov / 2)
+        ) * 1.4;
+
+        camera.position.set(
+          0, 0.85, distance
+        );
+
+        camera.lookAt(target);
         camera.updateProjectionMatrix();
 
         renderer.setSize(
           stage.clientWidth,
           stage.clientHeight
         );
+      }
+
+      fitCamera();
+
+      const mixer = new THREE.AnimationMixer(dancer);
+
+      const clips = gltf.animations;
+
+      const walkClip = clips.find(
+        clip => /walk/i.test(clip.name)
+      );
+
+      const runClip = clips.find(
+        clip => /run/i.test(clip.name)
+      );
+
+      let currentAction = null;
+      let rotating = false;
+
+      function highlight(ids, selected) {
+
+        ids.forEach(id => {
+
+          document.getElementById(id)
+            .classList.toggle(
+              "active",
+              id === selected
+            );
+
+        });
+      }
+
+      function setView(angle, id) {
+
+        rotating = false;
+        pivot.rotation.y = angle;
+
+        highlight(
+          ["front", "side", "back", "rotate"],
+          id
+        );
+      }
+
+      function playMovement(clip, id) {
+
+        mixer.stopAllAction();
+        currentAction = null;
+
+        if (clip) {
+
+          currentAction = mixer.clipAction(clip);
+
+          currentAction.reset();
+          currentAction.play();
+
+        }
+
+        mixer.update(0);
+
+        highlight(
+          ["stand", "walk", "run"],
+          id
+        );
+      }
+
+      document.getElementById("front").onclick =
+        () => setView(0, "front");
+
+      document.getElementById("side").onclick =
+        () => setView(Math.PI / 2, "side");
+
+      document.getElementById("back").onclick =
+        () => setView(Math.PI, "back");
+
+      document.getElementById("rotate").onclick =
+        () => {
+
+          rotating = !rotating;
+
+          highlight(
+            ["front", "side", "back", "rotate"],
+            rotating ? "rotate" : ""
+          );
+
+        };
+
+      document.getElementById("stand").onclick =
+        () => playMovement(null, "stand");
+
+      document.getElementById("walk").onclick =
+        () => playMovement(walkClip, "walk");
+
+      document.getElementById("run").onclick =
+        () => playMovement(runClip, "run");
+
+      ["front", "side", "back", "rotate", "stand"]
+        .forEach(id => {
+
+          document.getElementById(id)
+            .disabled = false;
+
+        });
+
+      document.getElementById("walk").disabled =
+        !walkClip;
+
+      document.getElementById("run").disabled =
+        !runClip;
+
+      setView(0, "front");
+      playMovement(null, "stand");
+
+      const clock = new THREE.Clock();
+
+      renderer.setAnimationLoop(() => {
+
+        const delta = Math.min(
+          clock.getDelta(), 0.05
+        );
+
+        mixer.update(delta);
+
+        if (rotating) {
+
+          pivot.rotation.y += delta * 0.6;
+
+        }
+
+        renderer.render(scene, camera);
+
       });
 
+      window.addEventListener(
+        "resize", fitCamera
+      );
+
       status.textContent =
-        "3D environment ready. Model asset pending.";
+        "Dancer ready. Animations found: " +
+        (clips.map(clip => clip.name).join(", ")
+          || "None");
 
     } catch (error) {
 
       status.textContent =
-        "Unable to load 3D environment: " +
+        "Unable to load dancer: " +
         error.message;
 
     }
