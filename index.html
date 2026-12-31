@@ -829,7 +829,7 @@ border-radius: 0;
 <button data-i18n="planner" onclick="showPage('planner')">My Ballet Planner</button>
 <button data-i18n="contact" onclick="showPage('contact')">Contact me</button>
 <p style="text-align:center; font-family:'Cormorant Garamond',serif; font-size:26px; font-style:italic; color:var(--burgundy); margin-top:35px;">
-    Yours, S.
+    <span role="img" aria-label="Yours, S." style="display:inline-block; width:160px; max-width:80%; height:80px; background:var(--burgundy); mask:url('yours-s.burgundy.png') center / contain no-repeat; -webkit-mask:url('yours-s.burgundy.png') center / contain no-repeat;"></span>
   </p>
 </aside>
 <div id="languagePanel" hidden>
@@ -842,7 +842,9 @@ border-radius: 0;
 
   <div id="languageList"></div>
   <select id="languageSelector" hidden aria-label="Choose language"></select>
-  <p class="languageSignature">Yours, S.</p>
+  <p class="languageSignature" style="text-align:center;">
+  <span role="img" aria-label="Yours, S." style="display:inline-block; width:160px; max-width:80%; height:80px; background:var(--burgundy); mask:url('yours-s.burgundy.png') center / contain no-repeat; -webkit-mask:url('yours-s.burgundy.png') center / contain no-repeat;"></span>
+  </p>
 </div>
 <script>
 (function () {
