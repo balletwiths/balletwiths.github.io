@@ -497,7 +497,74 @@ border-radius: 0;
  #menuToggle[aria-expanded="true"] {
   color: var(--burgundy);
  }
+#languagePanel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 290px;
+  max-width: 85vw;
+  height: 100dvh;
+  background: var(--ivory);
+  border-right: 4px double var(--burgundy);
+  padding: 70px 20px 30px;
+  overflow-y: auto;
+  z-index: 1200;
+  box-shadow: 0 0 0 100vmax rgba(0,0,0,0.35);
+  font-family: 'Cormorant Garamond', serif;
+}
 
+#languagePanel[hidden],
+#languageSelector[hidden] {
+  display: none !important;
+}
+
+#languagePanel h2 {
+  text-align: center;
+  font-style: italic;
+  color: var(--burgundy);
+}
+
+#languageClose {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--burgundy);
+  font-size: 28px;
+  cursor: pointer;
+}
+
+#languageList button {
+  display: block;
+  width: 100%;
+  padding: 15px 8px;
+  background: transparent;
+  color: var(--burgundy);
+  border: none;
+  border-bottom: 1px solid #D8BEC6;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  text-align: left;
+  cursor: pointer;
+}
+
+#languageList .selectedLanguage::after {
+  content: "✓";
+  float: right;
+}
+
+.languageSignature {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-style: italic;
+  color: var(--burgundy);
+  margin-top: 35px;
+}
 #slideMenu {
   position: fixed;
   top: 0;
@@ -764,26 +831,56 @@ border-radius: 0;
   </p>
 </aside>
 <div id="languagePanel" hidden>
-  <label for="languageSelector">Language</label>
-  <select id="languageSelector" aria-label="Choose language"></select>
+  <button type="button" id="languageClose" aria-label="Close language menu">×</button>
+  <h2>Language</h2>
+  <div id="languageList"></div>
+  <select id="languageSelector" hidden aria-label="Choose language"></select>
+  <p class="languageSignature">Yours, S.</p>
 </div>
- <script>
+<script>
 (function () {
   const globe = document.getElementById("languageToggle");
   const panel = document.getElementById("languagePanel");
-  const selector = document.getElementById("languageSelector");
+  const list = document.getElementById("languageList");
+  const close = document.getElementById("languageClose");
+
+  function setPanel(open) {
+    panel.hidden = !open;
+    globe.setAttribute("aria-expanded", String(open));
+  }
 
   globe.addEventListener("click", function () {
-    panel.hidden = !panel.hidden;
-    globe.setAttribute("aria-expanded", String(!panel.hidden));
+    const api = window.BalletLanguage;
+    if (!api) return;
+
+    list.replaceChildren();
+
+    Object.entries(api.languages).forEach(function ([code, name]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = name;
+      button.lang = code;
+
+      if (code === api.getLanguage()) {
+        button.classList.add("selectedLanguage");
+      }
+
+      button.onclick = function () {
+        api.setLanguage(code);
+        setPanel(false);
+      };
+
+      list.appendChild(button);
+    });
+
+    setPanel(true);
   });
 
-  selector.addEventListener("change", function () {
-    panel.hidden = true;
-    globe.setAttribute("aria-expanded", "false");
+  close.addEventListener("click", function () {
+    setPanel(false);
   });
 })();
- </script>
+</script>
  <script>
 (function () {
   const toggle = document.getElementById("menuToggle");
