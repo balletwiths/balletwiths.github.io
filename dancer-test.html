@@ -673,7 +673,56 @@ document.getElementById("spacingSlider")
 
 document.getElementById("turnoutSlider")
   .addEventListener("input", updateLegPose);
+const armPanel = document.createElement("div");
+armPanel.innerHTML = "<h2>Arm Position Test</h2>";
+document.body.appendChild(armPanel);
 
+const armBones = [
+  "LeftArm",
+  "RightArm",
+  "LeftForeArm",
+  "RightForeArm",
+  "LeftHand",
+  "RightHand"
+];
+
+armBones.forEach(name => {
+  const bone = dancer.getObjectByName(name);
+  if (!bone) return;
+
+  const original = bone.quaternion.clone();
+  const angles = { X: 0, Y: 0, Z: 0 };
+
+  const heading = document.createElement("h3");
+  heading.textContent = name;
+  armPanel.appendChild(heading);
+
+  ["X", "Y", "Z"].forEach(axis => {
+    const row = document.createElement("div");
+
+    row.innerHTML = `
+      <p>${axis}: <span>0°</span></p>
+      <input type="range"
+        min="-180" max="180" value="0"
+        style="width:80%;accent-color:#76283F;">
+    `;
+
+    const slider = row.querySelector("input");
+    const value = row.querySelector("span");
+
+    slider.addEventListener("input", () => {
+      angles[axis] = Number(slider.value);
+      value.textContent = slider.value + "°";
+
+      bone.quaternion.copy(original);
+      bone.rotateX(angles.X * Math.PI / 180);
+      bone.rotateY(angles.Y * Math.PI / 180);
+      bone.rotateZ(angles.Z * Math.PI / 180);
+    });
+
+    armPanel.appendChild(row);
+  });
+});
 const boneNames = new Set();
 const morphNames = new Set();
 let meshCount = 0;
