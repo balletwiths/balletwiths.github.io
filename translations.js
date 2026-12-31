@@ -11,7 +11,8 @@
     ru: "Русский",
     uk: "Українська",
     de: "Deutsch",
-    pl: "Polski"
+    pl: "Polski",
+tr: "Türkçe"
   };
 
   const translations = {
@@ -27,7 +28,21 @@
       music: "Music Studio",
       journal: "My Ballet Journal"
     },
-
+    tr: {
+      home: "Ana Sayfa",
+      language: "Dil",
+      subtitle: "Klasik Bale Sanatı",
+      tagline: "Zarafet · Bilgi · Sanat",
+      practice: "Rehberli Bale Çalışmaları",
+      atelier: "Kombinasyon Atölyesi",
+      dictionary: "Bale Sözlüğü",
+      classroom: "Bale Sınıfı",
+      music: "Müzik Stüdyosu",
+      journal: "Bale Günlüğüm",
+      notes: "Bale Notlarım",
+      planner: "Bale Planlayıcım",
+      contact: "İletişim"
+    },
     nl: {
       home: "Home",
       language: "Taal",
