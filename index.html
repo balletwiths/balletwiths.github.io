@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#90475D">
 <title>Ballet with S</title>
-<script src="dancer-model.js?v=1" defer></script>
-<script src="dressing-room.js?v=5" defer></script>
+<script src="dancer-model.js?v=2" defer></script>
+<script src="dressing-room.js?v=6" defer></script>
 <style>
  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
 :root {
@@ -743,6 +743,19 @@ border-radius: 0;
 })();
  </script>
 <header>
+ <button id="homeButton" type="button"
+  aria-label="Return to homepage"
+  onclick="showPage('home')"
+  style="position:absolute; top:12px; right:16px; background:none; border:none; color:var(--ivory); padding:8px; cursor:pointer;">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 10 L12 3 L21 10 M5 9 V21 H10 V14 H14 V21 H19 V9"/>
+  </svg>
+</button>
+<style>
+  body:has(#home.active) #homeButton {
+    display: none;
+  }
+</style>
   <div class="subtitle">The Art of Classical Ballet</div>
   <h1>
   <img src="ballet-with-s.ivory.png" alt="Ballet with S" style="width: 100%; max-width: 380px; height: auto; display: block; margin: 0 auto;">
@@ -836,12 +849,7 @@ border-radius: 0;
 </section>
 <section id="practice" class="page">
   <h2>Guided Practice</h2>
-<button type="button" class="panel"
-  onclick="document.getElementById('dressingRoomModal').showModal()"
-  style="display:block;width:100%;cursor:pointer;">
-  <span style="font-size:14px;font-style:normal;">◇</span>
-  The Dressing Room
-</button>
+
 
 <dialog id="dressingRoomModal">
   <button type="button"
@@ -852,23 +860,71 @@ border-radius: 0;
   </button>
 
   <h2>The Dressing Room</h2>
-  <p style="text-align:center;">
-    Personalise your dancer.
+  <p style="text-align:center; font-family:'Cormorant Garamond', serif; font-size:19px; margin:4px 0;">
+  Personalise your character.
   </p>
 
   <div id="dressingRoomControls">
     <p>Customisation coming soon.</p>
   </div>
 </dialog>
-<button type="button" class="panel" onclick="showPage('warmup')" style="display:block;width:100%;cursor:pointer;">Warm-up</button>
-  <button type="button" class="panel" onclick="showPage('barre')" style="display:block; width:100%;">Barre</button>
-  <div class="panel">Centre</div>
-  <div class="panel">Adagio</div>
-  <div class="panel">Petit Allegro</div>
-  <div class="panel">Grand Allegro</div>
-  <div class="panel">Cool-down</div>
-  <div class="panel">Post-class stretching</div>
-  <p>Guided lessons coming soon.</p>
+<div class="grid home-carousel">
+
+  <button class="tile" onclick="document.getElementById('dressingRoomModal').showModal()">
+    <span class="number">01 / PREPARE</span>
+    <h3>The Dressing Room</h3>
+    <p>Personalise your character.</p>
+  </button>
+
+  <button class="tile" onclick="showPage('warmup')">
+    <span class="number">02 / PREPARE</span>
+    <h3>Warm-up</h3>
+    <p>Prepare your body for class.</p>
+  </button>
+
+  <button class="tile" onclick="showPage('barre')">
+    <span class="number">03 / FOUNDATION</span>
+    <h3>Barre</h3>
+    <p>Develop strength, alignment and technique.</p>
+  </button>
+
+  <div class="tile">
+    <span class="number">04 / BALANCE</span>
+    <h3>Centre</h3>
+    <p>Explore balance and coordination.</p>
+  </div>
+
+  <div class="tile">
+    <span class="number">05 / CONTROL</span>
+    <h3>Adagio</h3>
+    <p>Develop grace, stability and control.</p>
+  </div>
+
+  <div class="tile">
+    <span class="number">06 / ELEVATION</span>
+    <h3>Petit Allegro</h3>
+    <p>Practise light and precise jumps.</p>
+  </div>
+
+  <div class="tile">
+    <span class="number">07 / FLIGHT</span>
+    <h3>Grand Allegro</h3>
+    <p>Explore expansive travelling jumps.</p>
+  </div>
+
+  <div class="tile">
+    <span class="number">08 / RECOVER</span>
+    <h3>Cool-down</h3>
+    <p>Gradually release muscular tension.</p>
+  </div>
+
+  <div class="tile">
+    <span class="number">09 / RESTORE</span>
+    <h3>Post-class Stretching</h3>
+    <p>Restore mobility and flexibility.</p>
+  </div>
+
+</div>
 </section>
  <style>
 #barre, #plies {
