@@ -195,7 +195,28 @@
       );
 
       const dancer = gltf.scene;
+const modelParts = [];
 
+dancer.traverse((part) => {
+  if (part.isMesh) {
+    const materials = Array.isArray(part.material)
+      ? part.material
+      : [part.material];
+
+    modelParts.push(
+      part.name + " | " +
+      materials.map(m => m.name).join(", ")
+    );
+  }
+});
+
+const modelReport = document.createElement("pre");
+modelReport.style.cssText =
+  "white-space:pre-wrap;text-align:left;padding:16px;font-size:12px;";
+modelReport.textContent =
+  "MODEL PARTS:\n" + modelParts.join("\n");
+
+document.body.appendChild(modelReport);
       const bounds = new THREE.Box3()
         .setFromObject(dancer);
 
