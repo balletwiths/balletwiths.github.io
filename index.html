@@ -639,6 +639,44 @@ border-radius: 0;
     animation: none;
   }
 }
+
+ #dressingRoomModal {
+  width: 90%;
+  max-width: 480px;
+  max-height: 85dvh;
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: var(--ivory);
+  color: var(--burgundy);
+  border: 4px double var(--burgundy);
+  border-radius: 12px;
+  padding: 32px 18px 22px;
+  font-family: inherit;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+}
+
+#dressingRoomModal::backdrop {
+  background: rgba(50,25,35,0.45);
+  backdrop-filter: blur(4px);
+}
+
+#dressingRoomModal h2 {
+  text-align: center;
+  font-style: italic;
+  margin: 8px 0;
+}
+
+#dressingRoomModal .dressing-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: var(--burgundy);
+  font-size: 30px;
+  cursor: pointer;
+  padding: 4px 10px;
+}
 </style>
 </head>
 
@@ -798,15 +836,30 @@ border-radius: 0;
 </section>
 <section id="practice" class="page">
   <h2>Guided Practice</h2>
-<details style="margin-bottom:0;">
-  <summary class="panel" style="display:block; width:100%; cursor:pointer; list-style:none; box-sizing:border-box;">
-    <span><span style="font-size:14px; font-style:normal;">◇</span> The Dressing Room</span>
-  </summary>
-  <p style="text-align:center;">Personalise your dancer.</p>
+<button type="button" class="panel"
+  onclick="document.getElementById('dressingRoomModal').showModal()"
+  style="display:block;width:100%;cursor:pointer;">
+  <span style="font-size:14px;font-style:normal;">◇</span>
+  The Dressing Room
+</button>
+
+<dialog id="dressingRoomModal">
+  <button type="button"
+    class="dressing-close"
+    aria-label="Close dressing room"
+    onclick="document.getElementById('dressingRoomModal').close()">
+    ×
+  </button>
+
+  <h2>The Dressing Room</h2>
+  <p style="text-align:center;">
+    Personalise your dancer.
+  </p>
+
   <div id="dressingRoomControls">
     <p>Customisation coming soon.</p>
   </div>
- </details>
+</dialog>
 <button type="button" class="panel" onclick="showPage('warmup')" style="display:block;width:100%;cursor:pointer;">Warm-up</button>
   <button type="button" class="panel" onclick="showPage('barre')" style="display:block; width:100%;">Barre</button>
   <div class="panel">Centre</div>
