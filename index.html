@@ -757,19 +757,7 @@ border-radius: 0;
 })();
  </script>
 <header>
- <button id="homeButton" type="button"
-  aria-label="Return to homepage"
-  onclick="showPage('home')"
-  style="position:absolute; top:12px; right:16px; background:none; border:none; color:var(--ivory); padding:8px; cursor:pointer;">
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M3 10 L12 3 L21 10 M5 9 V21 H10 V14 H14 V21 H19 V9"/>
-  </svg>
-</button>
-<style>
-  body:has(#home.active) #homeButton {
-    display: none;
-  }
-</style>
+
   <div class="subtitle">The Art of Classical Ballet</div>
   <h1>
   <img src="ballet-with-s.ivory.png" alt="Ballet with S" style="width: 100%; max-width: 380px; height: auto; display: block; margin: 0 auto;">
@@ -1269,6 +1257,19 @@ border-radius: 0;
 </section>
 
 <footer>
+ <button id="homeButton" type="button"
+  aria-label="Return to homepage"
+  onclick="showPage('home')"
+  style="display:block; margin:0 auto 8px; background:none; border:none; color:var(--burgundy); padding:8px; cursor:pointer;">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 10 L12 3 L21 10 M5 9 V21 H10 V14 H14 V21 H19 V9"/>
+  </svg>
+</button>
+<style>
+  body:has(#home.active) #homeButton {
+    display:none !important;
+  }
+</style>
   <span role="img" aria-label="Yours, S." style="display:inline-block; width:160px; max-width:80%; background:var(--burgundy); mask:url('yours-s.burgundy.png') center / contain no-repeat; -webkit-mask:url('yours-s.burgundy.png') center / contain no-repeat; height:80px;"></span>
 
 </footer>
