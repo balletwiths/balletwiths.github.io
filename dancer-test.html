@@ -434,6 +434,48 @@ document.getElementById("turnoutSlider")
       .textContent = angle + "°";
   });
 
+const spacingPanel = document.createElement("div");
+
+spacingPanel.innerHTML = `
+  <h2>Leg Spacing Test</h2>
+  <input type="range" min="-15" max="15"
+    value="0" id="spacingSlider"
+    style="width:80%;accent-color:#76283F;">
+  <p id="spacingValue">0°</p>
+`;
+
+document.body.appendChild(spacingPanel);
+
+function updateLegPose() {
+  const turn = Number(
+    document.getElementById("turnoutSlider").value
+  ) * Math.PI / 180;
+
+  const spacing = Number(
+    document.getElementById("spacingSlider").value
+  );
+
+  const radians = spacing * Math.PI / 180;
+
+  turnoutLeft.quaternion.copy(leftOriginal);
+  turnoutRight.quaternion.copy(rightOriginal);
+
+  turnoutLeft.rotateZ(radians);
+  turnoutRight.rotateZ(-radians);
+
+  turnoutLeft.rotateY(turn);
+  turnoutRight.rotateY(-turn);
+
+  document.getElementById("spacingValue")
+    .textContent = spacing + "°";
+}
+
+document.getElementById("spacingSlider")
+  .addEventListener("input", updateLegPose);
+
+document.getElementById("turnoutSlider")
+  .addEventListener("input", updateLegPose);
+
 const boneNames = new Set();
 const morphNames = new Set();
 let meshCount = 0;
