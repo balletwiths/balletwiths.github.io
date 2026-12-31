@@ -406,7 +406,11 @@ const turnoutRight = scene.getObjectByName("RightUpLeg");
 
 const leftOriginal = turnoutLeft.quaternion.clone();
 const rightOriginal = turnoutRight.quaternion.clone();
+const leftFoot = scene.getObjectByName("LeftFoot");
+const rightFoot = scene.getObjectByName("RightFoot");
 
+const leftFootOriginal = leftFoot.quaternion.clone();
+const rightFootOriginal = rightFoot.quaternion.clone();
 const turnoutPanel = document.createElement("div");
 
 turnoutPanel.innerHTML = `
@@ -465,7 +469,11 @@ function updateLegPose() {
 
   turnoutLeft.rotateY(turn);
   turnoutRight.rotateY(-turn);
+leftFoot.quaternion.copy(leftFootOriginal);
+rightFoot.quaternion.copy(rightFootOriginal);
 
+leftFoot.rotateX(-radians);
+rightFoot.rotateX(-radians);
   document.getElementById("spacingValue")
     .textContent = spacing + "°";
 }
