@@ -283,6 +283,50 @@ testTexture.source = new THREE.Source(canvas);
 testTexture.needsUpdate = true;
 m.map = testTexture;
 m.needsUpdate = true;
+
+    const picker = document.createElement("input");
+picker.type = "color";
+picker.value = "#90475D";
+picker.setAttribute("aria-label", "Outfit colour");
+
+picker.style.cssText =
+  "display:block;width:70px;height:45px;margin:15px auto;cursor:pointer;";
+
+const colourLabel = document.createElement("h2");
+colourLabel.textContent = "Outfit Colour";
+
+stage.after(colourLabel);
+colourLabel.after(picker);
+
+picker.addEventListener("input", () => {
+  ctx.drawImage(image, 0, 0);
+
+  const frame = ctx.getImageData(
+    0, 0, canvas.width, canvas.height
+  );
+
+  const d = frame.data;
+  const hex = picker.value.slice(1);
+  const red = parseInt(hex.slice(0, 2), 16);
+  const green = parseInt(hex.slice(2, 4), 16);
+  const blue = parseInt(hex.slice(4, 6), 16);
+
+  for (let i = 0; i < d.length; i += 4) {
+    const max = Math.max(d[i], d[i+1], d[i+2]);
+    const min = Math.min(d[i], d[i+1], d[i+2]);
+
+    if (max - min < 22 && max < 180) {
+      const shade = 0.4 + max / 180;
+
+      d[i] = red * shade;
+      d[i+1] = green * shade;
+      d[i+2] = blue * shade;
+    }
+  }
+
+  ctx.putImageData(frame, 0, 0);
+  testTexture.needsUpdate = true;
+});
     
     const heading = document.createElement("h2");
     heading.textContent = "Texture Preview";
