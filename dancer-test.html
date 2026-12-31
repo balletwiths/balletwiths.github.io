@@ -401,6 +401,39 @@
         "Dancer ready. Animations found: " +
         (clips.map(clip => clip.name).join(", ")
           || "None");
+const turnoutLeft = scene.getObjectByName("LeftUpLeg");
+const turnoutRight = scene.getObjectByName("RightUpLeg");
+
+const leftOriginal = turnoutLeft.quaternion.clone();
+const rightOriginal = turnoutRight.quaternion.clone();
+
+const turnoutPanel = document.createElement("div");
+
+turnoutPanel.innerHTML = `
+  <h2>Turnout Test</h2>
+  <input type="range" min="-45" max="45"
+    value="0" id="turnoutSlider"
+    style="width:80%;accent-color:#76283F;">
+  <p id="turnoutValue">0°</p>
+`;
+
+document.body.appendChild(turnoutPanel);
+
+document.getElementById("turnoutSlider")
+  .addEventListener("input", function () {
+    const angle = Number(this.value);
+    const radians = angle * Math.PI / 180;
+
+    turnoutLeft.quaternion.copy(leftOriginal);
+    turnoutRight.quaternion.copy(rightOriginal);
+
+    turnoutLeft.rotateY(radians);
+    turnoutRight.rotateY(-radians);
+
+    document.getElementById("turnoutValue")
+      .textContent = angle + "°";
+  });
+
 const boneNames = new Set();
 const morphNames = new Set();
 let meshCount = 0;
