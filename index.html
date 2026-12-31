@@ -506,6 +506,27 @@ nav::-webkit-scrollbar {
 #menuOverlay.open {
   display: block;
 }
+
+ #home .home-carousel {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 5px 0 15px;
+  scrollbar-width: none;
+}
+
+#home .home-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+#home .home-carousel .tile {
+  flex: 0 0 78%;
+  min-width: 0;
+  scroll-snap-align: start;
+  box-sizing: border-box;
+}
 </style>
 </head>
 
@@ -585,7 +606,7 @@ nav::-webkit-scrollbar {
   <h2>Welcome to your studio</h2>
   <p>A space for every dancer, every method and every stage of the journey.</p>
 
-  <div class="grid">
+  <div class="grid home-carousel">
 
     <button class="tile" onclick="showPage('practice')">
       <span class="number">01 / TRAIN</span>
