@@ -1113,7 +1113,18 @@ Object.keys(readyPresets).forEach(name => {
 
   readySelect.add(option);
 });
+const lastAppliedPreset = localStorage.getItem(
+  'balletActiveStudioPreset'
+);
 
+if (
+  lastAppliedPreset &&
+  Object.prototype.hasOwnProperty.call(
+    readyPresets, lastAppliedPreset
+  )
+) {
+  readySelect.value = lastAppliedPreset;
+}
 function refreshSavedPresets() {
   savedSelect.replaceChildren();
 
@@ -1157,7 +1168,15 @@ settings = {
   ...selectedPreset
 };
 
+const appliedPresetName = readySelect.value;
+
+localStorage.setItem(
+  'balletActiveStudioPreset',
+  appliedPresetName
+);
+
 refreshStudio();
+readySelect.value = appliedPresetName;
 applySettings();
 saveSettings();
 updateStudioPreview();
