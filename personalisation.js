@@ -886,6 +886,8 @@ settings = {
 };
 
 refreshStudio();
+applySettings();
+saveSettings();
 updateStudioPreview();
   }, 'applyStudioPreset')
 );
@@ -940,6 +942,9 @@ savedActions.appendChild(
 
     settings = { ...defaults, ...preset };
     refreshStudio();
+applySettings();
+saveSettings();
+updateStudioPreview();
   }, 'loadStudioPreset')
 );
 
