@@ -21,6 +21,7 @@ rosePetalColor: '#D5A9B7',
 roseLeafColor: '#DAB9C4',
 roseOutlineColor: '#986073',
 bowColor: '#DAB9C4',
+    bowOutlineColor: '#986073',
 laceStyle: 'original',
 laceColor: '#EFD9DF'
   };
@@ -97,11 +98,12 @@ root.style.setProperty('--lace-color', settings.laceColor);
       '#986073': settings.roseOutlineColor
     },
     'bow': {
-      '#DAB9C4': settings.bowColor
+      '#DAB9C4': settings.bowColor,
+'#986073': settings.bowOutlineColor
     }
   };
 
-  Object.entries(ornamentPalettes).forEach(([name, palette]) => {
+  Object.entries(ornamentPalettes).forEach(([name, palette]) => { 
     fetch(name + '.svg')
       .then(response => {
         if (!response.ok) throw new Error('SVG unavailable');
@@ -121,7 +123,8 @@ root.style.setProperty('--lace-color', settings.laceColor);
               '#986073': settings.roseOutlineColor
             },
             'bow': {
-              '#DAB9C4': settings.bowColor
+              '#DAB9C4': settings.bowColor,
+'#986073': settings.bowOutlineColor
             }
           })[name][key]
         )) return;
@@ -296,6 +299,10 @@ function buildPersonalisationControls() {
     <label for="bowColor" data-i18n="bowColor">Bow colour</label>
     <input type="color" id="bowColor">
   </p>
+  <p>
+  <label for="bowOutlineColor" data-i18n="bowOutlineColor">Bow outline</label>
+  <input type="color" id="bowOutlineColor">
+</p>
 </div>
 
 <div class="panel" style="margin-top:20px; font-family:'Cormorant Garamond',serif;">
@@ -344,6 +351,7 @@ function buildPersonalisationControls() {
 'roseLeafColor',
 'roseOutlineColor',
 'bowColor',
+      'bowOutlineColor',
 'laceStyle',
 'laceColor'
 ]
@@ -373,6 +381,7 @@ function buildPersonalisationControls() {
 'roseLeafColor',
 'roseOutlineColor',
 'bowColor',
+    'bowOutlineColor',
 'laceStyle',
 'laceColor'
 ]
