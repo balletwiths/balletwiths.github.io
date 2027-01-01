@@ -12,7 +12,17 @@ themePrimary: '#90475D',
 themeBackground: '#FDFBF7',
 themePanel: '#F5E6EA',
 themeText: '#59454B',
-themeBorder: '#B99BA5'
+themeBorder: '#B99BA5',
+ornamentType: 'pointe-shoes',
+ornamentColor: '#DAB9C4',
+ornamentAccent: '#EFD9DF',
+ornamentOutline: '#986073',
+rosePetalColor: '#D5A9B7',
+roseLeafColor: '#DAB9C4',
+roseOutlineColor: '#986073',
+bowColor: '#DAB9C4',
+laceStyle: 'original',
+laceColor: '#EFD9DF'
   };
 
   let settings = { ...defaults };
@@ -62,6 +72,19 @@ if (themeMeta) {
       '--sparkle-glow-outer',
       settings.sparkleGlowOuter
     );
+    root.dataset.ornament = settings.ornamentType;
+root.dataset.lace = settings.laceStyle;
+
+root.style.setProperty('--ornament-color', settings.ornamentColor);
+root.style.setProperty('--ornament-accent', settings.ornamentAccent);
+root.style.setProperty('--ornament-outline', settings.ornamentOutline);
+
+root.style.setProperty('--rose-petal', settings.rosePetalColor);
+root.style.setProperty('--rose-leaf', settings.roseLeafColor);
+root.style.setProperty('--rose-outline', settings.roseOutlineColor);
+
+root.style.setProperty('--bow-color', settings.bowColor);
+root.style.setProperty('--lace-color', settings.laceColor);
   }
 
   function saveSettings() {
@@ -81,9 +104,13 @@ if (themeMeta) {
     }
 
     if (name === 'sparkles') {
-      if (typeof value !== 'boolean') return;
-    } else {
-      if (!/^#[0-9a-f]{6}$/i.test(value)) return;
+  if (typeof value !== 'boolean') return;
+} else if (name === 'ornamentType') {
+  if (!['pointe-shoes', 'rose', 'bow', 'none'].includes(value)) return;
+} else if (name === 'laceStyle') {
+  if (!['original', 'floral', 'scalloped', 'none'].includes(value)) return;
+} else {
+  if (!/^#[0-9a-f]{6}$/i.test(value)) return;
     }
 
     settings[name] = value;
@@ -167,6 +194,72 @@ function buildPersonalisationControls() {
     <label for="themeBorder" data-i18n="themeBorder">Border colour</label>
     <input type="color" id="themeBorder">
   </p>
+  </div>
+
+<div class="panel" style="margin-top:20px; font-family:'Cormorant Garamond',serif;">
+  <h3 data-i18n="decorativeOrnaments">Decorative ornaments</h3>
+
+  <p>
+    <select id="ornamentType" style="font-family:inherit;">
+      <option value="pointe-shoes" data-i18n="pointeShoes">Pointe shoes</option>
+      <option value="rose" data-i18n="rose">Rose</option>
+      <option value="bow" data-i18n="bow">Bow</option>
+      <option value="none" data-i18n="none">None</option>
+    </select>
+  </p>
+
+  <p>
+    <label for="ornamentColor" data-i18n="ornamentColor">Shoe colour</label>
+    <input type="color" id="ornamentColor">
+  </p>
+
+  <p>
+    <label for="ornamentAccent" data-i18n="ornamentAccent">Shoe accent</label>
+    <input type="color" id="ornamentAccent">
+  </p>
+
+  <p>
+    <label for="ornamentOutline" data-i18n="ornamentOutline">Shoe outline</label>
+    <input type="color" id="ornamentOutline">
+  </p>
+
+  <p>
+    <label for="rosePetalColor" data-i18n="rosePetalColor">Rose petals</label>
+    <input type="color" id="rosePetalColor">
+  </p>
+
+  <p>
+    <label for="roseLeafColor" data-i18n="roseLeafColor">Rose leaves</label>
+    <input type="color" id="roseLeafColor">
+  </p>
+
+  <p>
+    <label for="roseOutlineColor" data-i18n="roseOutlineColor">Rose outline</label>
+    <input type="color" id="roseOutlineColor">
+  </p>
+
+  <p>
+    <label for="bowColor" data-i18n="bowColor">Bow colour</label>
+    <input type="color" id="bowColor">
+  </p>
+</div>
+
+<div class="panel" style="margin-top:20px; font-family:'Cormorant Garamond',serif;">
+  <h3 data-i18n="decorativeLace">Decorative lace</h3>
+
+  <p>
+    <select id="laceStyle" style="font-family:inherit;">
+      <option value="original" data-i18n="originalLace">Original lace</option>
+      <option value="floral" data-i18n="floralLace">Floral lace</option>
+      <option value="scalloped" data-i18n="scallopedLace">Scalloped lace</option>
+      <option value="none" data-i18n="none">None</option>
+    </select>
+  </p>
+
+  <p>
+    <label for="laceColor" data-i18n="laceColor">Lace colour</label>
+    <input type="color" id="laceColor">
+  </p>
       <button type="button" id="resetPersonalisation"
         data-i18n="restoreDefaults"
         style="font-family:inherit;">
@@ -188,7 +281,17 @@ function buildPersonalisationControls() {
   'themeBackground',
   'themePanel',
   'themeText',
-  'themeBorder'
+  'themeBorder',
+'ornamentType',
+'ornamentColor',
+'ornamentAccent',
+'ornamentOutline',
+'rosePetalColor',
+'roseLeafColor',
+'roseOutlineColor',
+'bowColor',
+'laceStyle',
+'laceColor'
 ]
       .forEach(function (name) {
         document.getElementById(name).value = settings[name];
@@ -207,7 +310,17 @@ function buildPersonalisationControls() {
   'themeBackground',
   'themePanel',
   'themeText',
-  'themeBorder'
+'themeBorder',
+'ornamentType',
+'ornamentColor',
+'ornamentAccent',
+'ornamentOutline',
+'rosePetalColor',
+'roseLeafColor',
+'roseOutlineColor',
+'bowColor',
+'laceStyle',
+'laceColor'
 ]
     .forEach(function (name) {
       document.getElementById(name)
