@@ -8,7 +8,7 @@
 <script src="dancer-model.js?v=2" defer></script>
 <script src="dressing-room.js?v=8" defer></script>
 <script src="translations.js?v=11" defer></script>
- <script src="personalisation.js?v=4" defer></script>
+ <script src="personalisation.js?v=5" defer></script>
  <style>
  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
 :root {
@@ -888,6 +888,20 @@ white-space: normal;
   padding: 10px 20px;
   cursor: pointer;
 }  
+  #personalisationControls select {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  color: var(--text);
+  background: var(--ivory);
+  border: 1px solid var(--theme-border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  max-width: 100%;
+}
+
+#resetPersonalisation {
+  border-color: var(--theme-border);
+}
 </style>
 </head>
 <body>
