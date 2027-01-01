@@ -663,12 +663,73 @@ panel.appendChild(
     studioButton(
       'Restore panel defaults',
       () => {
-        keys.forEach(key => {
-          settings[key] = defaults[key];
-        });
+  const restore = () => {
+    keys.forEach(key => {
+      settings[key] = defaults[key];
+    });
+    refreshStudio();
+  };
 
-        refreshStudio();
-      },
+  if (localStorage.getItem('skipResetConfirmation') === 'true') {
+    restore();
+    return;
+  }
+
+  const dialog = document.createElement('dialog');
+
+  dialog.style.cssText = `
+    width: 90%;
+    max-width: 420px;
+    padding: 24px;
+    border: 1px solid var(--theme-border);
+    border-radius: 12px;
+    background: var(--ivory);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', serif;
+    text-align: center;
+    box-sizing: border-box;
+  `;
+
+  dialog.innerHTML = `
+    <h3 data-i18n="confirmResetTitle"
+        style="color:var(--burgundy);">
+      Restore defaults?
+    </h3>
+    <p data-i18n="confirmPanelReset">
+      Are you sure you want to restore the default settings for this panel?
+    </p>
+    <label style="display:block;margin:20px 0;">
+      <input type="checkbox"
+             style="accent-color:var(--burgundy);">
+      <span data-i18n="dontAskAgain">
+        Don't ask again
+      </span>
+    </label>
+  `;
+
+  dialog.appendChild(
+    studioButton('Cancel', () => {
+      dialog.close();
+    }, 'cancel')
+  );
+
+  dialog.appendChild(
+    studioButton('Restore defaults', () => {
+      if (dialog.querySelector('input').checked) {
+        localStorage.setItem('skipResetConfirmation', 'true');
+      }
+      restore();
+      dialog.close();
+    }, 'confirmRestoreDefaults')
+  );
+
+  dialog.addEventListener('close', () => {
+    dialog.remove();
+  });
+
+  document.body.appendChild(dialog);
+  dialog.showModal();
+},
       'restorePanelDefaults'
     )
   );
