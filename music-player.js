@@ -133,50 +133,58 @@
       ">
     </span>
 
-    <h2>Music Studio</h2>
+    
+<h2 data-i18n="music">Music Studio</h2>
 
-    <p style="font-size:19px;font-style:italic;">
-      A little music for your ballet world.
-    </p>
+<p data-i18n="musicStudioIntro"
+   style="font-size:19px;font-style:italic;">
+  A little music for your ballet world.
+</p>
 
-    <label for="musicComposer">Composer</label>
+<label for="musicComposer"
+       data-i18n="musicComposer">Composer</label>
 
-    <select id="musicComposer">
-      <option value="all">All composers</option>
-    </select>
+<select id="musicComposer">
+  <option value="all"
+          data-i18n="musicAllComposers">All composers</option>
+</select>
 
-    <label for="musicTrack">Composition</label>
+<label for="musicTrack"
+       data-i18n="musicComposition">Composition</label>
 
-    <select id="musicTrack">
-      <option value="">Choose a composition</option>
-    </select>
+<select id="musicTrack">
+  <option value=""
+          data-i18n="musicChooseComposition">Choose a composition</option>
+</select>
 
-    <div id="musicStatus">
-      No composition selected
-    </div>
+<div id="musicStatus" data-i18n="musicNoSelection">
+  No composition selected
+</div>
 
-    <div id="musicControls">
-      <button id="musicPrevious"
-        type="button"
-        aria-label="Previous track">⏮</button>
+<div id="musicControls">
+  <button id="musicPrevious"
+          type="button"
+          aria-label="Previous track">⏮</button>
 
-      <button id="musicPlay"
-        type="button"
-        aria-label="Play">▶</button>
+  <button id="musicPlay"
+          type="button"
+          aria-label="Play">▶</button>
 
-      <button id="musicNext"
-        type="button"
-        aria-label="Next track">⏭</button>
-    </div>
+  <button id="musicNext"
+          type="button"
+          aria-label="Next track">⏭</button>
+</div>
 
-    <label for="musicVolume">Volume</label>
+<label for="musicVolume"
+       data-i18n="musicVolume">Volume</label>
 
-    <input id="musicVolume"
-      type="range"
-      min="0"
-      max="1"
-      step="0.01"
-      value="0.5">
+<input id="musicVolume"
+       type="range"
+       min="0"
+       max="1"
+       step="0.01"
+       value="0.5">
+
 
     <div style="margin-top:30px;">
       <span role="img"
@@ -253,9 +261,15 @@
       track.composer === composer.value
     );
 
-    trackSelect.replaceChildren(
-      new Option('Choose a composition', '')
-    );
+    const placeholder = new Option(
+  'Choose a composition', ''
+);
+
+placeholder.dataset.i18n = 'musicChooseComposition';
+
+trackSelect.replaceChildren(placeholder);
+
+window.BalletLanguage?.applyLanguage();
 
     filteredTracks.forEach((track, index) => {
       trackSelect.add(
@@ -266,54 +280,79 @@
     currentIndex = -1;
   }
 
-  function loadTrack(index, autoplay = false) {
-    if (!filteredTracks[index]) return;
+  function setMusicStatus(key, fallback) {
+  status.dataset.i18n = key;
+  status.dataset.i18nFallback = fallback;
+  status.textContent =
+    window.BalletLanguage?.translate(key) || fallback;
+}
 
-    currentIndex = index;
+function loadTrack(index, autoplay = false) {
+  if (!filteredTracks[index]) return;
 
-    const track = filteredTracks[index];
+  currentIndex = index;
 
-    audio.src = track.src;
-    trackSelect.value = String(index);
+  const track = filteredTracks[index];
 
-    status.textContent =
-      track.composer + ' · ' + track.title;
+  audio.src = track.src;
+  trackSelect.value = String(index);
 
-    if (autoplay) startPlayback();
+  status.removeAttribute('data-i18n');
+  status.removeAttribute('data-i18n-fallback');
+
+  status.textContent =
+    track.composer + ' · ' + track.title;
+
+  if (autoplay) startPlayback();
+}
+
+async function startPlayback() {
+  if (!audio.getAttribute('src')) {
+    setMusicStatus(
+      'musicChooseFirst',
+      'Choose a composition first.'
+    );
+    return;
   }
 
-  async function startPlayback() {
-    if (!audio.getAttribute('src')) {
-      status.textContent = 'Choose a composition first.';
-      return;
-    }
-
-    try {
-      await audio.play();
-    } catch (error) {
-      status.textContent = 'Unable to play this composition.';
-    }
+  try {
+    await audio.play();
+  } catch (error) {
+    setMusicStatus(
+      'musicPlaybackError',
+      'Unable to play this composition.'
+    );
   }
+}
 
-  composer.addEventListener('change', () => {
+composer.addEventListener('change', () => {
+  audio.pause();
+  audio.removeAttribute('src');
+  audio.load();
+
+  setMusicStatus(
+    'musicNoSelection',
+    'No composition selected'
+  );
+
+  refreshTracks();
+});
+
+trackSelect.addEventListener('change', () => {
+  if (trackSelect.value !== '') {
+    loadTrack(Number(trackSelect.value));
+  } else {
     audio.pause();
     audio.removeAttribute('src');
     audio.load();
-    status.textContent = 'No composition selected';
-    refreshTracks();
-  });
+    currentIndex = -1;
 
-  trackSelect.addEventListener('change', () => {
-    if (trackSelect.value !== '') {
-      loadTrack(Number(trackSelect.value));
-    } else {
-      audio.pause();
-      audio.removeAttribute('src');
-      audio.load();
-      currentIndex = -1;
-      status.textContent = 'No composition selected';
-    }
-  });
+    setMusicStatus(
+      'musicNoSelection',
+      'No composition selected'
+    );
+  }
+});
 
   play.addEventListener('click', () => {
     if (audio.paused) {
@@ -323,15 +362,60 @@
     }
   });
 
-  audio.addEventListener('play', () => {
-    play.textContent = '⏸';
-    play.setAttribute('aria-label', 'Pause');
-  });
+  function translateMusicControls() {
+  const t = (key, fallback) => {
+    const value = window.BalletLanguage?.translate(key);
+    return value && value !== key ? value : fallback;
+  };
 
-  audio.addEventListener('pause', () => {
-    play.textContent = '▶';
-    play.setAttribute('aria-label', 'Play');
-  });
+  toggle.setAttribute(
+    'aria-label', t('musicOpen', 'Open music player')
+  );
+
+  panel.querySelector('#musicClose').setAttribute(
+    'aria-label', t('musicClose', 'Close music player')
+  );
+
+  panel.querySelector('#musicPrevious').setAttribute(
+    'aria-label', t('musicPrevious', 'Previous track')
+  );
+
+  panel.querySelector('#musicNext').setAttribute(
+    'aria-label', t('musicNext', 'Next track')
+  );
+
+  play.setAttribute(
+    'aria-label',
+    audio.paused
+      ? t('musicPlay', 'Play')
+      : t('musicPause', 'Pause')
+  );
+}
+
+audio.addEventListener('play', () => {
+  play.textContent = 'Ⅱ';
+  translateMusicControls();
+});
+
+audio.addEventListener('pause', () => {
+  play.textContent = '▶';
+  translateMusicControls();
+});
+
+const musicLanguageObserver = new MutationObserver(
+  translateMusicControls
+);
+
+musicLanguageObserver.observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ['lang']
+});
+
+translateMusicControls();
+
+document.addEventListener(
+  'DOMContentLoaded', translateMusicControls
+);
 
   function changeTrack(direction) {
     if (!filteredTracks.length) return;
