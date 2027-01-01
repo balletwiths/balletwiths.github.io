@@ -1300,6 +1300,33 @@ Object.entries(conditioningTranslations).forEach(([code, values]) => {
     translations[code][key] = values[index];
   });
 });
+  const entranceTranslations = {
+  en: ["Explore", "Return to previous page", "Return to entrance"],
+  de: ["Entdecken", "Zurück zur vorherigen Seite", "Zurück zum Eingang"],
+  es: ["Explorar", "Volver a la página anterior", "Volver a la entrada"],
+  fr: ["Explorer", "Retour à la page précédente", "Retour à l’entrée"],
+  it: ["Esplora", "Torna alla pagina precedente", "Torna all’ingresso"],
+  nl: ["Ontdek", "Terug naar de vorige pagina", "Terug naar de ingang"],
+  pl: ["Odkrywaj", "Wróć do poprzedniej strony", "Wróć do wejścia"],
+  pt: ["Explorar", "Voltar à página anterior", "Voltar à entrada"],
+  tr: ["Keşfet", "Önceki sayfaya dön", "Girişe dön"],
+  ru: ["Исследовать", "Вернуться на предыдущую страницу", "Вернуться ко входу"],
+  uk: ["Досліджувати", "Повернутися на попередню сторінку", "Повернутися до входу"],
+  ar: ["استكشف", "العودة إلى الصفحة السابقة", "العودة إلى المدخل"],
+  zh: ["探索", "返回上一页", "返回入口"],
+  ja: ["探索する", "前のページに戻る", "入口に戻る"],
+  ko: ["둘러보기", "이전 페이지로 돌아가기", "입구로 돌아가기"],
+  hi: ["अन्वेषण करें", "पिछले पृष्ठ पर लौटें", "प्रवेश द्वार पर लौटें"],
+  th: ["สำรวจ", "กลับไปยังหน้าก่อนหน้า", "กลับไปยังทางเข้า"]
+};
+
+Object.entries(entranceTranslations).forEach(([code, labels]) => {
+  Object.assign(translations[code], {
+    explore: labels[0],
+    returnPrevious: labels[1],
+    returnEntrance: labels[2]
+  });
+});
   let currentLanguage = "en";
 
   try {
@@ -1355,6 +1382,24 @@ Object.entries(conditioningTranslations).forEach(([code, values]) => {
           ?? translations.en[key]
           ?? element.getAttribute("data-i18n-placeholder-fallback");
       });
+    document.querySelectorAll("[data-i18n-aria]")
+  .forEach(element => {
+    const key = element.dataset.i18nAria;
+
+    if (!element.hasAttribute("data-i18n-aria-fallback")) {
+      element.setAttribute(
+        "data-i18n-aria-fallback",
+        element.getAttribute("aria-label") || ""
+      );
+    }
+
+    element.setAttribute(
+      "aria-label",
+      translations[currentLanguage]?.[key]
+      ?? translations.en[key]
+      ?? element.getAttribute("data-i18n-aria-fallback")
+    );
+  });
     const selector =
       document.getElementById("languageSelector");
 
