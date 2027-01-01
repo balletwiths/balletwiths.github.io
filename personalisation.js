@@ -221,7 +221,63 @@ function buildPersonalisationControls() {
       restoreDefaults();
       syncControls();
     });
+    container.querySelectorAll('input[type="color"]').forEach(function (picker) {
+      const hex = document.createElement('input');
 
+      hex.type = 'text';
+      hex.maxLength = 7;
+      hex.spellcheck = false;
+      hex.autocomplete = 'off';
+      hex.dir = 'ltr';
+      hex.value = settings[picker.id].toUpperCase();
+
+      hex.setAttribute('aria-label', 'HEX — ' + picker.id);
+
+      hex.style.cssText = `
+        width: 90px;
+        padding: 6px;
+        margin-left: 8px;
+        border: 1px solid var(--theme-border);
+        border-radius: 6px;
+        background: var(--ivory);
+        color: var(--text);
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 16px;
+        text-align: center;
+        box-sizing: border-box;
+        vertical-align: middle;
+      `;
+
+      picker.insertAdjacentElement('afterend', hex);
+
+      function syncHex() {
+        hex.value = settings[picker.id].toUpperCase();
+      }
+
+      picker.addEventListener('input', syncHex);
+      picker.addEventListener('change', syncHex);
+
+      hex.addEventListener('input', function () {
+        const value = hex.value.trim().replace(/^#/, '');
+
+        if (/^[0-9A-Fa-f]{6}$/.test(value)) {
+          picker.value = '#' + value;
+          updateSetting(picker.id, picker.value);
+        }
+      });
+
+      hex.addEventListener('blur', syncHex);
+
+      hex.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          hex.blur();
+        }
+      });
+
+      document.getElementById('resetPersonalisation')
+        .addEventListener('click', syncHex);
+    });
   syncControls();
 }
   function initialisePersonalisation() {
