@@ -454,6 +454,471 @@ function buildPersonalisationControls() {
       document.getElementById('resetPersonalisation')
         .addEventListener('click', syncHex);
     });
+  // Personalisation Studio upgrades
+
+const presetStorageKey = storageKey + '.presets';
+
+const readyPresets = {
+  'Original Studio': { ...defaults },
+
+  'Sugar Plum': {
+    ...defaults,
+    themePrimary: '#79516F',
+    themeBackground: '#FCF7FB',
+    themePanel: '#EFE1ED',
+    themeText: '#513D50',
+    themeBorder: '#B69AB5',
+    sparkleColor: '#FFF0FF',
+    sparkleGlow: '#E4B8F0',
+    sparkleGlowOuter: '#B77AC9',
+    ornamentColor: '#C6A0C9',
+    ornamentAccent: '#F0DDF1',
+    ornamentOutline: '#79516F',
+    laceColor: '#EAD6E9'
+  },
+
+  'Snow Queen': {
+    ...defaults,
+    themePrimary: '#526D86',
+    themeBackground: '#F8FBFD',
+    themePanel: '#E5EDF5',
+    themeText: '#394C60',
+    themeBorder: '#A6B9CC',
+    sparkleColor: '#FFFFFF',
+    sparkleGlow: '#DDEEFF',
+    sparkleGlowOuter: '#A9C9EB',
+    ornamentColor: '#BCCFE2',
+    ornamentAccent: '#F1F7FC',
+    ornamentOutline: '#526D86',
+    laceColor: '#E5EDF5'
+  },
+
+  'Rose Adagio': {
+    ...defaults,
+    themePrimary: '#A05D73',
+    themeBackground: '#FFF9FA',
+    themePanel: '#F6E1E7',
+    themeText: '#624650',
+    themeBorder: '#C9A0AD',
+    ornamentType: 'rose',
+    rosePetalColor: '#D99BAF',
+    roseLeafColor: '#A5B49B',
+    roseOutlineColor: '#96566C',
+    laceColor: '#F5DCE4'
+  },
+
+  'Swan Lake': {
+    ...defaults,
+    themePrimary: '#343D50',
+    themeBackground: '#FAFAFC',
+    themePanel: '#E8E9EF',
+    themeText: '#353744',
+    themeBorder: '#A7A9B7',
+    sparkleColor: '#FFFFFF',
+    sparkleGlow: '#D9DDEB',
+    sparkleGlowOuter: '#A8B1CA',
+    ornamentColor: '#E0E2EB',
+    ornamentAccent: '#FFFFFF',
+    ornamentOutline: '#697184',
+    laceColor: '#E8E9EF'
+  },
+
+  'Golden Waltz': {
+    ...defaults,
+    themePrimary: '#806039',
+    themeBackground: '#FFFCF5',
+    themePanel: '#F3E8D3',
+    themeText: '#594631',
+    themeBorder: '#C5AF89',
+    sparkleColor: '#FFF9E5',
+    sparkleGlow: '#FFD98A',
+    sparkleGlowOuter: '#E8B85C',
+    ornamentColor: '#DCC49D',
+    ornamentAccent: '#FFF0D5',
+    ornamentOutline: '#9B794D',
+    laceColor: '#F1DFC0'
+  }
+};
+
+let savedPresets = {};
+
+try {
+  savedPresets = Object.assign(
+    Object.create(null),
+    JSON.parse(
+      localStorage.getItem(presetStorageKey)
+    ) || {}
+  );
+} catch (error) {
+  savedPresets = Object.create(null);
+}
+
+function refreshStudio() {
+  applySettings();
+  saveSettings();
+  syncControls();
+
+  container.querySelectorAll(
+    'input[type="color"]'
+  ).forEach(picker => {
+    const hex = picker.nextElementSibling;
+
+    if (hex && hex.type === 'text') {
+      hex.value =
+        settings[picker.id].toUpperCase();
+    }
+  });
+}
+
+function studioButton(label, action, key) {
+  const button = document.createElement('button');
+
+  button.type = 'button';
+  button.textContent = label;
+  button.style.fontFamily =
+    "'Cormorant Garamond', serif";
+  button.style.margin = '10px 0';
+  button.style.maxWidth = '100%';
+
+  if (key) {
+    button.dataset.i18n = key;
+  }
+
+  button.addEventListener('click', action);
+
+  return button;
+}
+
+// Individual panel resets
+
+const panelGroups = [
+  [
+    'sparkles',
+    'sparkleColor',
+    'sparkleGlow',
+    'sparkleGlowOuter'
+  ],
+  [
+    'themePrimary',
+    'themeBackground',
+    'themePanel',
+    'themeText',
+    'themeBorder'
+  ],
+  [
+    'ornamentType',
+    'ornamentColor',
+    'ornamentAccent',
+    'ornamentOutline',
+    'rosePetalColor',
+    'roseLeafColor',
+    'roseOutlineColor',
+    'bowColor',
+    'bowOutlineColor'
+  ],
+  [
+    'laceStyle',
+    'laceColor'
+  ]
+];
+
+const originalPanels = Array.from(
+  container.querySelectorAll('.panel')
+);
+
+originalPanels.forEach((panel, index) => {
+  const keys = panelGroups[index];
+
+  if (!keys) return;
+
+  panel.appendChild(
+    studioButton(
+      'Restore panel defaults',
+      () => {
+        keys.forEach(key => {
+          settings[key] = defaults[key];
+        });
+
+        refreshStudio();
+      },
+      'restorePanelDefaults'
+    )
+  );
+});
+
+// Ready-to-use and saved presets
+
+const presetPanel = document.createElement('div');
+
+presetPanel.className = 'panel';
+presetPanel.style.textAlign = 'center';
+presetPanel.style.marginBottom = '20px';
+
+presetPanel.innerHTML = `
+  <h3 data-i18n="studioPresets">
+    Studio presets
+  </h3>
+
+  <select id="readyStudioPreset"
+    style="font-family:inherit;max-width:100%;">
+  </select>
+
+  <div id="readyPresetActions"></div>
+
+  <h3 data-i18n="myStudioPresets">
+    My saved presets
+  </h3>
+
+  <input id="studioPresetName"
+    type="text"
+    placeholder="Preset name"
+    style="font-family:inherit;max-width:100%;">
+
+  <div id="savePresetActions"></div>
+
+  <select id="savedStudioPreset"
+    style="font-family:inherit;max-width:100%;">
+  </select>
+
+  <div id="savedPresetActions"></div>
+`;
+
+container.prepend(presetPanel);
+
+const readySelect = presetPanel.querySelector(
+  '#readyStudioPreset'
+);
+
+const savedSelect = presetPanel.querySelector(
+  '#savedStudioPreset'
+);
+
+Object.keys(readyPresets).forEach(name => {
+  readySelect.add(new Option(name, name));
+});
+
+function refreshSavedPresets() {
+  savedSelect.replaceChildren();
+
+  Object.keys(savedPresets).forEach(name => {
+    savedSelect.add(new Option(name, name));
+  });
+}
+
+function persistPresets() {
+  try {
+    localStorage.setItem(
+      presetStorageKey,
+      JSON.stringify(savedPresets)
+    );
+    return true;
+  } catch (error) {
+    alert('Unable to save presets.');
+    return false;
+  }
+}
+
+presetPanel.querySelector(
+  '#readyPresetActions'
+).appendChild(
+  studioButton('Apply preset', () => {
+    settings = {
+      ...defaults,
+      ...readyPresets[readySelect.value]
+    };
+
+    refreshStudio();
+  }, 'applyStudioPreset')
+);
+
+presetPanel.querySelector(
+  '#savePresetActions'
+).appendChild(
+  studioButton('Save current preset', () => {
+    const input = presetPanel.querySelector(
+      '#studioPresetName'
+    );
+
+    const name = input.value.trim();
+
+    if (!name) return;
+
+    if (
+      Object.prototype.hasOwnProperty.call(
+        savedPresets, name
+      ) &&
+      !confirm('Replace this saved preset?')
+    ) return;
+
+    const previous = savedPresets[name];
+
+    savedPresets[name] = { ...settings };
+
+    if (!persistPresets()) {
+      if (previous) {
+        savedPresets[name] = previous;
+      } else {
+        delete savedPresets[name];
+      }
+      return;
+    }
+
+    refreshSavedPresets();
+    savedSelect.value = name;
+    input.value = '';
+  }, 'saveStudioPreset')
+);
+
+const savedActions = presetPanel.querySelector(
+  '#savedPresetActions'
+);
+
+savedActions.appendChild(
+  studioButton('Load preset', () => {
+    const preset = savedPresets[savedSelect.value];
+
+    if (!preset) return;
+
+    settings = { ...defaults, ...preset };
+    refreshStudio();
+  }, 'loadStudioPreset')
+);
+
+savedActions.appendChild(
+  studioButton('Delete preset', () => {
+    const name = savedSelect.value;
+
+    if (!name || !confirm('Delete this preset?')) {
+      return;
+    }
+
+    const previous = savedPresets[name];
+
+    delete savedPresets[name];
+
+    if (!persistPresets()) {
+      savedPresets[name] = previous;
+      return;
+    }
+
+    refreshSavedPresets();
+  }, 'deleteStudioPreset')
+);
+
+refreshSavedPresets();
+
+// Interactive live preview
+
+const previewPanel = document.createElement('div');
+
+previewPanel.className = 'panel';
+previewPanel.style.cssText = `
+  text-align:center;
+  margin-bottom:20px;
+  font-family:'Cormorant Garamond',serif;
+`;
+
+previewPanel.innerHTML = `
+  <h3 data-i18n="studioLivePreview">
+    Live preview
+  </h3>
+
+  <div style="
+    background:var(--ivory);
+    border:1px solid var(--theme-border);
+    border-radius:6px;
+    overflow:hidden;
+    color:var(--text);
+  ">
+
+    <div style="
+      background:var(--burgundy);
+      color:var(--ivory);
+      padding:18px;
+      font-size:26px;
+    ">
+      Ballet with S.
+    </div>
+
+    <div style="
+      padding:20px;
+      background:var(--pink);
+      margin:15px;
+      border:1px solid var(--theme-border);
+    ">
+
+      <div id="studioPreviewOrnament"
+        style="
+          width:75px;
+          height:75px;
+          margin:0 auto 10px;
+          background-size:contain;
+          background-repeat:no-repeat;
+          background-position:center;
+        ">
+      </div>
+
+      <div data-i18n="studioPreviewText">
+        Grace · Knowledge · Artistry
+      </div>
+
+      <div id="studioPreviewSparkle"
+        style="font-size:30px;margin:10px;">
+        ✦
+      </div>
+
+    </div>
+  </div>
+`;
+
+presetPanel.after(previewPanel);
+
+function updateStudioPreview() {
+  const ornament = previewPanel.querySelector(
+    '#studioPreviewOrnament'
+  );
+
+  ornament.style.display =
+    settings.ornamentType === 'none'
+      ? 'none' : 'block';
+
+  ornament.style.backgroundImage =
+    settings.ornamentType === 'none'
+      ? 'none'
+      : 'var(--ornament-' +
+        settings.ornamentType +
+        '-image, url("' +
+        settings.ornamentType + '.svg"))';
+
+  const sparkle = previewPanel.querySelector(
+    '#studioPreviewSparkle'
+  );
+
+  sparkle.style.visibility =
+    settings.sparkles ? 'visible' : 'hidden';
+
+  sparkle.style.color = settings.sparkleColor;
+
+  sparkle.style.textShadow =
+    '0 0 5px ' + settings.sparkleGlow +
+    ', 0 0 12px ' + settings.sparkleGlowOuter;
+}
+
+container.addEventListener(
+  'input', updateStudioPreview
+);
+
+container.addEventListener(
+  'change', updateStudioPreview
+);
+
+container.addEventListener(
+  'click', () => {
+    queueMicrotask(updateStudioPreview);
+  }
+);
+
+updateStudioPreview();
   syncControls();
 }
   function initialisePersonalisation() {
