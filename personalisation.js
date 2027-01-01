@@ -535,6 +535,11 @@ const readyPresets = {
     ornamentColor: '#C6A0C9',
     ornamentAccent: '#F0DDF1',
     ornamentOutline: '#79516F',
+    rosePetalColor: '#C9A3D5',
+    roseLeafColor: '#A99BBE',
+    roseOutlineColor: '#79516F',
+    bowColor: '#DCC6E7',
+    bowOutlineColor: '#79516F',
     laceColor: '#EAD6E9'
   },
 
@@ -551,6 +556,11 @@ const readyPresets = {
     ornamentColor: '#BCCFE2',
     ornamentAccent: '#F1F7FC',
     ornamentOutline: '#526D86',
+    rosePetalColor: '#DCEAF5',
+    roseLeafColor: '#AEC5D6',
+    roseOutlineColor: '#526D86',
+    bowColor: '#BCCFE2',
+    bowOutlineColor: '#526D86',
     laceColor: '#E5EDF5'
   },
 
@@ -565,6 +575,8 @@ const readyPresets = {
     rosePetalColor: '#D99BAF',
     roseLeafColor: '#A5B49B',
     roseOutlineColor: '#96566C',
+    bowColor: '#E9BBC9',
+    bowOutlineColor: '#96566C',
     laceColor: '#F5DCE4'
   },
 
@@ -581,6 +593,11 @@ const readyPresets = {
     ornamentColor: '#E0E2EB',
     ornamentAccent: '#FFFFFF',
     ornamentOutline: '#697184',
+    rosePetalColor: '#E0E2EB',
+    roseLeafColor: '#A8B1CA',
+    roseOutlineColor: '#697184',
+    bowColor: '#D9DDEB',
+    bowOutlineColor: '#697184',
     laceColor: '#E8E9EF'
   },
 
@@ -597,6 +614,11 @@ const readyPresets = {
     ornamentColor: '#DCC49D',
     ornamentAccent: '#FFF0D5',
     ornamentOutline: '#9B794D',
+    rosePetalColor: '#E8C994',
+    roseLeafColor: '#B5B18A',
+    roseOutlineColor: '#9B794D',
+    bowColor: '#F1DFC0',
+    bowOutlineColor: '#9B794D',
     laceColor: '#F1DFC0'
   }
 };
@@ -952,20 +974,58 @@ savedActions.appendChild(
   studioButton('Delete preset', () => {
     const name = savedSelect.value;
 
-    if (!name || !confirm('Delete this preset?')) {
-      return;
-    }
+    if (!name) return;
 
-    const previous = savedPresets[name];
+    const dialog = document.createElement('dialog');
 
-    delete savedPresets[name];
+    dialog.style.cssText = `
+      width: 90%;
+      max-width: 420px;
+      padding: 24px;
+      border: 1px solid var(--theme-border);
+      border-radius: 12px;
+      background: var(--ivory);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', serif;
+      text-align: center;
+      box-sizing: border-box;
+    `;
 
-    if (!persistPresets()) {
-      savedPresets[name] = previous;
-      return;
-    }
+    dialog.innerHTML = `
+      <h3 style="color:var(--burgundy);">
+        Delete preset?
+      </h3>
+      <p>Are you sure you want to delete this saved preset?</p>
+    `;
 
-    refreshSavedPresets();
+    dialog.appendChild(
+      studioButton('Cancel', () => {
+        dialog.close();
+      }, 'cancel')
+    );
+
+    dialog.appendChild(
+      studioButton('Delete preset', () => {
+        const previous = savedPresets[name];
+
+        delete savedPresets[name];
+
+        if (!persistPresets()) {
+          savedPresets[name] = previous;
+          return;
+        }
+
+        refreshSavedPresets();
+        dialog.close();
+      }, 'deleteStudioPreset')
+    );
+
+    dialog.addEventListener('close', () => {
+      dialog.remove();
+    });
+
+    document.body.appendChild(dialog);
+    dialog.showModal();
   }, 'deleteStudioPreset')
 );
 
