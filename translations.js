@@ -1,19 +1,21 @@
 (() => {
   const languages = {
-    en: "English",
-    nl: "Nederlands",
-    fr: "Français",
-    it: "Italiano",
-    ar: "العربية",
-    zh: "中文",
-    ja: "日本語",
-    ko: "한국어",
-    ru: "Русский",
-    uk: "Українська",
-    de: "Deutsch",
-    pl: "Polski",
-tr: "Türkçe"
-  };
+  en: "English",
+  de: "Deutsch",
+  es: "Español",
+  fr: "Français",
+  it: "Italiano",
+  nl: "Nederlands",
+  pl: "Polski",
+  pt: "Português",
+  tr: "Türkçe",
+  ru: "Русский",
+  uk: "Українська",
+  ar: "العربية",
+  zh: "中文",
+  ja: "日本語",
+  ko: "한국어"
+};
 
   const translations = {
     en: {
@@ -49,6 +51,76 @@ welcomeDesc: "A space for every dancer, every method and every stage of the jour
       music: "Music Studio",
       journal: "My Ballet Journal"
     },
+    es: {
+  contact: "Contacto",
+  contactDesc: "Para preguntas, sugerencias y consultas relacionadas con el ballet.",
+  email: "Correo electrónico",
+  train: "ENTRENAR",
+  create: "CREAR",
+  discover: "DESCUBRIR",
+  learn: "APRENDER",
+  listen: "ESCUCHAR",
+  grow: "PROGRESAR",
+  reflect: "REFLEXIONAR",
+  plan: "PLANIFICAR",
+  practiceDesc: "Calentamiento, barra, centro y recuperación.",
+  atelierDesc: "Diseña tus propias combinaciones y clases.",
+  dictionaryDesc: "Explora la terminología del ballet clásico.",
+  classroomDesc: "Cuestionarios, vocabulario y repaso de la técnica.",
+  musicDesc: "Musicalidad, ritmo, tempo y tiempos musicales.",
+  journalDesc: "Registra tu trayectoria personal en el ballet.",
+  notesDesc: "Conserva tus correcciones, descubrimientos e inspiración.",
+  plannerDesc: "Organiza tus clases, sesiones de práctica y recordatorios.",
+  welcome: "Te damos la bienvenida a tu estudio",
+  welcomeDesc: "Un espacio para cada bailarín, cada método y cada etapa del camino.",
+  home: "Inicio",
+  language: "Idioma",
+  subtitle: "El arte del ballet clásico",
+  tagline: "Gracia · Conocimiento · Arte",
+  practice: "Práctica guiada",
+  atelier: "El taller de combinaciones",
+  dictionary: "Diccionario de ballet",
+  classroom: "El aula de ballet",
+  music: "Estudio musical",
+  journal: "Mi diario de ballet",
+  notes: "Mis notas de ballet",
+  planner: "Mi agenda de ballet"
+},
+    pt: {
+  contact: "Contacto",
+  contactDesc: "Para perguntas, sugestões e informações relacionadas com o ballet.",
+  email: "Correio eletrónico",
+  train: "TREINAR",
+  create: "CRIAR",
+  discover: "DESCOBRIR",
+  learn: "APRENDER",
+  listen: "OUVIR",
+  grow: "EVOLUIR",
+  reflect: "REFLETIR",
+  plan: "PLANEAR",
+  practiceDesc: "Aquecimento, barra, centro e recuperação.",
+  atelierDesc: "Cria as tuas próprias combinações e aulas.",
+  dictionaryDesc: "Explora a terminologia do ballet clássico.",
+  classroomDesc: "Questionários, vocabulário e revisão da técnica.",
+  musicDesc: "Musicalidade, ritmo, tempo e contagens.",
+  journalDesc: "Regista o teu percurso pessoal no ballet.",
+  notesDesc: "Guarda as tuas correções, descobertas e inspirações.",
+  plannerDesc: "Organiza as tuas aulas, sessões de prática e lembretes.",
+  welcome: "Bem-vindo ao teu estúdio",
+  welcomeDesc: "Um espaço para cada bailarino, cada método e cada etapa do percurso.",
+  home: "Início",
+  language: "Idioma",
+  subtitle: "A arte do ballet clássico",
+  tagline: "Graça · Conhecimento · Arte",
+  practice: "Prática guiada",
+  atelier: "O atelier de combinações",
+  dictionary: "Dicionário de ballet",
+  classroom: "A sala de aula de ballet",
+  music: "Estúdio musical",
+  journal: "O meu diário de ballet",
+  notes: "As minhas notas de ballet",
+  planner: "A minha agenda de ballet"
+},
     tr: {
       contact: "İletişim",
 contactDesc: "Sorularınız, önerileriniz ve baleyle ilgili konular için.",
@@ -582,6 +654,29 @@ const practiceTranslations = {
     "ВІДНОВЛЕННЯ", "Заминка", "Поступово знімайте м’язове напруження.",
     "РОЗСЛАБЛЕННЯ", "Розтягування після заняття", "Відновлюйте рухливість і гнучкість."
   ],
+  es: [
+  "PERSONALIZAR", "El vestuario", "Personaliza tu personaje.",
+  "PREPARAR", "Calentamiento", "Prepara tu cuerpo para la clase.",
+  "BASE", "Barra", "Desarrolla fuerza, alineación y técnica.",
+  "EQUILIBRIO", "Centro", "Desarrolla el equilibrio y la coordinación.",
+  "CONTROL", "Adagio", "Desarrolla gracia, estabilidad y control.",
+  "SALTOS", "Petit allegro", "Practica saltos ligeros y precisos.",
+  "VUELO", "Grand allegro", "Domina los grandes saltos con desplazamiento.",
+  "RECUPERACIÓN", "Vuelta a la calma", "Reduce gradualmente la tensión muscular.",
+  "RELAJACIÓN", "Estiramientos después de clase", "Recupera la movilidad y la flexibilidad."
+],
+
+pt: [
+  "PERSONALIZAR", "O camarim", "Personaliza a tua personagem.",
+  "PREPARAR", "Aquecimento", "Prepara o teu corpo para a aula.",
+  "BASE", "Barra", "Desenvolve força, alinhamento e técnica.",
+  "EQUILÍBRIO", "Centro", "Desenvolve o equilíbrio e a coordenação.",
+  "CONTROLO", "Adagio", "Desenvolve graça, estabilidade e controlo.",
+  "SALTOS", "Petit allegro", "Pratica saltos leves e precisos.",
+  "VOO", "Grand allegro", "Domina os grandes saltos com deslocação.",
+  "RECUPERAÇÃO", "Retorno à calma", "Reduz gradualmente a tensão muscular.",
+  "RELAXAMENTO", "Alongamentos após a aula", "Recupera a mobilidade e a flexibilidade."
+],
 
   de: [
     "PERSONALISIEREN", "Die Garderobe", "Gestalte deinen Charakter.",
@@ -645,6 +740,177 @@ Object.entries(extraTranslations).forEach(([code, values]) => {
     notes: values[0],
     planner: values[1],
     contact: values[2]
+  });
+});
+  const dressingStatusTranslations = {
+  en: [
+    "Your dancer has been saved.",
+    "Unable to save on this device.",
+    "Default appearance restored. Save to keep it.",
+    "Choose a custom colour"
+  ],
+  de: [
+    "Dein Tänzer wurde gespeichert.",
+    "Speichern auf diesem Gerät nicht möglich.",
+    "Standardaussehen wiederhergestellt. Speichere es, um es beizubehalten.",
+    "Eigene Farbe auswählen"
+  ],
+  es: [
+    "Tu personaje se ha guardado.",
+    "No se puede guardar en este dispositivo.",
+    "Apariencia predeterminada restaurada. Guarda para conservarla.",
+    "Elige un color personalizado"
+  ],
+  fr: [
+    "Ton personnage a été enregistré.",
+    "Impossible d’enregistrer sur cet appareil.",
+    "Apparence par défaut restaurée. Enregistre-la pour la conserver.",
+    "Choisir une couleur personnalisée"
+  ],
+  it: [
+    "Il tuo personaggio è stato salvato.",
+    "Impossibile salvare su questo dispositivo.",
+    "Aspetto predefinito ripristinato. Salva per mantenerlo.",
+    "Scegli un colore personalizzato"
+  ],
+  nl: [
+    "Je danser is opgeslagen.",
+    "Opslaan op dit apparaat is niet mogelijk.",
+    "Standaarduiterlijk hersteld. Sla op om het te behouden.",
+    "Kies een aangepaste kleur"
+  ],
+  pl: [
+    "Twoja postać została zapisana.",
+    "Nie można zapisać na tym urządzeniu.",
+    "Przywrócono domyślny wygląd. Zapisz, aby go zachować.",
+    "Wybierz własny kolor"
+  ],
+  pt: [
+    "A tua personagem foi guardada.",
+    "Não é possível guardar neste dispositivo.",
+    "Aspeto predefinido restaurado. Guarda para o manter.",
+    "Escolhe uma cor personalizada"
+  ],
+  tr: [
+    "Dansçınız kaydedildi.",
+    "Bu cihazda kaydedilemiyor.",
+    "Varsayılan görünüm geri yüklendi. Korumak için kaydedin.",
+    "Özel bir renk seçin"
+  ],
+  ru: [
+    "Ваш персонаж сохранён.",
+    "Не удалось сохранить на этом устройстве.",
+    "Внешний вид по умолчанию восстановлен. Сохраните его.",
+    "Выберите свой цвет"
+  ],
+  uk: [
+    "Вашого персонажа збережено.",
+    "Не вдалося зберегти на цьому пристрої.",
+    "Стандартний вигляд відновлено. Збережіть його.",
+    "Виберіть власний колір"
+  ],
+  ar: [
+    "تم حفظ شخصيتك.",
+    "تعذر الحفظ على هذا الجهاز.",
+    "تمت استعادة المظهر الافتراضي. احفظه للاحتفاظ به.",
+    "اختر لونًا مخصصًا"
+  ],
+  zh: [
+    "你的舞者已保存。",
+    "无法在此设备上保存。",
+    "已恢复默认外观。请保存以保留。",
+    "选择自定义颜色"
+  ],
+  ja: [
+    "ダンサーが保存されました。",
+    "この端末では保存できません。",
+    "初期設定の外見に戻しました。保持するには保存してください。",
+    "カスタムカラーを選択"
+  ],
+  ko: [
+    "댄서가 저장되었습니다.",
+    "이 기기에서는 저장할 수 없습니다.",
+    "기본 외형이 복원되었습니다. 유지하려면 저장하세요.",
+    "사용자 지정 색상 선택"
+  ]
+};
+
+Object.entries(dressingStatusTranslations).forEach(([code, values]) => {
+  Object.assign(translations[code], {
+    drSaved: values[0],
+    drSaveError: values[1],
+    drRestored: values[2],
+    drCustomColour: values[3]
+  });
+});
+  const dressingColourTranslations = {
+  en: [
+    ["Very fair", "Fair", "Medium", "Tan", "Deep", "Very deep"],
+    ["Black", "Dark brown", "Light brown", "Auburn", "Blonde", "Grey", "White"]
+  ],
+  de: [
+    ["Sehr hell", "Hell", "Mittel", "Gebräunt", "Dunkel", "Sehr dunkel"],
+    ["Schwarz", "Dunkelbraun", "Hellbraun", "Rotbraun", "Blond", "Grau", "Weiß"]
+  ],
+  es: [
+    ["Muy clara", "Clara", "Media", "Bronceada", "Oscura", "Muy oscura"],
+    ["Negro", "Castaño oscuro", "Castaño claro", "Castaño rojizo", "Rubio", "Gris", "Blanco"]
+  ],
+  fr: [
+    ["Très claire", "Claire", "Intermédiaire", "Mate", "Foncée", "Très foncée"],
+    ["Noir", "Brun foncé", "Châtain clair", "Auburn", "Blond", "Gris", "Blanc"]
+  ],
+  it: [
+    ["Molto chiara", "Chiara", "Media", "Abbronzata", "Scura", "Molto scura"],
+    ["Nero", "Castano scuro", "Castano chiaro", "Castano ramato", "Biondo", "Grigio", "Bianco"]
+  ],
+  nl: [
+    ["Zeer licht", "Licht", "Medium", "Getint", "Donker", "Zeer donker"],
+    ["Zwart", "Donkerbruin", "Lichtbruin", "Roodbruin", "Blond", "Grijs", "Wit"]
+  ],
+  pl: [
+    ["Bardzo jasna", "Jasna", "Średnia", "Opalona", "Ciemna", "Bardzo ciemna"],
+    ["Czarne", "Ciemnobrązowe", "Jasnobrązowe", "Kasztanowe", "Blond", "Siwe", "Białe"]
+  ],
+  pt: [
+    ["Muito clara", "Clara", "Média", "Bronzeada", "Escura", "Muito escura"],
+    ["Preto", "Castanho escuro", "Castanho claro", "Castanho acobreado", "Loiro", "Cinzento", "Branco"]
+  ],
+  tr: [
+    ["Çok açık", "Açık", "Orta", "Bronz", "Koyu", "Çok koyu"],
+    ["Siyah", "Koyu kahverengi", "Açık kahverengi", "Kızıl kahverengi", "Sarı", "Gri", "Beyaz"]
+  ],
+  ru: [
+    ["Очень светлая", "Светлая", "Средняя", "Загорелая", "Тёмная", "Очень тёмная"],
+    ["Чёрный", "Тёмно-каштановый", "Светло-каштановый", "Рыже-каштановый", "Блонд", "Седой", "Белый"]
+  ],
+  uk: [
+    ["Дуже світла", "Світла", "Середня", "Засмагла", "Темна", "Дуже темна"],
+    ["Чорний", "Темно-каштановий", "Світло-каштановий", "Рудо-каштановий", "Блонд", "Сивий", "Білий"]
+  ],
+  ar: [
+    ["فاتحة جدًا", "فاتحة", "متوسطة", "برونزية", "داكنة", "داكنة جدًا"],
+    ["أسود", "بني داكن", "بني فاتح", "بني محمر", "أشقر", "رمادي", "أبيض"]
+  ],
+  zh: [
+    ["极浅肤色", "浅肤色", "中等肤色", "小麦肤色", "深肤色", "极深肤色"],
+    ["黑色", "深棕色", "浅棕色", "红棕色", "金色", "灰色", "白色"]
+  ],
+  ja: [
+    ["非常に明るい", "明るい", "中間", "小麦色", "濃い", "非常に濃い"],
+    ["黒", "ダークブラウン", "ライトブラウン", "赤褐色", "金髪", "グレー", "白"]
+  ],
+  ko: [
+    ["매우 밝은 피부", "밝은 피부", "중간 피부", "그을린 피부", "어두운 피부", "매우 어두운 피부"],
+    ["검정", "진한 갈색", "밝은 갈색", "적갈색", "금발", "회색", "흰색"]
+  ]
+};
+
+Object.entries(dressingColourTranslations).forEach(([code, values]) => {
+  ["skin", "hair"].forEach((category, groupIndex) => {
+    values[groupIndex].forEach((name, index) => {
+      translations[code]["drColour_" + category + "_" + index] = name;
+    });
   });
 });
   let currentLanguage = "en";
