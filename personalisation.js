@@ -459,6 +459,7 @@ function buildPersonalisationControls() {
   function initialisePersonalisation() {
   applySettings();
   buildPersonalisationControls();
+  window.BalletLanguage?.applyLanguage();
 }
 
 if (document.readyState === 'loading') {
