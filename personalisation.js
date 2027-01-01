@@ -88,13 +88,90 @@
       return { ...settings };
     }
   };
+function buildPersonalisationControls() {
+  const container = document.getElementById(
+    'personalisationControls'
+  );
 
-  if (document.readyState === 'loading') {
-    document.addEventListener(
-      'DOMContentLoaded',
-      applySettings
-    );
-  } else {
-    applySettings();
+  if (!container) return;
+
+  container.style.fontFamily =
+    "'Cormorant Garamond', serif";
+
+  container.innerHTML = `
+    <div class="panel" style="text-align:center;">
+      <h3 data-i18n="sparkles">Sparkles</h3>
+
+      <label>
+        <input type="checkbox" id="sparklesToggle">
+        <span data-i18n="enableSparkles">Enable sparkles</span>
+      </label>
+
+      <p>
+        <label for="sparkleColor" data-i18n="sparkleColor">Sparkle colour</label>
+        <input type="color" id="sparkleColor">
+      </p>
+
+      <p>
+        <label for="sparkleGlow" data-i18n="sparkleGlow">Inner glow</label>
+        <input type="color" id="sparkleGlow">
+      </p>
+
+      <p>
+        <label for="sparkleGlowOuter" data-i18n="sparkleGlowOuter">Outer glow</label>
+        <input type="color" id="sparkleGlowOuter">
+      </p>
+
+      <button type="button" id="resetPersonalisation"
+        data-i18n="restoreDefaults"
+        style="font-family:inherit;">
+        Restore defaults
+      </button>
+    </div>
+  `;
+
+  const toggle = document.getElementById('sparklesToggle');
+
+  function syncControls() {
+    toggle.checked = settings.sparkles;
+
+    ['sparkleColor', 'sparkleGlow', 'sparkleGlowOuter']
+      .forEach(function (name) {
+        document.getElementById(name).value = settings[name];
+      });
   }
+
+  toggle.addEventListener('change', function () {
+    updateSetting('sparkles', toggle.checked);
+  });
+
+  ['sparkleColor', 'sparkleGlow', 'sparkleGlowOuter']
+    .forEach(function (name) {
+      document.getElementById(name)
+        .addEventListener('input', function (event) {
+          updateSetting(name, event.target.value);
+        });
+    });
+
+  document.getElementById('resetPersonalisation')
+    .addEventListener('click', function () {
+      restoreDefaults();
+      syncControls();
+    });
+
+  syncControls();
+}
+  function initialisePersonalisation() {
+  applySettings();
+  buildPersonalisationControls();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener(
+    'DOMContentLoaded',
+    initialisePersonalisation
+  );
+} else {
+  initialisePersonalisation();
+}
 })();
