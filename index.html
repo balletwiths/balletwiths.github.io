@@ -1650,9 +1650,25 @@ white-space: normal;
     cursor: pointer;
   }
 
-  body:has(#home.active) #footerNavigation button:first-child {
-    display: none !important;
-  }
+  body:has(#home.active) #footerNavigation {
+  display: none !important;
+}
+
+body:has(
+  #practice.active,
+  #atelier.active,
+  #dictionary.active,
+  #classroom.active,
+  #music.active,
+  #journal.active,
+  #notes.active,
+  #planner.active,
+  #personalisation.active,
+  #contact.active,
+  #disclaimer.active
+) #footerNavigation button:first-child {
+  display: none !important;
+}
 </style>
   <span role="img" aria-label="Yours, S." style="display:inline-block; width:160px; max-width:80%; background:var(--burgundy); mask:url('yours-s.burgundy.png') center / contain no-repeat; -webkit-mask:url('yours-s.burgundy.png') center / contain no-repeat; height:80px;"></span>
 <div id="trainingDisclaimer" style="max-width:480px; margin:24px auto 10px; padding:16px 10px; border-top:1px solid #D8BEC6; text-align:center; font-family:'Cormorant Garamond',serif; font-style:normal;">
