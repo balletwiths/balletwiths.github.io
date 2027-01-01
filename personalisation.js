@@ -174,6 +174,7 @@ root.style.setProperty('--lace-color', settings.laceColor);
     }
 
     settings[name] = value;
+
   }
 
   function restoreDefaults() {
@@ -207,15 +208,31 @@ function buildPersonalisationControls() {
         <input type="checkbox" id="sparklesToggle">
         <span data-i18n="enableSparkles">Enable sparkles</span>
       </label>
-        <p>
-          <label for="touchEffects" data-i18n="touchEffects">Touch Effects</label>
-          <select id="touchEffects" style="font-family:inherit;">
-            <option value="off" data-i18n="touchEffectsOff">None</option>
-            <option value="sparkles" data-i18n="touchEffectsSparkles">Sparkles</option>
-            <option value="feathers" data-i18n="touchEffectsFeathers">Swan feathers</option>
-            <option value="both" data-i18n="touchEffectsBoth">Sparkles &amp; swan feathers</option>
-          </select>
-        </p>
+        <div style="margin:20px auto; font-family:inherit;">
+  <p id="touchEffectsLabel" data-i18n="touchEffects">Touch Effects</p>
+
+  <select id="touchEffects" hidden style="display:none;">
+    <option value="off" data-i18n="touchEffectsOff">None</option>
+    <option value="sparkles" data-i18n="touchEffectsSparkles">Sparkles</option>
+    <option value="feathers" data-i18n="touchEffectsFeathers">Swan feathers</option>
+    <option value="both" data-i18n="touchEffectsBoth">Sparkles &amp; swan feathers</option>
+  </select>
+
+  <div id="touchEffectsMenu"
+    role="group"
+    aria-labelledby="touchEffectsLabel"
+    style="display:grid; gap:8px; max-width:320px; margin:12px auto;">
+
+    <button type="button" data-touch-mode="off" data-i18n="touchEffectsOff">None</button>
+
+    <button type="button" data-touch-mode="sparkles" data-i18n="touchEffectsSparkles">Sparkles</button>
+
+    <button type="button" data-touch-mode="feathers" data-i18n="touchEffectsFeathers">Swan feathers</button>
+
+    <button type="button" data-touch-mode="both" data-i18n="touchEffectsBoth">Sparkles &amp; swan feathers</button>
+
+  </div>
+</div>
       <p>
         <label for="sparkleColor" data-i18n="sparkleColor">Sparkle colour</label>
         <input type="color" id="sparkleColor">
@@ -342,7 +359,14 @@ function buildPersonalisationControls() {
 
   function syncControls() {
     toggle.checked = settings.sparkles;
-    document.getElementById('touchEffects').value = settings.touchEffects;
+document.querySelectorAll('[data-touch-mode]').forEach(function (button) {
+  const selected = button.dataset.touchMode === settings.touchEffects;
+  button.setAttribute('aria-pressed', String(selected));
+  button.style.fontFamily = 'inherit';
+  button.style.background = selected ? 'var(--burgundy)' : 'var(--ivory)';
+  button.style.color = selected ? 'var(--ivory)' : 'var(--text)';
+  button.style.border = '1px solid var(--theme-border)';
+});
     [
   'sparkleColor',
   'sparkleGlow',
@@ -372,9 +396,12 @@ function buildPersonalisationControls() {
   toggle.addEventListener('change', function () {
     updateSetting('sparkles', toggle.checked);
   });
-  document.getElementById('touchEffects').addEventListener('change', function () {
-    updateSetting('touchEffects', this.value);
+document.querySelectorAll('[data-touch-mode]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    updateSetting('touchEffects', button.dataset.touchMode);
+    syncControls();
   });
+});
   [
   'sparkleColor',
   'sparkleGlow',
