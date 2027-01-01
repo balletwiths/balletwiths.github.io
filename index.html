@@ -8,7 +8,7 @@
 <script src="dancer-model.js?v=2" defer></script>
 <script src="dressing-room.js?v=8" defer></script>
 <script src="translations.js?v=11" defer></script>
- <script src="personalisation.js?v=2" defer></script>
+ <script src="personalisation.js?v=3" defer></script>
  <style>
  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
 :root {
@@ -16,6 +16,7 @@
   --ivory: #FDFBF7;
   --pink: #F5E6EA;
   --text: #59454B;
+ --theme-border: #B99BA5;
 }
 
 * {
@@ -99,7 +100,7 @@ main {
 
 .tile {
   background: var(--pink);
-  border: 1px solid #E1C5CE;
+  border: 1px solid var(--theme-border);
   border-radius: 16px;
   padding: 22px 15px;
   text-align: left;
@@ -202,7 +203,7 @@ footer {
 }
  .tile {
   background: var(--pink);
-  border: 1px solid #B98D9B;
+  border: 1px solid var(--theme-border);
   border-radius: 6px;
   padding: 24px 12px;
   text-align: center;
@@ -216,7 +217,7 @@ footer {
   position: relative;
   min-width: 0;
   box-shadow: inset 0 0 0 5px var(--pink),
-              inset 0 0 0 6px #B98D9B;
+              inset 0 0 0 6px var(--theme-border);
 }
 
 
@@ -279,7 +280,7 @@ font-weight: 500;
   display: block;
   width: 38px;
   height: 1px;
-  background: #B98D9B;
+  background: var(--theme-border);
   margin: 0 auto 12px;
 }
 
@@ -326,8 +327,8 @@ nav::-webkit-scrollbar {
   display: none;
 }
  #savedCombos .movement {
-  background: #F5E6EA !important;
-  border: 1px solid #B98D9B;
+  background: var(--pink) !important;
+  border: 1px solid var(--theme-border);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -344,7 +345,7 @@ nav::-webkit-scrollbar {
 }
 
 #atelier button {
-  background: #90475D !important;
+  background: var(--burgundy) !important;
   color: var(--ivory);
   font-family: 'Cormorant Garamond', serif;
 }
@@ -358,10 +359,10 @@ nav::-webkit-scrollbar {
 
 #practice .panel {
   counter-increment: practice;
-  background: #F5E6EA;
-  border: 1px solid #B98D9B;
-  box-shadow: inset 0 0 0 5px #F5E6EA,
-              inset 0 0 0 6px #B98D9B;
+  background: var(--pink);
+border: 1px solid var(--theme-border);
+box-shadow: inset 0 0 0 5px var(--pink),
+            inset 0 0 0 6px var(--theme-border);
   border-radius: 6px;
   padding: 24px 16px;
   margin-bottom: 14px;
@@ -369,7 +370,7 @@ nav::-webkit-scrollbar {
   font-family: 'Cormorant Garamond', serif;
   font-size: 25px;
   font-style: italic;
-  color: #90475D;
+  color: var(--burgundy);
 }
 
 #practice .panel::before {
@@ -402,11 +403,11 @@ nav::-webkit-scrollbar {
   align-items: center;
   gap: 12px;
   padding: 8px 0;
-  color: #59454B;
+  color: var(--text);
 }
 
 #warmupExercises input[type="checkbox"] {
-  accent-color: #90475D;
+  accent-color: var(--burgundy);
   width: 18px;
   height: 18px;
   flex-shrink: 0;
@@ -419,15 +420,15 @@ nav::-webkit-scrollbar {
   box-sizing: border-box;
   padding: 12px;
   margin-top: 8px;
-  background: #FDFBF7;
-  border: 1px solid #B98D9B;
+  background: var(--ivory);
+  border: 1px solid var(--theme-border);
   border-radius: 8px;
-  color: #59454B;
+  color: var(--text);
 }
 
 #warmup button {
-  background: #90475D;
-  color: #FDFBF7;
+  background: var(--burgundy);
+  color: var(--ivory);
   border: none;
   border-radius: 8px;
   padding: 12px 18px;
@@ -446,13 +447,13 @@ nav::-webkit-scrollbar {
 }
 
 #warmup button:disabled {
-  background: #D8BEC6;
-  color: #80636D;
+  background: color-mix(in srgb, var(--burgundy) 30%, var(--pink));
+  color: var(--text);
   cursor: default;
 }
 
 #warmup h3 {
-  color: #90475D;
+  color: var(--burgundy);
 }
 
  #menuToggle {
@@ -553,7 +554,7 @@ border-radius: 0;
   background: transparent;
   color: var(--burgundy);
   border: none;
-  border-bottom: 1px solid #D8BEC6;
+  border-bottom: 1px solid var(--theme-border);
   font-family: 'Cormorant Garamond', serif;
   font-size: 22px;
   text-align: left;
@@ -603,7 +604,7 @@ border-radius: 0;
   background: transparent;
   color: var(--burgundy);
   border: none;
-  border-bottom: 1px solid #D8BEC6;
+  border-bottom: 1px solid var(--theme-border);
   font-family: 'Cormorant Garamond', serif;
   font-size: 22px;
   text-align: left;
@@ -695,8 +696,8 @@ border-radius: 0;
   position: relative;
   box-shadow:
     inset 0 0 0 5px var(--pink),
-    inset 0 0 0 6px #B99BA5,
-    0 0 12px rgba(205, 170, 110, 0.3) !important;
+    inset 0 0 0 6px var(--theme-border),
+   0 0 12px color-mix(in srgb, var(--sparkle-glow-outer, #E8B85C) 30%, transparent) !important;
 }
 
 :is(#home, #practice, #conditioning, #contact) .home-carousel .tile {
@@ -779,7 +780,7 @@ body.sparkles-off .ballet-star {
 }
 
 #dressingRoomModal::backdrop {
-  background: rgba(50,25,35,0.45);
+  background: color-mix(in srgb, var(--burgundy) 45%, transparent);
   backdrop-filter: blur(4px);
 }
 
@@ -843,10 +844,10 @@ white-space: normal;
 #personalisationControls .panel {
   position: relative;
   background: var(--pink);
-  border: 1px solid #B99BA5;
+  border: 1px solid var(--theme-border);
   border-radius: 6px;
   box-shadow: inset 0 0 0 5px var(--pink),
-              inset 0 0 0 6px #B99BA5;
+              inset 0 0 0 6px var(--theme-border);
   padding: 28px 20px;
   text-align: center;
 }
