@@ -913,6 +913,193 @@ Object.entries(dressingColourTranslations).forEach(([code, values]) => {
     });
   });
 });
+
+  const dressingLabelKeys = [
+  "drSkin", "drHair", "drOutfit",
+  "drSkirt", "drTights", "drShoes",
+  "drSkinColour", "drHairColour",
+  "drOutfitColour", "drSkirtColour",
+  "drTightsColour", "drShoesColour",
+  "drViewingAngle", "drFront",
+  "drSide", "drBack", "drSave",
+  "drReset", "drNoSkirt",
+  "drWrapSkirt", "drPullOnSkirt"
+];
+
+const dressingLabelTranslations = {
+  en: [
+    "Skin", "Hair", "Outfit",
+    "Skirt", "Tights", "Shoes",
+    "Skin tone", "Hair colour",
+    "Outfit colour", "Skirt colour",
+    "Tights colour", "Shoe colour",
+    "Viewing angle", "Front",
+    "Side", "Back", "Save",
+    "Reset", "No skirt",
+    "Wrap skirt", "Pull-on skirt"
+  ],
+  de: [
+    "Haut", "Haare", "Trikot",
+    "Rock", "Strumpfhose", "Schuhe",
+    "Hautton", "Haarfarbe",
+    "Trikotfarbe", "Rockfarbe",
+    "Strumpfhosenfarbe", "Schuhfarbe",
+    "Ansicht", "Vorne",
+    "Seite", "Hinten", "Speichern",
+    "Zurücksetzen", "Ohne Rock",
+    "Wickelrock", "Schlupfrock"
+  ],
+  es: [
+    "Piel", "Cabello", "Maillot",
+    "Falda", "Medias", "Zapatillas",
+    "Tono de piel", "Color de cabello",
+    "Color del maillot", "Color de falda",
+    "Color de medias", "Color de zapatillas",
+    "Ángulo de visión", "Frente",
+    "Lado", "Espalda", "Guardar",
+    "Restablecer", "Sin falda",
+    "Falda cruzada", "Falda elástica"
+  ],
+  fr: [
+    "Peau", "Cheveux", "Justaucorps",
+    "Jupe", "Collants", "Chaussons",
+    "Teint", "Couleur des cheveux",
+    "Couleur du justaucorps", "Couleur de la jupe",
+    "Couleur des collants", "Couleur des chaussons",
+    "Angle de vue", "Face",
+    "Profil", "Dos", "Enregistrer",
+    "Réinitialiser", "Sans jupe",
+    "Jupe portefeuille", "Jupe à enfiler"
+  ],
+  it: [
+    "Pelle", "Capelli", "Body",
+    "Gonna", "Collant", "Scarpette",
+    "Tonalità della pelle", "Colore dei capelli",
+    "Colore del body", "Colore della gonna",
+    "Colore dei collant", "Colore delle scarpette",
+    "Angolo di visuale", "Fronte",
+    "Lato", "Retro", "Salva",
+    "Ripristina", "Senza gonna",
+    "Gonna a portafoglio", "Gonna elasticizzata"
+  ],
+  nl: [
+    "Huid", "Haar", "Balletpak",
+    "Rok", "Maillot", "Schoenen",
+    "Huidskleur", "Haarkleur",
+    "Kleur balletpak", "Kleur rok",
+    "Kleur maillot", "Kleur schoenen",
+    "Kijkhoek", "Voor",
+    "Zij", "Achter", "Opslaan",
+    "Herstellen", "Geen rok",
+    "Wikkelrok", "Instaprok"
+  ],
+  pl: [
+    "Skóra", "Włosy", "Trykot",
+    "Spódnica", "Rajstopy", "Baletki",
+    "Odcień skóry", "Kolor włosów",
+    "Kolor trykotu", "Kolor spódnicy",
+    "Kolor rajstop", "Kolor baletek",
+    "Widok", "Przód",
+    "Bok", "Tył", "Zapisz",
+    "Przywróć", "Bez spódnicy",
+    "Spódnica kopertowa", "Spódnica na gumce"
+  ],
+  pt: [
+    "Pele", "Cabelo", "Maillot",
+    "Saia", "Collants", "Sapatilhas",
+    "Tom de pele", "Cor do cabelo",
+    "Cor do maillot", "Cor da saia",
+    "Cor dos collants", "Cor das sapatilhas",
+    "Ângulo de visão", "Frente",
+    "Lado", "Costas", "Guardar",
+    "Repor", "Sem saia",
+    "Saia de trespasse", "Saia elástica"
+  ],
+  tr: [
+    "Ten", "Saç", "Bale mayosu",
+    "Etek", "Külotlu çorap", "Bale patiği",
+    "Ten rengi", "Saç rengi",
+    "Mayo rengi", "Etek rengi",
+    "Çorap rengi", "Patik rengi",
+    "Görüş açısı", "Ön",
+    "Yan", "Arka", "Kaydet",
+    "Sıfırla", "Eteksiz",
+    "Bağlamalı etek", "Lastikli etek"
+  ],
+  ru: [
+    "Кожа", "Волосы", "Купальник",
+    "Юбка", "Колготки", "Балетки",
+    "Тон кожи", "Цвет волос",
+    "Цвет купальника", "Цвет юбки",
+    "Цвет колготок", "Цвет балеток",
+    "Ракурс", "Спереди",
+    "Сбоку", "Сзади", "Сохранить",
+    "Сбросить", "Без юбки",
+    "Юбка с запахом", "Юбка на резинке"
+  ],
+  uk: [
+    "Шкіра", "Волосся", "Купальник",
+    "Спідниця", "Колготки", "Балетки",
+    "Тон шкіри", "Колір волосся",
+    "Колір купальника", "Колір спідниці",
+    "Колір колготок", "Колір балеток",
+    "Ракурс", "Спереду",
+    "Збоку", "Ззаду", "Зберегти",
+    "Скинути", "Без спідниці",
+    "Спідниця із запахом", "Спідниця на гумці"
+  ],
+  ar: [
+    "البشرة", "الشعر", "لباس الباليه",
+    "التنورة", "الجوارب الطويلة", "حذاء الباليه",
+    "لون البشرة", "لون الشعر",
+    "لون اللباس", "لون التنورة",
+    "لون الجوارب", "لون الحذاء",
+    "زاوية العرض", "الأمام",
+    "الجانب", "الخلف", "حفظ",
+    "إعادة ضبط", "بدون تنورة",
+    "تنورة ملفوفة", "تنورة بخصر مطاطي"
+  ],
+  zh: [
+    "皮肤", "头发", "芭蕾舞衣",
+    "舞裙", "连裤袜", "舞鞋",
+    "肤色", "发色",
+    "舞衣颜色", "舞裙颜色",
+    "连裤袜颜色", "舞鞋颜色",
+    "观察角度", "正面",
+    "侧面", "背面", "保存",
+    "重置", "无裙",
+    "裹裙", "松紧腰裙"
+  ],
+  ja: [
+    "肌", "髪", "レオタード",
+    "スカート", "タイツ", "シューズ",
+    "肌の色", "髪の色",
+    "レオタードの色", "スカートの色",
+    "タイツの色", "シューズの色",
+    "表示角度", "正面",
+    "側面", "背面", "保存",
+    "リセット", "スカートなし",
+    "巻きスカート", "プルオンスカート"
+  ],
+  ko: [
+    "피부", "머리카락", "레오타드",
+    "스커트", "타이츠", "발레 슈즈",
+    "피부색", "머리 색상",
+    "레오타드 색상", "스커트 색상",
+    "타이츠 색상", "슈즈 색상",
+    "보기 각도", "정면",
+    "측면", "후면", "저장",
+    "초기화", "스커트 없음",
+    "랩 스커트", "풀온 스커트"
+  ]
+};
+
+Object.entries(dressingLabelTranslations)
+  .forEach(([code, values]) => {
+    dressingLabelKeys.forEach((key, index) => {
+      translations[code][key] = values[index];
+    });
+  });
   let currentLanguage = "en";
 
   try {
