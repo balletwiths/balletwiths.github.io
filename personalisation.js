@@ -85,6 +85,60 @@ root.style.setProperty('--rose-outline', settings.roseOutlineColor);
 
 root.style.setProperty('--bow-color', settings.bowColor);
 root.style.setProperty('--lace-color', settings.laceColor);
+      const ornamentPalettes = {
+    'pointe-shoes': {
+      '#DAB9C4': settings.ornamentColor,
+      '#EFD9DF': settings.ornamentAccent,
+      '#986073': settings.ornamentOutline
+    },
+    'rose': {
+      '#D5A9B7': settings.rosePetalColor,
+      '#DAB9C4': settings.roseLeafColor,
+      '#986073': settings.roseOutlineColor
+    },
+    'bow': {
+      '#DAB9C4': settings.bowColor
+    }
+  };
+
+  Object.entries(ornamentPalettes).forEach(([name, palette]) => {
+    fetch(name + '.svg')
+      .then(response => {
+        if (!response.ok) throw new Error('SVG unavailable');
+        return response.text();
+      })
+      .then(svg => {
+        if (Object.entries(palette).some(
+          ([key, value]) => ornamentPalettes[name][key] !== ({
+            'pointe-shoes': {
+              '#DAB9C4': settings.ornamentColor,
+              '#EFD9DF': settings.ornamentAccent,
+              '#986073': settings.ornamentOutline
+            },
+            'rose': {
+              '#D5A9B7': settings.rosePetalColor,
+              '#DAB9C4': settings.roseLeafColor,
+              '#986073': settings.roseOutlineColor
+            },
+            'bow': {
+              '#DAB9C4': settings.bowColor
+            }
+          })[name][key]
+        )) return;
+
+        svg = svg.replace(
+          /#[0-9a-f]{6}\b/gi,
+          colour => palette[colour.toUpperCase()] || colour
+        );
+
+        root.style.setProperty(
+          '--ornament-' + name + '-image',
+          'url("data:image/svg+xml,' +
+          encodeURIComponent(svg) + '")'
+        );
+      })
+      .catch(error => console.warn('Ornament:', error));
+  });
   }
 
   function saveSettings() {
