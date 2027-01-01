@@ -225,9 +225,17 @@ if (["none", "wrap", "pull-on"].includes(settings.skirtStyle)) {
 #dressingRoomControls #drCategories .dr-button {
   flex: 1 1 0;
   min-width: 0;
+  height: 44px;
   padding: 6px 2px;
-  font-size: 15px;
-  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#dressingRoomControls #drCategories .dr-button svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
 }
     #dressingRoomControls .dr-swatch {
       width: 36px;
@@ -367,12 +375,17 @@ if (["none", "wrap", "pull-on"].includes(settings.skirtStyle)) {
         <div class="dr-options" id="drGender"></div>
       </div>
       <div class="dr-options" id="drCategories">
-<button type="button" class="dr-button" data-part="skin" data-i18n="drSkin">Skin</button>
-<button type="button" class="dr-button" data-part="hair" data-i18n="drHair">Hair</button>
-<button type="button" class="dr-button" data-part="outfit" data-i18n="drOutfit">Outfit</button>
-<button type="button" class="dr-button" data-part="skirt" data-i18n="drSkirt">Skirt</button>
-<button type="button" class="dr-button" data-part="tights" data-i18n="drTights">Tights</button>
-<button type="button" class="dr-button" data-part="shoes" data-i18n="drShoes">Shoes</button>
+<button type="button" class="dr-button" data-part="skin" aria-label="Skin" title="Skin"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><ellipse cx="12" cy="12" rx="7" ry="9"/><path d="M9 10h1 M14 10h1 M12 11l-1 3h2 M9 16q3 2 6 0"/></svg></button>
+
+<button type="button" class="dr-button" data-part="hair" aria-label="Hair" title="Hair"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="12" cy="4" r="3"/><path d="M5 15C2 3 22 3 19 15L12 10Z M6 15q0 7 6 7t6-7"/></svg></button>
+
+<button type="button" class="dr-button" data-part="outfit" aria-label="Outfit" title="Outfit"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M6 2h3q3 7 6 0h3l-1 7 3 7-8 6-8-6 3-7Z"/></svg></button>
+
+<button type="button" class="dr-button" data-part="skirt" aria-label="Skirt" title="Skirt"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M8 3h8l1 4 5 13Q12 23 2 20L7 7Z M7 7h10 M12 7l5 14"/></svg></button>
+
+<button type="button" class="dr-button" data-part="tights" aria-label="Tights" title="Tights"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M5 2h14l-1 9-2 11h-4V9l-1 13H7L5 11Z M5 5h14"/></svg></button>
+
+<button type="button" class="dr-button" data-part="shoes" aria-label="Shoes" title="Shoes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M6 8Q1 13 3 22h7q2-9-1-14Z M15 8q-3 5-1 14h7q2-9-3-14Z M5 8l13-6 M19 8L6 2 M3 18h7 M14 18h7"/></svg></button>
 </div>
 <div id="drColours"></div>
       <div class="dr-group">
