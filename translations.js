@@ -1929,7 +1929,10 @@ Object.entries(decorationTranslations).forEach(([lang, values]) => {
       "presetSugarPlum",
       "presetSnowQueen",
       "presetRoseAdagio",
-      "presetSwanLake"
+      "presetSwanLake",
+"selectStudioColour",
+"returnToDefault",
+"setStudioColour"
     ];
 
     const studioTranslations = {
@@ -1963,7 +1966,10 @@ Object.entries(decorationTranslations).forEach(([lang, values]) => {
         "Sugar Plum",
         "Snow Queen",
         "Rose Adagio",
-        "Swan Lake"
+        "Swan Lake",
+"Select colour",
+"Return to default",
+"Set colour"
       ],
 
       de: [
@@ -2528,6 +2534,36 @@ Object.entries(decorationTranslations).forEach(([lang, values]) => {
       .forEach(([lang, value]) => {
         translations[lang].presetGoldenWaltz ??= value;
       });
+    const colourPickerTranslations = {
+  en: ["Select colour", "Return to default", "Set colour"],
+  de: ["Farbe auswählen", "Auf Standard zurücksetzen", "Farbe festlegen"],
+  nl: ["Kleur selecteren", "Standaardkleur herstellen", "Kleur instellen"],
+  fr: ["Choisir une couleur", "Rétablir la couleur par défaut", "Appliquer la couleur"],
+  it: ["Seleziona colore", "Ripristina colore predefinito", "Imposta colore"],
+  es: ["Seleccionar color", "Restaurar color predeterminado", "Establecer color"],
+  pt: ["Selecionar cor", "Restaurar cor padrão", "Definir cor"],
+  pl: ["Wybierz kolor", "Przywróć kolor domyślny", "Ustaw kolor"],
+  tr: ["Renk seç", "Varsayılan renge dön", "Rengi ayarla"],
+  ru: ["Выбрать цвет", "Вернуть исходный цвет", "Установить цвет"],
+  uk: ["Вибрати колір", "Відновити початковий колір", "Встановити колір"],
+  ar: ["اختيار اللون", "استعادة اللون الافتراضي", "تعيين اللون"],
+  zh: ["选择颜色", "恢复默认颜色", "设置颜色"],
+  ja: ["色を選択", "既定の色に戻す", "色を設定"],
+  ko: ["색상 선택", "기본 색상으로 복원", "색상 설정"],
+  hi: ["रंग चुनें", "मूल रंग बहाल करें", "रंग सेट करें"],
+  th: ["เลือกสี", "คืนค่าสีเริ่มต้น", "ตั้งค่าสี"]
+};
+
+Object.entries(colourPickerTranslations)
+  .forEach(([lang, values]) => {
+    if (!translations[lang]) return;
+
+    Object.assign(translations[lang], {
+      selectStudioColour: values[0],
+      returnToDefault: values[1],
+      setStudioColour: values[2]
+    });
+  });
   }
   if (document.readyState === "loading") {
     document.addEventListener(
