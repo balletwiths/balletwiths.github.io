@@ -9,6 +9,7 @@
 <script src="dressing-room.js?v=8" defer></script>
 <script src="translations.js?v=18" defer></script>
  <script src="personalisation.js?v=19" defer></script>
+ <script src="music-player.js?v=1" defer></script>
  <style>
  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
 :root {
@@ -498,7 +499,28 @@ border-radius: 0;
   width: 22px;
   height: 22px;
 }
+#musicToggle {
+  position: fixed;
+  top: 60px;
+  right: 16px;
+  z-index: 1099;
+  background: transparent;
+  color: var(--ivory);
+  border: none;
+  border-radius: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-family: 'Cormorant Garamond', serif;
+}
 
+#musicToggle svg {
+  width: 22px;
+  height: 22px;
+}
 #menuToggle[aria-expanded="true"] + #languageToggle {
   visibility: hidden;
 }
@@ -1001,6 +1023,20 @@ html[data-ornament="pointe-shoes"] .tile::after {
     <path d="M2 12h20 M4 7h16 M4 17h16"/>
   </svg>
 </button>
+ <button id="musicToggle" type="button"
+  aria-label="Open music player"
+  aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true">
+    <path d="M9 18V5l12-3v13"/>
+    <ellipse cx="6" cy="18" rx="3" ry="2.5"/>
+    <ellipse cx="18" cy="15" rx="3" ry="2.5"/>
+  </svg>
+ </button>
 <div id="menuOverlay"></div>
 
 <aside id="slideMenu" aria-label="Main navigation">
