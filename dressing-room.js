@@ -367,23 +367,23 @@ if (["none", "wrap", "pull-on"].includes(settings.skirtStyle)) {
         <div class="dr-options" id="drGender"></div>
       </div>
       <div class="dr-options" id="drCategories">
-  <button type="button" class="dr-button" data-part="skin">Skin</button>
-  <button type="button" class="dr-button" data-part="hair">Hair</button>
-  <button type="button" class="dr-button" data-part="outfit">Outfit</button>
-  <button type="button" class="dr-button" data-part="skirt">Skirt</button>
-  <button type="button" class="dr-button" data-part="tights">Tights</button>
-  <button type="button" class="dr-button" data-part="shoes">Shoes</button>
+<button type="button" class="dr-button" data-part="skin" data-i18n="drSkin">Skin</button>
+<button type="button" class="dr-button" data-part="hair" data-i18n="drHair">Hair</button>
+<button type="button" class="dr-button" data-part="outfit" data-i18n="drOutfit">Outfit</button>
+<button type="button" class="dr-button" data-part="skirt" data-i18n="drSkirt">Skirt</button>
+<button type="button" class="dr-button" data-part="tights" data-i18n="drTights">Tights</button>
+<button type="button" class="dr-button" data-part="shoes" data-i18n="drShoes">Shoes</button>
 </div>
 <div id="drColours"></div>
       <div class="dr-group">
-        <span class="dr-label">Viewing angle</span>
+        <span class="dr-label" data-i18n="drViewingAngle">Viewing angle</span>
         <div class="dr-options" id="drView"></div>
       </div>
       <div class="dr-options">
         <button type="button" class="dr-button dr-save"
-          id="drSave">Save my dancer</button>
+          id="drSave" data-i18n="drSave">Save my dancer</button>
         <button type="button" class="dr-button"
-          id="drReset">Restore defaults</button>
+          id="drReset" data-i18n="drReset">Restore defaults</button>
       </div>
       <p class="dr-status" id="drStatus"
         role="status"></p>
@@ -400,6 +400,21 @@ if (["none", "wrap", "pull-on"].includes(settings.skirtStyle)) {
         button.textContent = key === "gender"
   ? (value === "female" ? "♀" : "♂")
   : value.charAt(0).toUpperCase() + value.slice(1);
+
+         if (key === "view") {
+  button.setAttribute(
+    "data-i18n",
+    "dr" + value.charAt(0).toUpperCase() + value.slice(1)
+  );
+         }
+
+         if (key === "skirtStyle") {
+  button.setAttribute("data-i18n", {
+    none: "drNoSkirt",
+    wrap: "drWrapSkirt",
+    "pull-on": "drPullOnSkirt"
+  }[value]);
+         }
 
 button.setAttribute("aria-label", value);
 
@@ -453,6 +468,14 @@ Object.keys(names).filter(function (key) {
       const label = document.createElement("span");
       label.className = "dr-label";
       label.textContent = names[key];
+   label.setAttribute("data-i18n", {
+  skin: "drSkinTone",
+  hair: "drHairColour",
+  outfit: "drOutfitColour",
+  skirt: "drSkirtColour",
+  tights: "drTights",
+  shoes: "drBalletSlippers"
+}[key]);
 
       const options = document.createElement("div");
       options.className = "dr-options";
@@ -464,14 +487,21 @@ Object.keys(names).filter(function (key) {
         button.className = "dr-swatch";
         button.style.backgroundColor = colour;
 
-        const name = colourNames[key]
-          ? colourNames[key][index]
-          : colour;
+        const fallbackName = colourNames[key]?.[index] || colour;
 
-        button.title = name;
-        button.setAttribute(
-          "aria-label", names[key] + ": " + name
-        );
+const colourKey = "drColour_" + key + "_" + index;
+
+const translatedName = window.BalletLanguage?.translate(colourKey);
+
+const name = translatedName && translatedName !== colourKey
+  ? translatedName
+  : fallbackName;
+
+button.title = name;
+
+button.setAttribute(
+  "aria-label", names[key] + ": " + name
+);
 
         const selected =
           dancer[key].toLowerCase() === colour.toLowerCase();
@@ -495,10 +525,17 @@ Object.keys(names).filter(function (key) {
 
         picker.type = "color";
         picker.value = dancer[key];
-        picker.title = "Choose a custom colour";
-        picker.setAttribute(
-          "aria-label", "Custom " + names[key] + " colour"
-        );
+        const customColourKey = "drCustomColour";
+
+const customColourText =
+  window.BalletLanguage?.translate(customColourKey);
+
+picker.title =
+  customColourText && customColourText !== customColourKey
+    ? customColourText
+    : "Choose a custom colour";
+
+picker.setAttribute("aria-label", picker.title);
 
         picker.oninput = function () {
           api.update(key, picker.value);
@@ -521,19 +558,38 @@ Object.keys(names).filter(function (key) {
     document.getElementById("drSave").onclick = function () {
       const saved = api.save();
 
-      document.getElementById("drStatus").textContent =
-        saved
-          ? "Your dancer has been saved."
-          : "Unable to save on this device.";
+const status = document.getElementById("drStatus");
+
+status.setAttribute(
+  "data-i18n",
+  saved ? "drSaved" : "drSaveError"
+);
+
+status.textContent = saved
+  ? "Your dancer has been saved."
+  : "Unable to save on this device.";
+       if (window.BalletLanguage) {
+  window.BalletLanguage.applyLanguage();
+       }
     };
 
     document.getElementById("drReset").onclick = function () {
       api.reset();
       render();
 
-      document.getElementById("drStatus").textContent =
-        "Default appearance restored. Save to keep it.";
+const status = document.getElementById("drStatus");
+
+status.setAttribute("data-i18n", "drRestored");
+
+status.textContent =
+  "Default appearance restored. Save to keep it.";
+       if (window.BalletLanguage) {
+  window.BalletLanguage.applyLanguage();
+       }
     };
+  if (window.BalletLanguage) {
+  window.BalletLanguage.applyLanguage();
+  }
   }
 
   render();
