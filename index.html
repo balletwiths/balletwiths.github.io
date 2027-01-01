@@ -940,8 +940,7 @@ html[data-ornament="pointe-shoes"] .tile::after {
   /* Personalisation Studio alignment */
 .panel p:has(> input[type="color"]) {
   display: grid;
-  grid-template-columns: 44px 92px;
-  justify-content: center;
+  grid-template-columns: minmax(0, 1fr) 44px 92px minmax(0, 1fr);
   align-items: center;
   gap: 8px 12px;
   width: 100%;
@@ -952,7 +951,17 @@ html[data-ornament="pointe-shoes"] .tile::after {
 .panel p:has(> input[type="color"]) > label {
   grid-column: 1 / -1;
   text-align: center;
+  width: 100%;
+  white-space: nowrap;
   font-family: 'Cormorant Garamond', serif;
+}
+
+.panel p:has(> input[type="color"]) > input[type="color"] {
+  grid-column: 2;
+}
+
+.panel p:has(> input[type="color"]) > input[type="text"] {
+  grid-column: 3;
 }
 
 .panel p:has(> input[type="color"]) > input {
