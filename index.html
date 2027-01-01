@@ -776,7 +776,7 @@ border-radius: 0;
   cursor: pointer;
   padding: 4px 10px;
 }
- #practice .home-carousel {
+#practice .home-carousel, #conditioning .home-carousel {
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
@@ -785,12 +785,12 @@ border-radius: 0;
   padding-bottom: 12px;
 }
 
-#practice .home-carousel > .tile {
+#practice .home-carousel > .tile, #conditioning .home-carousel > .tile {
   flex: 0 0 calc(50% - 7px);
   min-width: 0;
   scroll-snap-align: start;
 }
- #practice .tile .number {
+#practice .tile .number, #conditioning .tile .number {
   min-height: 1.4em;
   display: flex;
   align-items: flex-start;
@@ -1000,7 +1000,11 @@ white-space: normal;
       <h3 data-i18n="atelier">The Combination Atelier</h3>
       <p data-i18n="atelierDesc">Design your own combinations and classes.</p>
     </button>
-
+<button class="tile" onclick="showPage('conditioning')">
+  <span class="number" data-i18n="condition">CONDITION</span>
+  <h3 data-i18n="conditioning">Flexibility &amp; Strength</h3>
+  <p data-i18n="conditioningDesc">Develop mobility, strength and control.</p>
+</button>
     <button class="tile" onclick="showPage('dictionary')">
       <span class="number" data-i18n="discover">DISCOVER</span>
       <h3 data-i18n="dictionary">Ballet Dictionary</h3>
@@ -1051,6 +1055,40 @@ white-space: normal;
     Make time for the art you love.
   </div>
   <p>Plan your classes, training and reminders.</p>
+</section>
+
+ <section id="conditioning" class="page">
+  <h2 data-i18n="conditioning">Flexibility &amp; Strength</h2>
+
+  <div class="home-carousel">
+
+    <button class="tile" onclick="showPage('flexibility')">
+      <span class="number" data-i18n="lengthen">LENGTHEN</span>
+      <h3 data-i18n="flexibility">Flexibility</h3>
+      <p data-i18n="flexibilityDesc">Develop mobility and active flexibility.</p>
+    </button>
+
+    <button class="tile" onclick="showPage('strength')">
+      <span class="number" data-i18n="strengthen">STRENGTHEN</span>
+      <h3 data-i18n="strength">Strength</h3>
+      <p data-i18n="strengthDesc">Build stability, balance and muscular control.</p>
+    </button>
+
+  </div>
+ </section>
+
+ <section id="flexibility" class="page">
+  <h2 data-i18n="flexibility">Flexibility</h2>
+  <div class="panel">
+    <p data-i18n="flexibilityDesc">Develop mobility and active flexibility.</p>
+  </div>
+</section>
+
+<section id="strength" class="page">
+  <h2 data-i18n="strength">Strength</h2>
+  <div class="panel">
+    <p data-i18n="strengthDesc">Build stability, balance and muscular control.</p>
+  </div>
 </section>
 <section id="practice" class="page">
   <h2 data-i18n="practice">Guided Practice</h2>
