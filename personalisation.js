@@ -722,12 +722,20 @@ presetPanel.querySelector(
   '#readyPresetActions'
 ).appendChild(
   studioButton('Apply preset', () => {
-    settings = {
-      ...defaults,
-      ...readyPresets[readySelect.value]
-    };
+    const selectedPreset = readyPresets[readySelect.value];
 
-    refreshStudio();
+if (!selectedPreset) {
+  alert('Preset not found: ' + readySelect.value);
+  return;
+}
+
+settings = {
+  ...defaults,
+  ...selectedPreset
+};
+
+refreshStudio();
+updateStudioPreview();
   }, 'applyStudioPreset')
 );
 
