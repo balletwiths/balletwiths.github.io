@@ -575,10 +575,21 @@ function studioButton(label, action, key) {
 
   button.type = 'button';
   button.textContent = label;
-  button.style.fontFamily =
-    "'Cormorant Garamond', serif";
-  button.style.margin = '10px 0';
-  button.style.maxWidth = '100%';
+  button.style.cssText = `
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-weight: 500;
+  background: var(--burgundy);
+  color: var(--ivory);
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  margin: 6px 4px;
+  max-width: 100%;
+  min-height: 44px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+`;
 
   if (key) {
     button.dataset.i18n = key;
@@ -630,7 +641,24 @@ originalPanels.forEach((panel, index) => {
   const keys = panelGroups[index];
 
   if (!keys) return;
+panel.appendChild(
+  studioButton(
+    'Save preset',
+    () => {
+      const name = prompt('Enter a name for your preset:');
 
+      if (!name || !name.trim()) return;
+
+      savedPresets[name.trim()] = { ...settings };
+
+      if (persistPresets()) {
+        refreshSavedPresets();
+        savedSelect.value = name.trim();
+      }
+    },
+    'saveStudioPreset'
+  )
+);
   panel.appendChild(
     studioButton(
       'Restore panel defaults',
