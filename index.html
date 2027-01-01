@@ -663,7 +663,7 @@ border-radius: 0;
   scroll-padding-inline: 11%;
 }
 
-#home .home-carousel .tile {
+:is(#home, #practice, #conditioning) .home-carousel .tile {
   flex: 0 0 100%;
   scroll-snap-align: center;
   transform: scale(0.90);
@@ -672,12 +672,12 @@ border-radius: 0;
               opacity 0.35s ease;
 }
 
-#home .home-carousel .tile.is-focused {
+:is(#home, #practice, #conditioning) .home-carousel .tile.is-focused {
   transform: scale(1);
   opacity: 1;
 }
 
- #home .home-carousel .tile.is-focused {
+:is(#home, #practice, #conditioning) .home-carousel .tile.is-focused {
   position: relative;
   box-shadow:
     inset 0 0 0 5px var(--pink),
@@ -685,28 +685,31 @@ border-radius: 0;
     0 0 12px rgba(205, 170, 110, 0.3);
 }
 
-#home .home-carousel .tile {
+:is(#home, #practice, #conditioning) .home-carousel .tile {
   position: relative;
 }
 
 .ballet-star {
   position: absolute;
-  color: #FFF9E5;
+  color: var(--sparkle-color, #FFF9E5);
   font-size: 12px;
   line-height: 1;
   pointer-events: none;
   z-index: 5;
   opacity: 0;
   text-shadow:
-    0 0 3px #FFFFFF,
-    0 0 6px #FFD98A,
-    0 0 10px #E8B85C;
+  0 0 3px #FFFFFF,
+  0 0 6px var(--sparkle-glow, #FFD98A),
+  0 0 10px var(--sparkle-glow-outer, #E8B85C);
 }
 
 .tile.is-focused .ballet-star {
   animation: starTwinkle 2.8s infinite;
 }
-
+body.sparkles-off .ballet-star {
+  display: none !important;
+  animation: none !important;
+}
 @keyframes starTwinkle {
   0%, 100% {
     opacity: 0;
@@ -776,19 +779,29 @@ border-radius: 0;
   cursor: pointer;
   padding: 4px 10px;
 }
-#practice .home-carousel, #conditioning .home-carousel {
+#practice .home-carousel,
+#conditioning .home-carousel {
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  gap: 14px;
-  padding-bottom: 12px;
+  gap: 16px;
+  padding: 8px 11% 5px;
+  scroll-padding-inline: 11%;
+  scrollbar-width: none;
 }
 
-#practice .home-carousel > .tile, #conditioning .home-carousel > .tile {
-  flex: 0 0 calc(50% - 7px);
+#practice .home-carousel::-webkit-scrollbar,
+#conditioning .home-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+#practice .home-carousel > .tile,
+#conditioning .home-carousel > .tile {
+  flex: 0 0 100%;
   min-width: 0;
-  scroll-snap-align: start;
+  scroll-snap-align: center;
+  box-sizing: border-box;
 }
 #practice .tile .number, #conditioning .tile .number {
   min-height: 1.4em;
@@ -2360,9 +2373,9 @@ renderSaved();
  </script>
 
  <script>
-(function () {
-  const carousel = document.querySelector('#home .home-carousel');
-  if (!carousel) return;
+document.querySelectorAll(
+  '#home .home-carousel, #practice .home-carousel, #conditioning .home-carousel'
+).forEach(function (carousel) {
 
   const cards = Array.from(carousel.querySelectorAll('.tile'));
 
@@ -2384,7 +2397,7 @@ renderSaved();
         distance = gap;
         closest = card;
       }
-    });
+    }); 
 
     cards.forEach(card => {
       card.classList.toggle('is-focused', card === closest);
@@ -2398,12 +2411,12 @@ renderSaved();
   new ResizeObserver(updateFocus).observe(carousel);
 
   updateFocus();
-})();
+});
  </script>
  <script>
 (function () {
   const cards = document.querySelectorAll(
-    '#home .home-carousel .tile'
+    '#home .home-carousel .tile, #practice .home-carousel .tile, #conditioning .home-carousel .tile'
   );
 
   const positions = [
