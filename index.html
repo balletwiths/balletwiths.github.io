@@ -28,52 +28,227 @@
   padding: 30px 20px;
 }
 
-.entrance-door {
+.swan-portal {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 18px;
   background: transparent;
   border: none;
-  padding: 20px;
+  padding: 20px 0;
+  margin: 0 auto;
   color: var(--burgundy);
   font-family: 'Cormorant Garamond', serif;
   cursor: pointer;
-}
-
-.entrance-door svg {
-  width: 220px;
-  max-width: 70vw;
-  height: auto;
-  transition: transform 0.4s ease;
-}
-
-.entrance-door span {
-  font-size: 30px;
-  font-style: italic;
-  letter-spacing: 2px;
-}
-
-.entrance-door:hover svg {
-  transform: scale(1.035);
-}
-
-.entrance-door:active svg {
-  transform: scale(0.98);
-}
-  .entrance-door {
   position: relative;
 }
 
-.entrance-door .ballet-star {
-  font-size: 12px;
+.portal-scene {
+  position: relative;
+  width: 340px;
+  max-width: 82vw;
+  aspect-ratio: 3 / 4;
+  isolation: isolate;
+  transition: transform 0.6s ease;
+}
+
+.portal-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.portal-halo {
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    var(--pink) 0%,
+    transparent 75%
+  );
+  filter: blur(25px);
+  animation: portalBreathe 4s ease-in-out infinite;
+  z-index: 0;
+}
+
+.portal-light {
+  position: absolute;
+  inset: 16% 23%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 40% 35%,
+    #ffffff 0%,
+    var(--pink) 45%,
+    var(--burgundy) 100%
+  );
+  box-shadow: inset 0 0 35px white,
+              0 0 30px var(--pink);
+  animation: portalShimmer 5s ease-in-out infinite;
+  z-index: 1;
+}
+
+.portal-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-style: italic;
+  letter-spacing: 3px;
+  transition: opacity 0.6s ease;
+}
+
+.portal-sparkles,
+.portal-feathers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.swan-portal .ballet-star {
+  position: absolute;
+  font-size: 18px;
+  color: var(--sparkle-color, #ffffff);
+  text-shadow: 0 0 8px var(--sparkle-glow, #ffffff);
+  animation: portalTwinkle 2.8s infinite;
+}
+
+.portal-sparkles span:nth-child(1) {
+  top: 12%;
+  left: 18%;
+  animation-delay: 0s;
+}
+
+.portal-sparkles span:nth-child(2) {
+  top: 23%;
+  right: 12%;
+  animation-delay: 0.5s;
+}
+
+.portal-sparkles span:nth-child(3) {
+  top: 48%;
+  left: 5%;
+  animation-delay: 1s;
+}
+
+.portal-sparkles span:nth-child(4) {
+  top: 62%;
+  right: 7%;
+  animation-delay: 1.5s;
+}
+
+.portal-sparkles span:nth-child(5) {
+  bottom: 14%;
+  left: 20%;
+  animation-delay: 2s;
+}
+
+.portal-sparkles span:nth-child(6) {
+  bottom: 8%;
+  right: 24%;
+  animation-delay: 2.5s;
+}
+
+.portal-feather {
+  position: absolute;
+  width: 44px;
+  height: auto;
+  opacity: 0;
+  animation: portalFeatherFloat 7s linear infinite;
+}
+
+.swan-portal:hover .portal-scene {
+  transform: scale(1.025);
+}
+
+.swan-portal.entering {
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .entrance-door .ballet-star {
-    animation: none !important;
+.swan-portal.entering .portal-scene {
+  animation: portalEnter 1.6s ease-in forwards;
+}
+
+.swan-portal.entering .portal-label {
+  opacity: 0;
+}
+
+@keyframes portalBreathe {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
     opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes portalShimmer {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.25);
+  }
+}
+
+@keyframes portalTwinkle {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes portalFeatherFloat {
+  0% {
+    opacity: 0;
+    transform: translate(0, -30px) rotate(-25deg);
+  }
+  20%, 75% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(35px, 260px) rotate(65deg);
+  }
+}
+
+@keyframes portalEnter {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  55% {
+    filter: brightness(1.6);
+  }
+  100% {
+    transform: scale(4);
+    filter: brightness(3);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swan-portal *,
+  .swan-portal.entering .portal-scene {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .swan-portal .ballet-star {
+    opacity: 1;
+  }
+
+  .portal-feather {
+    display: none;
   }
 }
 * {
@@ -802,7 +977,7 @@ border-radius: 0;
   0 0 10px var(--sparkle-glow-outer, #E8B85C);
 }
 
-.entrance-door .ballet-star,
+
 .tile.is-focused .ballet-star,
 #personalisationControls .panel .ballet-star {
   animation: starTwinkle 2.8s infinite;
@@ -1321,41 +1496,39 @@ html[data-ornament="pointe-shoes"] .tile::after {
 </div>
 </section>
 <section id="entrance" class="page active">
-  <button class="entrance-door"
-          onclick="showPage('home')">
-    <svg viewBox="0 0 220 320"
-         width="220"
-         aria-hidden="true">
-      <path d="M35 300 V100
-               A75 75 0 0 1 185 100
-               V300 Z"
-            fill="var(--pink)"
-            stroke="currentColor"
-            stroke-width="2"/>
-      <path d="M46 300 V102
-               A64 64 0 0 1 174 102
-               V300 Z"
-            fill="var(--ivory)"
-            stroke="currentColor"/>
-      <path d="M46 102 L143 72
-               V278 L46 300 Z"
-            fill="var(--pink)"
-            stroke="currentColor"
-            stroke-width="2"/>
-      <path d="M58 115 L130 93
-               V181 L58 198 Z
-               M58 214 L130 195
-               V265 L58 282 Z"
-            fill="none"
-            stroke="currentColor"/>
-      <circle cx="130" cy="188" r="4"
-              fill="currentColor"/>
-      <path d="M25 300 H195"
-            stroke="currentColor"
-            stroke-width="2"/>
-    </svg>
-    <span data-i18n="explore">Explore</span>
+
+  <button class="swan-portal"
+          onclick="enterSwanPortal(this)">
+
+    <div class="portal-scene">
+
+      <div class="portal-halo"></div>
+      <div class="portal-light"></div>
+
+      <img class="portal-frame"
+           src="swan-portal.png"
+           alt="">
+
+      <div class="portal-sparkles"
+           aria-hidden="true">
+        <span class="ballet-star">✦</span>
+        <span class="ballet-star">✧</span>
+        <span class="ballet-star">✦</span>
+        <span class="ballet-star">✧</span>
+        <span class="ballet-star">✦</span>
+        <span class="ballet-star">✧</span>
+      </div>
+
+      <div class="portal-feathers"
+           aria-hidden="true"></div>
+
+    </div>
+
+    <span class="portal-label"
+          data-i18n="explore">Explore</span>
+
   </button>
+
 </section>
 
 <section id="home" class="page">
@@ -1895,15 +2068,29 @@ data-i18n-aria="returnPrevious"
   aria-label="Return to entrance"
 data-i18n-aria="returnEntrance"
   onclick="showPage('entrance')">
-  <svg width="26" height="26" viewBox="0 0 24 24"
-    fill="none" stroke="currentColor"
-    stroke-width="1.5" stroke-linecap="round"
-    stroke-linejoin="round" aria-hidden="true">
-    <path d="M5 21V3H19V21"/>
-    <path d="M5 3L15 6V22L5 21Z"/>
-    <circle cx="12" cy="13" r="0.7"/>
-    <path d="M3 21H21"/>
-  </svg>
+  <svg width="26" height="26"
+     viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="1.2"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     aria-hidden="true">
+
+  <path d="M3 22 C8 17 14 11 20 3"/>
+
+  <path d="M6 19
+           C3 13 9 4 21 2
+           C22 11 15 20 6 19 Z"/>
+
+  <path d="M9 16 L7 11"/>
+  <path d="M12 13 L10 8"/>
+  <path d="M15 10 L14 5"/>
+  <path d="M9 16 L15 16"/>
+  <path d="M12 13 L18 12"/>
+  <path d="M15 10 L20 7"/>
+
+</svg>
 </button>
 </div>
 
@@ -1961,6 +2148,50 @@ body:has(#home.active) #returnButton {
 </nav>
 
 <script>
+ function enterSwanPortal(button) {
+  if (button.classList.contains('entering')) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    showPage('home');
+    return;
+  }
+
+  button.classList.add('entering');
+
+  setTimeout(() => {
+    if (document.getElementById('entrance').classList.contains('active')) {
+      showPage('home');
+    }
+
+    button.classList.remove('entering');
+  }, 1600);
+}
+
+function initialiseSwanPortal() {
+  const container = document.querySelector('.portal-feathers');
+
+  if (!container) return;
+
+  container.replaceChildren();
+
+  for (let i = 0; i < 10; i++) {
+    const feather = document.createElement('img');
+
+    feather.src = 'swan-feather.png';
+    feather.alt = '';
+    feather.className = 'portal-feather';
+
+    feather.style.left = `${5 + Math.random() * 85}%`;
+    feather.style.top = `${Math.random() * 25}%`;
+    feather.style.width = `${22 + Math.random() * 30}px`;
+    feather.style.animationDelay = `${-Math.random() * 7}s`;
+    feather.style.animationDuration = `${6 + Math.random() * 5}s`;
+
+    container.appendChild(feather);
+  }
+}
+
+initialiseSwanPortal();
 function showPage(id, updateUrl = true) {
   const target = document.getElementById(id);
 
