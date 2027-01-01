@@ -171,8 +171,6 @@ root.style.setProperty('--lace-color', settings.laceColor);
     }
 
     settings[name] = value;
-    applySettings();
-    saveSettings();
   }
 
   function restoreDefaults() {
@@ -617,8 +615,6 @@ try {
 }
 
 function refreshStudio() {
-  applySettings();
-  saveSettings();
   syncControls();
 
   container.querySelectorAll(
@@ -731,6 +727,7 @@ panel.appendChild(
       settings[key] = defaults[key];
     });
     refreshStudio();
+    
   };
 
   if (localStorage.getItem('skipResetConfirmation') === 'true') {
@@ -1049,7 +1046,13 @@ previewDialog.style.cssText = `
 `;
 
 previewDialog.appendChild(previewPanel);
-
+previewDialog.appendChild(
+  studioButton('Apply changes', () => {
+    applySettings();
+    saveSettings();
+    previewDialog.close();
+  }, 'applyStudioChanges')
+);
 previewDialog.appendChild(
   studioButton('Close preview', () => {
     previewDialog.close();
@@ -1070,6 +1073,11 @@ originalPanels.forEach((panel, index) => {
 });
 
 function updateStudioPreview() {
+  previewPanel.style.setProperty('--burgundy', settings.themePrimary);
+previewPanel.style.setProperty('--ivory', settings.themeBackground);
+previewPanel.style.setProperty('--pink', settings.themePanel);
+previewPanel.style.setProperty('--text', settings.themeText);
+previewPanel.style.setProperty('--theme-border', settings.themeBorder);
   const ornament = previewPanel.querySelector(
     '#studioPreviewOrnament'
   );
@@ -1077,15 +1085,51 @@ function updateStudioPreview() {
   ornament.style.display =
     settings.ornamentType === 'none'
       ? 'none' : 'block';
+const ornamentType = settings.ornamentType;
 
-  ornament.style.backgroundImage =
-    settings.ornamentType === 'none'
-      ? 'none'
-      : 'var(--ornament-' +
-        settings.ornamentType +
-        '-image, url("' +
-        settings.ornamentType + '.svg"))';
+const previewPalettes = {
+  'pointe-shoes': {
+    '#DAB9C4': settings.ornamentColor,
+    '#EFD9DF': settings.ornamentAccent,
+    '#986073': settings.ornamentOutline
+  },
+  rose: {
+    '#D5A9B7': settings.rosePetalColor,
+    '#DAB9C4': settings.roseLeafColor,
+    '#986073': settings.roseOutlineColor
+  },
+  bow: {
+    '#DAB9C4': settings.bowColor,
+    '#986073': settings.bowOutlineColor
+  }
+};
 
+const previewRequest = Symbol();
+ornament.previewRequest = previewRequest;
+ornament.style.backgroundImage = 'none';
+
+if (previewPalettes[ornamentType]) {
+  const palette = previewPalettes[ornamentType];
+
+  fetch(ornamentType + '.svg')
+    .then(response => {
+      if (!response.ok) throw new Error('SVG unavailable');
+      return response.text();
+    })
+    .then(svg => {
+      if (ornament.previewRequest !== previewRequest) return;
+
+      svg = svg.replace(
+        /#[0-9a-f]{6}\b/gi,
+        colour => palette[colour.toUpperCase()] || colour
+      );
+
+      ornament.style.backgroundImage =
+        'url("data:image/svg+xml,' +
+        encodeURIComponent(svg) + '")';
+    })
+    .catch(error => console.warn('Preview ornament:', error));
+}
   const sparkle = previewPanel.querySelector(
     '#studioPreviewSparkle'
   );
