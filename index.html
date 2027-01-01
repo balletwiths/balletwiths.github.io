@@ -7,9 +7,9 @@
 <title>Ballet with S</title>
 <script src="dancer-model.js?v=2" defer></script>
 <script src="dressing-room.js?v=8" defer></script>
-<script src="translations.js?v=18" defer></script>
- <script src="personalisation.js?v=19" defer></script>
- <script src="music-player.js?v=1" defer></script>
+<script src="translations.js?v=19" defer></script>
+<script src="personalisation.js?v=19" defer></script>
+<script src="music-player.js?v=2" defer></script>
  <style>
  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
 :root {
@@ -19,7 +19,63 @@
   --text: #59454B;
  --theme-border: #B99BA5;
 }
+#entrance.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 55vh;
+  padding: 30px 20px;
+}
 
+.entrance-door {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  background: transparent;
+  border: none;
+  padding: 20px;
+  color: var(--burgundy);
+  font-family: 'Cormorant Garamond', serif;
+  cursor: pointer;
+}
+
+.entrance-door svg {
+  width: 220px;
+  max-width: 70vw;
+  height: auto;
+  transition: transform 0.4s ease;
+}
+
+.entrance-door span {
+  font-size: 30px;
+  font-style: italic;
+  letter-spacing: 2px;
+}
+
+.entrance-door:hover svg {
+  transform: scale(1.035);
+}
+
+.entrance-door:active svg {
+  transform: scale(0.98);
+}
+  .entrance-door {
+  position: relative;
+}
+
+.entrance-door .ballet-star {
+  font-size: 12px;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrance-door .ballet-star {
+    animation: none !important;
+    opacity: 1;
+  }
+}
 * {
   box-sizing: border-box;
 }
@@ -746,6 +802,7 @@ border-radius: 0;
   0 0 10px var(--sparkle-glow-outer, #E8B85C);
 }
 
+.entrance-door .ballet-star,
 .tile.is-focused .ballet-star,
 #personalisationControls .panel .ballet-star {
   animation: starTwinkle 2.8s infinite;
@@ -1263,7 +1320,45 @@ html[data-ornament="pointe-shoes"] .tile::after {
 
 </div>
 </section>
-<section id="home" class="page active">
+<section id="entrance" class="page active">
+  <button class="entrance-door"
+          onclick="showPage('home')">
+    <svg viewBox="0 0 220 320"
+         width="220"
+         aria-hidden="true">
+      <path d="M35 300 V100
+               A75 75 0 0 1 185 100
+               V300 Z"
+            fill="var(--pink)"
+            stroke="currentColor"
+            stroke-width="2"/>
+      <path d="M46 300 V102
+               A64 64 0 0 1 174 102
+               V300 Z"
+            fill="var(--ivory)"
+            stroke="currentColor"/>
+      <path d="M46 102 L143 72
+               V278 L46 300 Z"
+            fill="var(--pink)"
+            stroke="currentColor"
+            stroke-width="2"/>
+      <path d="M58 115 L130 93
+               V181 L58 198 Z
+               M58 214 L130 195
+               V265 L58 282 Z"
+            fill="none"
+            stroke="currentColor"/>
+      <circle cx="130" cy="188" r="4"
+              fill="currentColor"/>
+      <path d="M25 300 H195"
+            stroke="currentColor"
+            stroke-width="2"/>
+    </svg>
+    <span data-i18n="explore">Explore</span>
+  </button>
+</section>
+
+<section id="home" class="page">
   <h2 data-i18n="welcome">Welcome to your studio</h2>
 <p data-i18n="welcomeDesc">A space for every dancer, every method and every stage of the journey.</p>
 
@@ -1786,6 +1881,7 @@ html[data-ornament="pointe-shoes"] .tile::after {
 <div id="footerNavigation">
   <button id="returnButton" type="button"
     aria-label="Return to previous page"
+data-i18n-aria="returnPrevious"
     onclick="returnToPreviousPage()">
     <svg width="26" height="26" viewBox="0 0 24 24"
       fill="none" stroke="currentColor"
@@ -1795,16 +1891,20 @@ html[data-ornament="pointe-shoes"] .tile::after {
     </svg>
   </button>
 
-  <button id="homeButton" type="button"
-    aria-label="Return to homepage"
-    onclick="showPage('home')">
-    <svg width="26" height="26" viewBox="0 0 24 24"
-      fill="none" stroke="currentColor"
-      stroke-width="1.5" stroke-linecap="round"
-      stroke-linejoin="round" aria-hidden="true">
-      <path d="M3 10 L12 3 L21 10 M5 9 V21 H10 V14 H14 V21 H19 V9"/>
-    </svg>
-  </button>
+<button id="homeButton" type="button"
+  aria-label="Return to entrance"
+data-i18n-aria="returnEntrance"
+  onclick="showPage('entrance')">
+  <svg width="26" height="26" viewBox="0 0 24 24"
+    fill="none" stroke="currentColor"
+    stroke-width="1.5" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true">
+    <path d="M5 21V3H19V21"/>
+    <path d="M5 3L15 6V22L5 21Z"/>
+    <circle cx="12" cy="13" r="0.7"/>
+    <path d="M3 21H21"/>
+  </svg>
+</button>
 </div>
 
 <style>
@@ -1827,23 +1927,11 @@ html[data-ornament="pointe-shoes"] .tile::after {
     cursor: pointer;
   }
 
-  body:has(#home.active) #footerNavigation {
+  body:has(#entrance.active) #footerNavigation {
   display: none !important;
 }
 
-body:has(
-  #practice.active,
-  #atelier.active,
-  #dictionary.active,
-  #classroom.active,
-  #music.active,
-  #journal.active,
-  #notes.active,
-  #planner.active,
-  #personalisation.active,
-  #contact.active,
-  #disclaimer.active
-) #footerNavigation button:first-child {
+body:has(#home.active) #returnButton {
   display: none !important;
 }
 </style>
@@ -1877,7 +1965,7 @@ function showPage(id, updateUrl = true) {
   const target = document.getElementById(id);
 
   if (!target || !target.classList.contains('page')) {
-    id = 'home';
+    id = 'entrance';
   }
 
   document.querySelectorAll('.page').forEach(page => {
@@ -1900,10 +1988,10 @@ function returnToPreviousPage() {
   }
 }
 window.addEventListener('hashchange', () => {
-  showPage(location.hash.slice(1) || 'home', false);
+  showPage(location.hash.slice(1) || 'entrance', false);
 });
 
-showPage(location.hash.slice(1) || 'home', false);
+showPage(location.hash.slice(1) || 'entrance', false);
 </script>
 
 <style>
