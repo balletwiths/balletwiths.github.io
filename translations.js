@@ -1321,6 +1321,8 @@ Object.entries(conditioningTranslations).forEach(([code, values]) => {
 };
 
 Object.entries(entranceTranslations).forEach(([code, labels]) => {
+  if (!translations[code]) return;
+
   Object.assign(translations[code], {
     explore: labels[0],
     returnPrevious: labels[1],
