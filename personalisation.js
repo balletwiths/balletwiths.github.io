@@ -1396,6 +1396,112 @@ dialog.showModal();
 );
 
 refreshSavedPresets();
+  function createStudioPicker(select) {
+  const wrapper = document.createElement('div');
+  wrapper.style.cssText = `
+    position:relative;
+    width:100%;
+    max-width:320px;
+    margin:12px auto;
+    font-family:inherit;
+  `;
+
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.style.cssText = `
+    width:100%;
+    padding:12px;
+    font-family:inherit;
+    font-size:1.1em;
+    background:var(--ivory);
+    color:var(--burgundy);
+    border:1px solid var(--theme-border);
+    border-radius:6px;
+  `;
+
+  const menu = document.createElement('div');
+  menu.hidden = true;
+  menu.style.cssText = `
+    background:var(--ivory);
+    border:1px solid var(--theme-border);
+    border-radius:6px;
+    margin-top:6px;
+    padding:6px;
+    font-family:inherit;
+  `;
+
+  function refreshPicker() {
+    const selected = select.options[select.selectedIndex];
+    trigger.textContent = selected
+      ? selected.textContent + ' ▾'
+      : '—';
+
+    trigger.disabled = !select.options.length;
+    menu.replaceChildren();
+
+    Array.from(select.options).forEach(option => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = option.textContent;
+
+      button.style.cssText = `
+        display:block;
+        width:100%;
+        padding:10px;
+        margin:4px 0;
+        font-family:inherit;
+        font-size:1.1em;
+        border:1px solid var(--theme-border);
+        border-radius:4px;
+        background:var(--ivory);
+        color:var(--burgundy);
+      `;
+
+      if (option.selected) {
+        button.style.background = 'var(--burgundy)';
+        button.style.color = 'var(--ivory)';
+      }
+
+      button.addEventListener('click', () => {
+        select.value = option.value;
+        select.dispatchEvent(new Event('change', {
+          bubbles:true
+        }));
+        menu.hidden = true;
+        trigger.setAttribute('aria-expanded', 'false');
+        refreshPicker();
+        trigger.focus();
+      });
+
+      menu.appendChild(button);
+    });
+  }
+
+  trigger.setAttribute('aria-expanded', 'false');
+
+  trigger.addEventListener('click', () => {
+    refreshPicker();
+    menu.hidden = !menu.hidden;
+    trigger.setAttribute('aria-expanded', String(!menu.hidden));
+  });
+
+  wrapper.append(trigger, menu);
+  select.after(wrapper);
+  select.style.display = 'none';
+
+  new MutationObserver(refreshPicker).observe(select, {
+    childList:true,
+    subtree:true,
+    characterData:true,
+    attributes:true
+  });
+
+  select.addEventListener('change', refreshPicker);
+  refreshPicker();
+}
+
+createStudioPicker(readySelect);
+createStudioPicker(savedSelect);
 
 // Interactive live preview
 
