@@ -937,6 +937,35 @@ html[data-ornament="none"] .tile::after {
 html[data-ornament="pointe-shoes"] .tile::after {
   background-image: var(--ornament-pointe-shoes-image, url("pointe-shoes.svg"));
 }
+  /* Personalisation Studio alignment */
+.panel p:has(> input[type="color"]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px 92px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.panel p:has(> input[type="color"]) > label {
+  text-align: left;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.panel p:has(> input[type="color"]) > input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.panel p:has(> input[type="color"]) > input[type="text"] {
+  text-align: center;
+  font-size: 16px;
+}
 </style>
 </head>
 <body>
