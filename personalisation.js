@@ -7,7 +7,12 @@
     sparkles: true,
     sparkleColor: '#FFF9E5',
     sparkleGlow: '#FFD98A',
-    sparkleGlowOuter: '#E8B85C'
+    sparkleGlowOuter: '#E8B85C',
+themePrimary: '#90475D',
+themeBackground: '#FDFBF7',
+themePanel: '#F5E6EA',
+themeText: '#59454B',
+themeBorder: '#B99BA5'
   };
 
   let settings = { ...defaults };
@@ -31,7 +36,18 @@
     );
 
     const root = document.documentElement;
+root.style.setProperty('--burgundy', settings.themePrimary);
+root.style.setProperty('--ivory', settings.themeBackground);
+root.style.setProperty('--pink', settings.themePanel);
+root.style.setProperty('--text', settings.themeText);
+root.style.setProperty('--theme-border', settings.themeBorder);
 
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+if (themeMeta) {
+  themeMeta.setAttribute('content', settings.themePrimary);
+}
+    
     root.style.setProperty(
       '--sparkle-color',
       settings.sparkleColor
@@ -121,7 +137,36 @@ function buildPersonalisationControls() {
         <label for="sparkleGlowOuter" data-i18n="sparkleGlowOuter">Outer glow</label>
         <input type="color" id="sparkleGlowOuter">
       </p>
+</div>
 
+<div class="panel" style="text-align:center; margin-top:20px; font-family:'Cormorant Garamond',serif;">
+
+  <h3 data-i18n="themeColours">Studio colours</h3>
+
+  <p>
+    <label for="themePrimary" data-i18n="themePrimary">Primary colour</label>
+    <input type="color" id="themePrimary">
+  </p>
+
+  <p>
+    <label for="themeBackground" data-i18n="themeBackground">Background colour</label>
+    <input type="color" id="themeBackground">
+  </p>
+
+  <p>
+    <label for="themePanel" data-i18n="themePanel">Panel colour</label>
+    <input type="color" id="themePanel">
+  </p>
+
+  <p>
+    <label for="themeText" data-i18n="themeText">Text colour</label>
+    <input type="color" id="themeText">
+  </p>
+
+  <p>
+    <label for="themeBorder" data-i18n="themeBorder">Border colour</label>
+    <input type="color" id="themeBorder">
+  </p>
       <button type="button" id="resetPersonalisation"
         data-i18n="restoreDefaults"
         style="font-family:inherit;">
@@ -135,7 +180,16 @@ function buildPersonalisationControls() {
   function syncControls() {
     toggle.checked = settings.sparkles;
 
-    ['sparkleColor', 'sparkleGlow', 'sparkleGlowOuter']
+    [
+  'sparkleColor',
+  'sparkleGlow',
+  'sparkleGlowOuter',
+  'themePrimary',
+  'themeBackground',
+  'themePanel',
+  'themeText',
+  'themeBorder'
+]
       .forEach(function (name) {
         document.getElementById(name).value = settings[name];
       });
@@ -145,7 +199,16 @@ function buildPersonalisationControls() {
     updateSetting('sparkles', toggle.checked);
   });
 
-  ['sparkleColor', 'sparkleGlow', 'sparkleGlowOuter']
+  [
+  'sparkleColor',
+  'sparkleGlow',
+  'sparkleGlowOuter',
+  'themePrimary',
+  'themeBackground',
+  'themePanel',
+  'themeText',
+  'themeBorder'
+]
     .forEach(function (name) {
       document.getElementById(name)
         .addEventListener('input', function (event) {
