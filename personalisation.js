@@ -486,7 +486,163 @@ document.getElementById('resetPersonalisation')
       `;
 
       picker.insertAdjacentElement('afterend', hex);
+picker.addEventListener('click', function (event) {
+  event.preventDefault();
 
+  const dialog = document.createElement('dialog');
+
+  dialog.style.cssText = `
+    width:90%;
+    max-width:420px;
+    padding:24px;
+    border:1px solid var(--theme-border);
+    border-radius:12px;
+    background:var(--ivory);
+    color:var(--text);
+    font-family:'Cormorant Garamond',serif;
+    text-align:center;
+    box-sizing:border-box;
+  `;
+
+  dialog.innerHTML = `
+    <h3 data-i18n="selectStudioColour"
+      style="color:var(--burgundy);">
+      Select colour
+    </h3>
+
+    <div class="studioColourPalette"
+  style="
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:8px;
+    margin:20px auto;
+  ">
+</div>
+
+<div class="studioChosenColour"
+  style="
+    width:100%;
+    height:65px;
+    margin:15px auto;
+    border:1px solid var(--theme-border);
+    border-radius:8px;
+  ">
+</div>
+
+<input type="hidden">
+
+    <input type="text"
+      maxlength="7"
+      aria-label="HEX"
+      style="
+        font-family:inherit;
+        font-size:20px;
+        text-align:center;
+        width:120px;
+        padding:8px;
+        color:var(--text);
+        background:var(--ivory);
+        border:1px solid var(--theme-border);
+        border-radius:6px;
+      ">
+  `;
+
+  const colour = dialog.querySelector('input[type="hidden"]');
+const code = dialog.querySelector('input[type="text"]');
+const palette = dialog.querySelector('.studioColourPalette');
+const chosen = dialog.querySelector('.studioChosenColour');
+
+function selectColour(value) {
+  colour.value = value;
+  code.value = value.toUpperCase();
+  chosen.style.backgroundColor = value;
+}
+
+const colours = [
+  '#FFFFFF', '#FDFBF7', '#F5E6EA',
+  '#E8C4CE', '#C98FA3', '#90475D',
+  '#FF0000', '#FF6600', '#FFD700',
+  '#FFF4B8', '#B5C99A', '#008000',
+  '#00FFFF', '#ADD8E6', '#6495ED',
+  '#0000FF', '#C8A2C8', '#800080',
+  '#FF00FF', '#FF69B4', '#FFC0CB',
+  '#B99BA5', '#59454B', '#000000',
+  '#D4AF37', '#C0C0C0', '#808080',
+  '#D2B48C', '#A0522D', '#654321'
+];
+
+colours.forEach(value => {
+  const swatch = document.createElement('button');
+
+  swatch.type = 'button';
+  swatch.title = value;
+  swatch.setAttribute('aria-label', value);
+
+  swatch.style.cssText = `
+    width:100%;
+    aspect-ratio:1;
+    min-width:0;
+    padding:0;
+    margin:0;
+    border:1px solid var(--theme-border);
+    border-radius:6px;
+    background:${value};
+    cursor:pointer;
+    font-family:inherit;
+  `;
+
+  swatch.addEventListener('click', () => {
+    selectColour(value);
+  });
+
+  palette.appendChild(swatch);
+});
+
+selectColour(picker.value);
+
+code.addEventListener('input', () => {
+  const value = code.value.trim().replace(/^#/, '');
+
+  if (/^[0-9A-Fa-f]{6}$/.test(value)) {
+    colour.value = '#' + value;
+    chosen.style.backgroundColor = colour.value;
+  }
+});
+
+dialog.appendChild(
+  studioButton('Return to default', () => {
+    selectColour(defaults[picker.id]);
+  }, 'returnToDefault')
+);
+
+  dialog.appendChild(
+    studioButton('Cancel', () => {
+      dialog.close();
+    }, 'cancel')
+  );
+
+  dialog.appendChild(
+    studioButton('Set colour', () => {
+      const value = code.value.trim().replace(/^#/, '');
+
+      if (!/^[0-9A-Fa-f]{6}$/.test(value)) return;
+
+      picker.value = '#' + value;
+      updateSetting(picker.id, picker.value);
+      syncHex();
+      updateStudioPreview();
+      dialog.close();
+    }, 'setStudioColour')
+  );
+
+  dialog.addEventListener('close', () => {
+    dialog.remove();
+  });
+
+  document.body.appendChild(dialog);
+  window.BalletLanguage?.applyLanguage();
+  dialog.showModal();
+});
       function syncHex() {
         hex.value = settings[picker.id].toUpperCase();
       }
@@ -722,23 +878,94 @@ originalPanels.forEach((panel, index) => {
   const keys = panelGroups[index];
 
   if (!keys) return;
+  panel.appendChild(
+  studioButton('Apply changes', () => {
+    applySettings();
+    saveSettings();
+    updateStudioPreview();
+  }, 'applyStudioChanges')
+);
 panel.appendChild(
-  studioButton(
-    'Save preset',
-    () => {
-      const name = prompt('Enter a name for your preset:');
+  studioButton('Save preset', () => {
+    const dialog = document.createElement('dialog');
 
-      if (!name || !name.trim()) return;
+    dialog.style.cssText = `
+      width:90%;
+      max-width:420px;
+      padding:24px;
+      border:1px solid var(--theme-border);
+      border-radius:12px;
+      background:var(--ivory);
+      color:var(--text);
+      font-family:'Cormorant Garamond',serif;
+      text-align:center;
+      box-sizing:border-box;
+    `;
 
-      savedPresets[name.trim()] = { ...settings };
+    dialog.innerHTML = `
+      <h3 data-i18n="saveStudioPreset"
+        style="color:var(--burgundy);">
+        Save current preset
+      </h3>
 
-      if (persistPresets()) {
-        refreshSavedPresets();
-        savedSelect.value = name.trim();
-      }
-    },
-    'saveStudioPreset'
-  )
+      <p data-i18n="enterStudioPresetName">
+        Enter a name for your preset:
+      </p>
+
+      <input type="text"
+        placeholder="Preset name"
+        data-i18n-placeholder="studioPresetName"
+        style="font-family:inherit;
+        font-size:18px;
+        width:100%;
+        padding:12px;
+        margin-bottom:16px;
+        box-sizing:border-box;
+        background:var(--ivory);
+        color:var(--text);
+        border:1px solid var(--theme-border);
+        border-radius:8px;">
+    `;
+
+    const nameInput = dialog.querySelector('input');
+
+    dialog.appendChild(
+      studioButton('Cancel', () => {
+        dialog.close();
+      }, 'cancel')
+    );
+
+    dialog.appendChild(
+      studioButton('Save preset', () => {
+        const name = nameInput.value.trim();
+
+        if (!name) {
+          nameInput.focus();
+          return;
+        }
+
+        presetPanel.querySelector(
+          '#studioPresetName'
+        ).value = name;
+
+        dialog.close();
+
+        presetPanel.querySelector(
+          '#savePresetActions button'
+        ).click();
+
+      }, 'saveStudioPreset')
+    );
+
+    dialog.addEventListener('close', () => {
+      dialog.remove();
+    });
+
+    document.body.appendChild(dialog);
+    window.BalletLanguage?.applyLanguage();
+    dialog.showModal();
+
+  }, 'saveStudioPreset')
 );
   panel.appendChild(
     studioButton(
@@ -1189,13 +1416,7 @@ previewDialog.style.cssText = `
 `;
 
 previewDialog.appendChild(previewPanel);
-previewDialog.appendChild(
-  studioButton('Apply changes', () => {
-    applySettings();
-    saveSettings();
-    previewDialog.close();
-  }, 'applyStudioChanges')
-);
+
 previewDialog.appendChild(
   studioButton('Close preview', () => {
     previewDialog.close();
