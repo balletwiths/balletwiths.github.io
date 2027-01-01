@@ -8,6 +8,7 @@
 <script src="dancer-model.js?v=2" defer></script>
 <script src="dressing-room.js?v=8" defer></script>
 <script src="translations.js?v=10" defer></script>
+ <script src="personalisation.js?v=1" defer></script>
  <style>
  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
 :root {
@@ -866,6 +867,7 @@ white-space: normal;
 <button data-i18n="journal" onclick="showPage('journal')">My Ballet Journal</button>
 <button data-i18n="notes" onclick="showPage('notes')">My Ballet Notes</button>
 <button data-i18n="planner" onclick="showPage('planner')">My Ballet Planner</button>
+ <button data-i18n="personalisation" onclick="showPage('personalisation')">Personalisation Studio</button>
 <button data-i18n="contact" onclick="showPage('contact')">Contact me</button>
 <p style="text-align:center; font-family:'Cormorant Garamond',serif; font-size:26px; font-style:italic; color:var(--burgundy); margin-top:35px;">
     <span role="img" aria-label="Yours, S." style="display:inline-block; width:160px; max-width:80%; height:80px; background:var(--burgundy); mask:url('yours-s.burgundy.png') center / contain no-repeat; -webkit-mask:url('yours-s.burgundy.png') center / contain no-repeat;"></span>
@@ -973,6 +975,13 @@ white-space: normal;
 </header>
 
 <main>
+ <section id="personalisation" class="page" style="font-family:'Cormorant Garamond',serif;">
+  <h2 data-i18n="personalisation">Personalisation Studio</h2>
+  <p data-i18n="personalisationDesc">Make this little ballet world your own.</p>
+
+  <div id="personalisationControls"></div>
+
+ </section>
 <section id="contact" class="page" style="font-family:'Cormorant Garamond',serif;">
 <h2 data-i18n="contact" style="text-align:center;">Contact me</h2>
 
