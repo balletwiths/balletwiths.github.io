@@ -727,7 +727,9 @@ panel.appendChild(
       settings[key] = defaults[key];
     });
     refreshStudio();
-    
+    applySettings();
+saveSettings();
+updateStudioPreview();
   };
 
   if (localStorage.getItem('skipResetConfirmation') === 'true') {
