@@ -879,7 +879,43 @@ previewPanel.innerHTML = `
   </div>
 `;
 
-presetPanel.after(previewPanel);
+const previewDialog = document.createElement('dialog');
+
+previewDialog.style.cssText = `
+  width: 90%;
+  max-width: 480px;
+  max-height: 85dvh;
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid var(--theme-border);
+  border-radius: 12px;
+  background: var(--ivory);
+  color: var(--text);
+  font-family: 'Cormorant Garamond', serif;
+  box-sizing: border-box;
+  text-align: center;
+`;
+
+previewDialog.appendChild(previewPanel);
+
+previewDialog.appendChild(
+  studioButton('Close preview', () => {
+    previewDialog.close();
+  }, 'closeStudioPreview')
+);
+
+container.appendChild(previewDialog);
+
+originalPanels.forEach((panel, index) => {
+  if (!panelGroups[index]) return;
+
+  panel.appendChild(
+    studioButton('Preview', () => {
+      updateStudioPreview();
+      previewDialog.showModal();
+    }, 'openStudioPreview')
+  );
+});
 
 function updateStudioPreview() {
   const ornament = previewPanel.querySelector(
