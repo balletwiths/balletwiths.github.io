@@ -1820,7 +1820,68 @@ Object.entries(decorationTranslations).forEach(([lang, values]) => {
   });
 });
   
+{
+  const missingPersonalisationKeys = [
+    "themeColours",
+    "themePrimary",
+    "themeBackground",
+    "themePanel",
+    "themeText",
+    "themeBorder",
+    "decorativeOrnaments",
+    "pointeShoes",
+    "rose",
+    "bow",
+    "none",
+    "ornamentColor",
+    "ornamentAccent"
+  ];
 
+  const missingPersonalisationTranslations = {
+    en: ["Studio colours", "Primary colour", "Background colour", "Panel colour", "Text colour", "Border colour", "Decorative ornaments", "Pointe shoes", "Rose", "Bow", "None", "Shoe colour", "Shoe accent"],
+
+    de: ["Studiofarben", "Hauptfarbe", "Hintergrundfarbe", "Flächenfarbe", "Textfarbe", "Rahmenfarbe", "Dekorative Ornamente", "Spitzenschuhe", "Rose", "Schleife", "Keine", "Schuhfarbe", "Akzentfarbe der Schuhe"],
+
+    es: ["Colores del estudio", "Color principal", "Color de fondo", "Color del panel", "Color del texto", "Color del borde", "Adornos decorativos", "Zapatillas de punta", "Rosa", "Lazo", "Ninguno", "Color de la zapatilla", "Color de los detalles"],
+
+    fr: ["Couleurs du studio", "Couleur principale", "Couleur de fond", "Couleur du panneau", "Couleur du texte", "Couleur de bordure", "Ornements décoratifs", "Pointes", "Rose", "Nœud", "Aucun", "Couleur du chausson", "Couleur des détails"],
+
+    it: ["Colori dello studio", "Colore principale", "Colore dello sfondo", "Colore del pannello", "Colore del testo", "Colore del bordo", "Ornamenti decorativi", "Scarpette da punta", "Rosa", "Fiocco", "Nessuno", "Colore della scarpetta", "Colore dei dettagli"],
+
+    nl: ["Studiokleuren", "Hoofdkleur", "Achtergrondkleur", "Paneelkleur", "Tekstkleur", "Randkleur", "Decoratieve ornamenten", "Spitzen", "Roos", "Strik", "Geen", "Schoenkleur", "Accentkleur van de schoen"],
+
+    pl: ["Kolory studia", "Kolor główny", "Kolor tła", "Kolor panelu", "Kolor tekstu", "Kolor obramowania", "Ozdoby dekoracyjne", "Pointy", "Róża", "Kokarda", "Brak", "Kolor baletek", "Kolor detali"],
+
+    pt: ["Cores do estúdio", "Cor principal", "Cor de fundo", "Cor do painel", "Cor do texto", "Cor da borda", "Ornamentos decorativos", "Sapatilhas de ponta", "Rosa", "Laço", "Nenhum", "Cor da sapatilha", "Cor dos detalhes"],
+
+    tr: ["Stüdyo renkleri", "Ana renk", "Arka plan rengi", "Panel rengi", "Metin rengi", "Çerçeve rengi", "Dekoratif süslemeler", "Puant ayakkabıları", "Gül", "Fiyonk", "Yok", "Bale ayakkabısı rengi", "Ayakkabı detay rengi"],
+
+    ru: ["Цвета студии", "Основной цвет", "Цвет фона", "Цвет панели", "Цвет текста", "Цвет рамки", "Декоративные украшения", "Пуанты", "Роза", "Бант", "Нет", "Цвет пуантов", "Цвет деталей пуантов"],
+
+    uk: ["Кольори студії", "Основний колір", "Колір фону", "Колір панелі", "Колір тексту", "Колір рамки", "Декоративні прикраси", "Пуанти", "Троянда", "Бант", "Немає", "Колір пуантів", "Колір деталей пуантів"],
+
+    ar: ["ألوان الاستوديو", "اللون الأساسي", "لون الخلفية", "لون اللوحة", "لون النص", "لون الإطار", "الزخارف", "أحذية الباليه على أطراف الأصابع", "وردة", "فيونكة", "بدون", "لون الحذاء", "لون تفاصيل الحذاء"],
+
+    zh: ["工作室配色", "主色", "背景颜色", "面板颜色", "文字颜色", "边框颜色", "装饰图案", "足尖鞋", "玫瑰", "蝴蝶结", "无", "舞鞋颜色", "舞鞋细节颜色"],
+
+    ja: ["スタジオの配色", "メインカラー", "背景色", "パネルの色", "文字色", "枠線の色", "装飾モチーフ", "トウシューズ", "バラ", "リボン", "なし", "シューズの色", "シューズのアクセント色"],
+
+    ko: ["스튜디오 색상", "기본 색상", "배경 색상", "패널 색상", "글자 색상", "테두리 색상", "장식 요소", "토슈즈", "장미", "리본", "없음", "슈즈 색상", "슈즈 강조 색상"],
+
+    hi: ["स्टूडियो के रंग", "मुख्य रंग", "पृष्ठभूमि का रंग", "पैनल का रंग", "पाठ का रंग", "किनारे का रंग", "सजावटी अलंकरण", "पॉइंट जूते", "गुलाब", "रिबन की गाँठ", "कोई नहीं", "जूते का रंग", "जूते की सजावट का रंग"],
+
+    th: ["สีของสตูดิโอ", "สีหลัก", "สีพื้นหลัง", "สีแผง", "สีข้อความ", "สีขอบ", "ลวดลายตกแต่ง", "รองเท้าปวงต์", "ดอกกุหลาบ", "โบว์", "ไม่มี", "สีรองเท้า", "สีรายละเอียดรองเท้า"]
+  };
+
+  Object.entries(missingPersonalisationTranslations)
+    .forEach(([lang, values]) => {
+      translations[lang] = translations[lang] || {};
+
+      missingPersonalisationKeys.forEach((key, index) => {
+        translations[lang][key] = values[index];
+      });
+    });
+}
 
 
   if (document.readyState === "loading") {
