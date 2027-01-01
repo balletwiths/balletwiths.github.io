@@ -902,6 +902,26 @@ white-space: normal;
 #resetPersonalisation {
   border-color: var(--theme-border);
 }
+  header::after {
+  background-image: none;
+  background-color: var(--lace-color, #EFD9DF);
+  mask-image: url("lace.svg");
+  mask-repeat: repeat-x;
+  mask-size: 24px 20px;
+  mask-position: center bottom;
+}
+
+html[data-lace="floral"] header::after {
+  mask-image: url("lace-floral.svg");
+}
+
+html[data-lace="scalloped"] header::after {
+  mask-image: url("lace-scalloped.svg");
+}
+
+html[data-lace="none"] header::after {
+  display: none;
+}
 </style>
 </head>
 <body>
