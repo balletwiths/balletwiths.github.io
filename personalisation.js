@@ -812,7 +812,8 @@ updateStudioPreview();
   });
 
   document.body.appendChild(dialog);
-  dialog.showModal();
+window.BalletLanguage?.applyLanguage();
+dialog.showModal();
 },
       'restorePanelDefaults'
     )
@@ -844,7 +845,8 @@ presetPanel.innerHTML = `
 
   <input id="studioPresetName"
     type="text"
-    placeholder="Preset name"
+placeholder="Preset name"
+data-i18n-placeholder="studioPresetName"
     style="font-family:inherit;max-width:100%;">
 
   <div id="savePresetActions"></div>
@@ -866,8 +868,23 @@ const savedSelect = presetPanel.querySelector(
   '#savedStudioPreset'
 );
 
+const presetTranslationKeys = {
+  'Original Studio defaults': 'presetOriginal',
+  'Sugar Plum': 'presetSugarPlum',
+  'Snow Queen': 'presetSnowQueen',
+  'Rose Adagio': 'presetRoseAdagio',
+  'Swan Lake': 'presetSwanLake',
+  'Golden Waltz': 'presetGoldenWaltz'
+};
+
 Object.keys(readyPresets).forEach(name => {
-  readySelect.add(new Option(name, name));
+  const option = new Option(name, name);
+
+  if (presetTranslationKeys[name]) {
+    option.dataset.i18n = presetTranslationKeys[name];
+  }
+
+  readySelect.add(option);
 });
 
 function refreshSavedPresets() {
@@ -886,7 +903,10 @@ function persistPresets() {
     );
     return true;
   } catch (error) {
-    alert('Unable to save presets.');
+    alert(
+  window.BalletLanguage?.translate('unableToSavePresets')
+  ?? 'Unable to save presets.'
+);
     return false;
   }
 }
@@ -898,7 +918,10 @@ presetPanel.querySelector(
     const selectedPreset = readyPresets[readySelect.value];
 
 if (!selectedPreset) {
-  alert('Preset not found: ' + readySelect.value);
+  alert(
+  window.BalletLanguage?.translate('studioPresetNotFound')
+  ?? 'Preset not found.'
+);
   return;
 }
 
@@ -918,24 +941,20 @@ presetPanel.querySelector(
   '#savePresetActions'
 ).appendChild(
   studioButton('Save current preset', () => {
-    const input = presetPanel.querySelector(
-      '#studioPresetName'
-    );
+  const input = presetPanel.querySelector(
+    '#studioPresetName'
+  );
 
-    const name = input.value.trim();
+  const name = input.value.trim();
 
-    if (!name) return;
+  if (!name) return;
 
-    if (
-      Object.prototype.hasOwnProperty.call(
-        savedPresets, name
-      ) &&
-      !confirm('Replace this saved preset?')
-    ) return;
+  const presetToSave = { ...settings };
 
+  const savePreset = () => {
     const previous = savedPresets[name];
 
-    savedPresets[name] = { ...settings };
+    savedPresets[name] = presetToSave;
 
     if (!persistPresets()) {
       if (previous) {
@@ -949,9 +968,62 @@ presetPanel.querySelector(
     refreshSavedPresets();
     savedSelect.value = name;
     input.value = '';
-  }, 'saveStudioPreset')
-);
+  };
 
+  if (!Object.prototype.hasOwnProperty.call(
+    savedPresets, name
+  )) {
+    savePreset();
+    return;
+  }
+
+  const dialog = document.createElement('dialog');
+
+  dialog.style.cssText = `
+    width: 90%;
+    max-width: 420px;
+    padding: 24px;
+    border: 1px solid var(--theme-border);
+    border-radius: 12px;
+    background: var(--ivory);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', serif;
+    text-align: center;
+    box-sizing: border-box;
+  `;
+
+  dialog.innerHTML = `
+    <h3 data-i18n="confirmReplacePresetTitle"
+        style="color:var(--burgundy);">
+      Replace preset?
+    </h3>
+    <p data-i18n="confirmReplacePresetText">
+      Are you sure you want to replace this saved preset?
+    </p>
+  `;
+
+  dialog.appendChild(
+    studioButton('Cancel', () => {
+      dialog.close();
+    }, 'cancel')
+  );
+
+  dialog.appendChild(
+    studioButton('Replace preset', () => {
+      savePreset();
+      dialog.close();
+    }, 'replaceStudioPreset')
+  );
+
+  dialog.addEventListener('close', () => {
+    dialog.remove();
+  });
+
+  document.body.appendChild(dialog);
+  window.BalletLanguage?.applyLanguage();
+  dialog.showModal();
+}, 'saveStudioPreset')
+);
 const savedActions = presetPanel.querySelector(
   '#savedPresetActions'
 );
@@ -992,10 +1064,13 @@ savedActions.appendChild(
     `;
 
     dialog.innerHTML = `
-      <h3 style="color:var(--burgundy);">
-        Delete preset?
-      </h3>
-      <p>Are you sure you want to delete this saved preset?</p>
+      <h3 data-i18n="confirmDeletePresetTitle"
+    style="color:var(--burgundy);">
+  Delete preset?
+</h3>
+<p data-i18n="confirmDeletePresetText">
+  Are you sure you want to delete this saved preset?
+</p>
     `;
 
     dialog.appendChild(
@@ -1025,7 +1100,8 @@ savedActions.appendChild(
     });
 
     document.body.appendChild(dialog);
-    dialog.showModal();
+window.BalletLanguage?.applyLanguage();
+dialog.showModal();
   }, 'deleteStudioPreset')
 );
 
