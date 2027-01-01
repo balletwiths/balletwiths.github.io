@@ -1327,6 +1327,40 @@ Object.entries(entranceTranslations).forEach(([code, labels]) => {
     returnEntrance: labels[2]
   });
 });
+  const touchEffectsTranslations = {
+  en: ["Touch Effects", "None", "Sparkles", "Swan feathers", "Sparkles & swan feathers"],
+  de: ["Berührungseffekte", "Keine", "Funkeln", "Schwanenfedern", "Funkeln und Schwanenfedern"],
+  es: ["Efectos táctiles", "Ninguno", "Destellos", "Plumas de cisne", "Destellos y plumas de cisne"],
+  fr: ["Effets tactiles", "Aucun", "Scintillements", "Plumes de cygne", "Scintillements et plumes de cygne"],
+  it: ["Effetti al tocco", "Nessuno", "Scintille", "Piume di cigno", "Scintille e piume di cigno"],
+  nl: ["Aanraakeffecten", "Geen", "Sterretjes", "Zwanenveren", "Sterretjes en zwanenveren"],
+  pl: ["Efekty dotykowe", "Brak", "Iskierki", "Łabędzie pióra", "Iskierki i łabędzie pióra"],
+  pt: ["Efeitos de toque", "Nenhum", "Brilhos", "Penas de cisne", "Brilhos e penas de cisne"],
+  tr: ["Dokunma efektleri", "Yok", "Işıltılar", "Kuğu tüyleri", "Işıltılar ve kuğu tüyleri"],
+  ru: ["Эффекты касания", "Нет", "Искорки", "Лебединые перья", "Искорки и лебединые перья"],
+  uk: ["Ефекти дотику", "Немає", "Іскорки", "Лебедині пера", "Іскорки та лебедині пера"],
+  ar: ["تأثيرات اللمس", "بدون", "بريق", "ريش البجع", "بريق وريش البجع"],
+  zh: ["触摸特效", "无", "闪光", "天鹅羽毛", "闪光与天鹅羽毛"],
+  ja: ["タッチエフェクト", "なし", "きらめき", "白鳥の羽", "きらめきと白鳥の羽"],
+  ko: ["터치 효과", "없음", "반짝임", "백조 깃털", "반짝임과 백조 깃털"],
+  hi: ["स्पर्श प्रभाव", "कोई नहीं", "झिलमिलाहट", "हंस के पंख", "झिलमिलाहट और हंस के पंख"],
+  th: ["เอฟเฟกต์การสัมผัส", "ไม่มี", "ประกายระยิบระยับ", "ขนหงส์", "ประกายระยิบระยับและขนหงส์"],
+  vi: ["Hiệu ứng chạm", "Không có", "Ánh lấp lánh", "Lông thiên nga", "Ánh lấp lánh và lông thiên nga"],
+  id: ["Efek sentuhan", "Tidak ada", "Kilauan", "Bulu angsa", "Kilauan dan bulu angsa"]
+};
+
+Object.entries(touchEffectsTranslations).forEach(([code, labels]) => {
+  if (!translations[code]) return;
+
+  Object.assign(translations[code], {
+    touchEffects: labels[0],
+    touchEffectsOff: labels[1],
+    touchEffectsSparkles: labels[2],
+    touchEffectsFeathers: labels[3],
+    touchEffectsBoth: labels[4]
+  });
+});
+
   let currentLanguage = "en";
 
   try {
