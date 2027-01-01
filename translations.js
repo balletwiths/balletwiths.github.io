@@ -19,6 +19,8 @@
 
   const translations = {
     en: {
+      disclaimerTitle: "A note on ballet training",
+disclaimerText: "Ballet with S. is designed to complement professional ballet instruction, not replace it. It provides supplementary resources for home practice, revision and artistic development. Always practise within your abilities and seek guidance from a qualified ballet teacher.",
       personalisation: "Personalisation Studio",
 personalisationDesc: "Make this little ballet world your own.",
 personalise: "PERSONALISE",
@@ -1559,6 +1561,76 @@ Object.assign(translations.ko, {
   sparkleGlowOuter: "외부 광채",
   restoreDefaults: "기본 설정 복원",
   preferencesSaved: "설정이 저장되었습니다."
+});
+
+  Object.assign(translations.de, {
+  disclaimerTitle: "Ein Hinweis zum Balletttraining",
+  disclaimerText: "Ballet with S. dient als Ergänzung zum professionellen Ballettunterricht und ersetzt diesen nicht. Es bietet zusätzliche Möglichkeiten zum Üben zu Hause, zur Wiederholung und zur künstlerischen Weiterentwicklung. Üben Sie stets im Rahmen Ihrer Fähigkeiten und lassen Sie sich von einer qualifizierten Ballettlehrkraft anleiten."
+});
+
+Object.assign(translations.es, {
+  disclaimerTitle: "Una nota sobre la formación en ballet",
+  disclaimerText: "Ballet with S. está diseñado para complementar la enseñanza profesional del ballet, no para sustituirla. Ofrece recursos adicionales para practicar en casa, repasar y desarrollar las habilidades artísticas. Practica siempre dentro de tus capacidades y busca la orientación de un profesor de ballet cualificado."
+});
+
+Object.assign(translations.fr, {
+  disclaimerTitle: "Une note sur la formation en ballet",
+  disclaimerText: "Ballet with S. est conçu pour compléter l'enseignement professionnel de la danse classique, et non pour le remplacer. Il propose des ressources supplémentaires pour la pratique à domicile, la révision et le développement artistique. Pratiquez toujours dans les limites de vos capacités et sollicitez les conseils d'un professeur de danse classique qualifié."
+});
+
+Object.assign(translations.it, {
+  disclaimerTitle: "Una nota sulla formazione nella danza classica",
+  disclaimerText: "Ballet with S. è progettato per integrare, non sostituire, l'insegnamento professionale della danza classica. Offre risorse supplementari per la pratica a casa, il ripasso e lo sviluppo artistico. Esercitati sempre nel rispetto delle tue capacità e affidati alla guida di un insegnante qualificato."
+});
+
+Object.assign(translations.nl, {
+  disclaimerTitle: "Een opmerking over ballettraining",
+  disclaimerText: "Ballet with S. is bedoeld als aanvulling op professionele balletlessen, niet als vervanging daarvan. Het biedt aanvullende hulpmiddelen om thuis te oefenen, lesstof te herhalen en je artistiek verder te ontwikkelen. Oefen altijd binnen je eigen mogelijkheden en laat je begeleiden door een gekwalificeerde balletdocent."
+});
+
+Object.assign(translations.pl, {
+  disclaimerTitle: "Kilka słów o nauce baletu",
+  disclaimerText: "Ballet with S. ma uzupełniać profesjonalną naukę baletu, a nie ją zastępować. Oferuje dodatkowe materiały do ćwiczeń w domu, powtórek i rozwoju artystycznego. Zawsze ćwicz w granicach swoich możliwości i korzystaj ze wskazówek wykwalifikowanego nauczyciela baletu."
+});
+
+Object.assign(translations.pt, {
+  disclaimerTitle: "Uma nota sobre a formação em ballet",
+  disclaimerText: "Ballet with S. foi concebido para complementar o ensino profissional de ballet, não para o substituir. Disponibiliza recursos adicionais para a prática em casa, a revisão e o desenvolvimento artístico. Pratica sempre dentro dos limites das tuas capacidades e procura a orientação de um professor de ballet qualificado."
+});
+
+Object.assign(translations.tr, {
+  disclaimerTitle: "Bale eğitimi hakkında bir not",
+  disclaimerText: "Ballet with S., profesyonel bale eğitiminin yerini almak için değil, onu desteklemek için tasarlanmıştır. Evde pratik yapmak, öğrenilenleri tekrar etmek ve sanatsal gelişimi desteklemek amacıyla ek kaynaklar sunar. Her zaman kendi becerilerinizin sınırları içinde çalışın ve yetkin bir bale eğitmeninin rehberliğine başvurun."
+});
+
+Object.assign(translations.ru, {
+  disclaimerTitle: "О занятиях балетом",
+  disclaimerText: "Ballet with S. создано в дополнение к профессиональному обучению балету, а не для его замены. Здесь представлены дополнительные материалы для домашних занятий, повторения изученного и художественного развития. Всегда занимайтесь в пределах своих возможностей и обращайтесь за рекомендациями к квалифицированному педагогу по балету."
+});
+
+Object.assign(translations.uk, {
+  disclaimerTitle: "Про навчання балету",
+  disclaimerText: "Ballet with S. створено для доповнення професійного навчання балету, а не для його заміни. Тут представлені додаткові матеріали для домашніх занять, повторення вивченого та художнього розвитку. Завжди займайтеся в межах своїх можливостей і звертайтеся за порадами до кваліфікованого викладача балету."
+});
+
+Object.assign(translations.ar, {
+  disclaimerTitle: "ملاحظة حول التدريب على الباليه",
+  disclaimerText: "صُمم Ballet with S. ليكون مكملاً لتعليم الباليه الاحترافي وليس بديلاً عنه. ويوفر موارد إضافية للتدريب في المنزل ومراجعة ما تم تعلمه والتطور الفني. تدرب دائماً في حدود قدراتك واستعن بإرشادات مدرب باليه مؤهل."
+});
+
+Object.assign(translations.zh, {
+  disclaimerTitle: "关于芭蕾训练的说明",
+  disclaimerText: "Ballet with S. 旨在辅助专业芭蕾教学，而非取代它。本应用提供用于居家练习、复习和艺术发展的补充资源。请始终在自身能力范围内练习，并寻求合格芭蕾教师的专业指导。"
+});
+
+Object.assign(translations.ja, {
+  disclaimerTitle: "バレエの練習について",
+  disclaimerText: "Ballet with S. は、専門的なバレエ指導を補完するためのものであり、その代わりとなるものではありません。自宅での練習、復習、芸術的な成長のための補助教材を提供します。常にご自身の能力の範囲内で練習し、資格や専門性を備えたバレエ教師の指導を受けてください。"
+});
+
+Object.assign(translations.ko, {
+  disclaimerTitle: "발레 훈련에 관한 안내",
+  disclaimerText: "Ballet with S.는 전문적인 발레 교육을 보완하기 위해 만들어졌으며, 이를 대체하지 않습니다. 가정에서의 연습, 복습 및 예술적 발전을 위한 보조 자료를 제공합니다. 항상 자신의 능력 범위 내에서 연습하고 자격을 갖춘 발레 지도자의 지도를 받으세요."
 });
   if (document.readyState === "loading") {
     document.addEventListener(
