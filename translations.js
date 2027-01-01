@@ -19,6 +19,16 @@
 
   const translations = {
     en: {
+      personalisation: "Personalisation Studio",
+personalisationDesc: "Make this little ballet world your own.",
+personalise: "PERSONALISE",
+sparkles: "Sparkles",
+enableSparkles: "Enable sparkles",
+sparkleColor: "Sparkle colour",
+sparkleGlow: "Inner glow",
+sparkleGlowOuter: "Outer glow",
+restoreDefaults: "Restore defaults",
+preferencesSaved: "Your preferences have been saved.",
       contact: "Contact me",
 contactDesc: "For questions, suggestions and ballet-related enquiries.",
 email: "Email",
@@ -1367,7 +1377,189 @@ Object.entries(conditioningTranslations).forEach(([code, values]) => {
 
     applyLanguage();
   }
+// Personalisation Studio translations
 
+Object.assign(translations.de, {
+  personalisation: "Personalisierungsstudio",
+  personalisationDesc: "Gestalte diese kleine Ballettwelt ganz nach deinen Wünschen.",
+  personalise: "PERSONALISIEREN",
+  sparkles: "Funkeln",
+  enableSparkles: "Funkeln aktivieren",
+  sparkleColor: "Farbe der Lichtpunkte",
+  sparkleGlow: "Inneres Leuchten",
+  sparkleGlowOuter: "Äußeres Leuchten",
+  restoreDefaults: "Standardeinstellungen wiederherstellen",
+  preferencesSaved: "Deine Einstellungen wurden gespeichert."
+});
+
+Object.assign(translations.es, {
+  personalisation: "Estudio de personalización",
+  personalisationDesc: "Haz tuyo este pequeño mundo del ballet.",
+  personalise: "PERSONALIZAR",
+  sparkles: "Destellos",
+  enableSparkles: "Activar destellos",
+  sparkleColor: "Color de los destellos",
+  sparkleGlow: "Resplandor interior",
+  sparkleGlowOuter: "Resplandor exterior",
+  restoreDefaults: "Restaurar valores predeterminados",
+  preferencesSaved: "Tus preferencias se han guardado."
+});
+
+Object.assign(translations.fr, {
+  personalisation: "Studio de personnalisation",
+  personalisationDesc: "Faites de ce petit univers du ballet le vôtre.",
+  personalise: "PERSONNALISER",
+  sparkles: "Scintillements",
+  enableSparkles: "Activer les scintillements",
+  sparkleColor: "Couleur des scintillements",
+  sparkleGlow: "Lueur intérieure",
+  sparkleGlowOuter: "Lueur extérieure",
+  restoreDefaults: "Rétablir les paramètres par défaut",
+  preferencesSaved: "Vos préférences ont été enregistrées."
+});
+
+Object.assign(translations.it, {
+  personalisation: "Studio di personalizzazione",
+  personalisationDesc: "Rendi tuo questo piccolo mondo del balletto.",
+  personalise: "PERSONALIZZA",
+  sparkles: "Scintille",
+  enableSparkles: "Attiva le scintille",
+  sparkleColor: "Colore delle scintille",
+  sparkleGlow: "Bagliore interno",
+  sparkleGlowOuter: "Bagliore esterno",
+  restoreDefaults: "Ripristina le impostazioni predefinite",
+  preferencesSaved: "Le tue preferenze sono state salvate."
+});
+
+Object.assign(translations.nl, {
+  personalisation: "Personalisatiestudio",
+  personalisationDesc: "Maak deze kleine balletwereld helemaal van jou.",
+  personalise: "PERSONALISEER",
+  sparkles: "Glitters",
+  enableSparkles: "Glitters inschakelen",
+  sparkleColor: "Glitterkleur",
+  sparkleGlow: "Binnenste gloed",
+  sparkleGlowOuter: "Buitenste gloed",
+  restoreDefaults: "Standaardinstellingen herstellen",
+  preferencesSaved: "Je voorkeuren zijn opgeslagen."
+});
+
+Object.assign(translations.pl, {
+  personalisation: "Studio personalizacji",
+  personalisationDesc: "Stwórz swój własny mały świat baletu.",
+  personalise: "PERSONALIZUJ",
+  sparkles: "Iskierki",
+  enableSparkles: "Włącz iskierki",
+  sparkleColor: "Kolor iskierek",
+  sparkleGlow: "Wewnętrzna poświata",
+  sparkleGlowOuter: "Zewnętrzna poświata",
+  restoreDefaults: "Przywróć ustawienia domyślne",
+  preferencesSaved: "Twoje preferencje zostały zapisane."
+});
+
+Object.assign(translations.pt, {
+  personalisation: "Estúdio de personalização",
+  personalisationDesc: "Faz deste pequeno mundo do balé o teu próprio espaço.",
+  personalise: "PERSONALIZAR",
+  sparkles: "Cintilações",
+  enableSparkles: "Ativar cintilações",
+  sparkleColor: "Cor das cintilações",
+  sparkleGlow: "Brilho interior",
+  sparkleGlowOuter: "Brilho exterior",
+  restoreDefaults: "Restaurar definições predefinidas",
+  preferencesSaved: "As tuas preferências foram guardadas."
+});
+
+Object.assign(translations.tr, {
+  personalisation: "Kişiselleştirme Stüdyosu",
+  personalisationDesc: "Bu küçük bale dünyasını kendine özgü kıl.",
+  personalise: "KİŞİSELLEŞTİR",
+  sparkles: "Işıltılar",
+  enableSparkles: "Işıltıları etkinleştir",
+  sparkleColor: "Işıltı rengi",
+  sparkleGlow: "İç parıltı",
+  sparkleGlowOuter: "Dış parıltı",
+  restoreDefaults: "Varsayılan ayarları geri yükle",
+  preferencesSaved: "Tercihlerin kaydedildi."
+});
+
+Object.assign(translations.ru, {
+  personalisation: "Студия персонализации",
+  personalisationDesc: "Сделайте этот маленький мир балета своим.",
+  personalise: "ПЕРСОНАЛИЗАЦИЯ",
+  sparkles: "Искорки",
+  enableSparkles: "Включить искорки",
+  sparkleColor: "Цвет искорок",
+  sparkleGlow: "Внутреннее свечение",
+  sparkleGlowOuter: "Внешнее свечение",
+  restoreDefaults: "Восстановить настройки по умолчанию",
+  preferencesSaved: "Ваши настройки сохранены."
+});
+
+Object.assign(translations.uk, {
+  personalisation: "Студія персоналізації",
+  personalisationDesc: "Зробіть цей маленький світ балету своїм.",
+  personalise: "ПЕРСОНАЛІЗАЦІЯ",
+  sparkles: "Іскорки",
+  enableSparkles: "Увімкнути іскорки",
+  sparkleColor: "Колір іскорок",
+  sparkleGlow: "Внутрішнє сяйво",
+  sparkleGlowOuter: "Зовнішнє сяйво",
+  restoreDefaults: "Відновити налаштування за замовчуванням",
+  preferencesSaved: "Ваші налаштування збережено."
+});
+
+Object.assign(translations.ar, {
+  personalisation: "استوديو التخصيص",
+  personalisationDesc: "اجعل عالم الباليه الصغير هذا خاصًا بك.",
+  personalise: "تخصيص",
+  sparkles: "اللمعات",
+  enableSparkles: "تفعيل اللمعات",
+  sparkleColor: "لون اللمعات",
+  sparkleGlow: "التوهج الداخلي",
+  sparkleGlowOuter: "التوهج الخارجي",
+  restoreDefaults: "استعادة الإعدادات الافتراضية",
+  preferencesSaved: "تم حفظ تفضيلاتك."
+});
+
+Object.assign(translations.zh, {
+  personalisation: "个性化工作室",
+  personalisationDesc: "打造属于自己的芭蕾小世界。",
+  personalise: "个性化",
+  sparkles: "闪光效果",
+  enableSparkles: "启用闪光效果",
+  sparkleColor: "闪光颜色",
+  sparkleGlow: "内发光",
+  sparkleGlowOuter: "外发光",
+  restoreDefaults: "恢复默认设置",
+  preferencesSaved: "您的偏好设置已保存。"
+});
+
+Object.assign(translations.ja, {
+  personalisation: "カスタマイズスタジオ",
+  personalisationDesc: "この小さなバレエの世界を自分らしく彩りましょう。",
+  personalise: "カスタマイズ",
+  sparkles: "きらめき",
+  enableSparkles: "きらめきを有効にする",
+  sparkleColor: "きらめきの色",
+  sparkleGlow: "内側の輝き",
+  sparkleGlowOuter: "外側の輝き",
+  restoreDefaults: "初期設定に戻す",
+  preferencesSaved: "設定が保存されました。"
+});
+
+Object.assign(translations.ko, {
+  personalisation: "개인화 스튜디오",
+  personalisationDesc: "이 작은 발레 세상을 나만의 공간으로 꾸며 보세요.",
+  personalise: "개인화",
+  sparkles: "반짝임",
+  enableSparkles: "반짝임 활성화",
+  sparkleColor: "반짝임 색상",
+  sparkleGlow: "내부 광채",
+  sparkleGlowOuter: "외부 광채",
+  restoreDefaults: "기본 설정 복원",
+  preferencesSaved: "설정이 저장되었습니다."
+});
   if (document.readyState === "loading") {
     document.addEventListener(
       "DOMContentLoaded", initialise
