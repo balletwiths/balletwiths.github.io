@@ -1324,10 +1324,21 @@ Object.entries(conditioningTranslations).forEach(([code, values]) => {
       currentLanguage === "ar" ? "rtl" : "ltr";
 
     document.querySelectorAll("[data-i18n]")
-      .forEach(element => {
-        element.textContent =
-          translate(element.dataset.i18n);
-      });
+  .forEach(element => {
+    const key = element.dataset.i18n;
+
+    if (!element.hasAttribute("data-i18n-fallback")) {
+      element.setAttribute(
+        "data-i18n-fallback",
+        element.textContent
+      );
+    }
+
+    element.textContent =
+      translations[currentLanguage]?.[key]
+      ?? translations.en[key]
+      ?? element.getAttribute("data-i18n-fallback");
+  });
 
     const selector =
       document.getElementById("languageSelector");
@@ -1808,6 +1819,33 @@ Object.entries(decorationTranslations).forEach(([lang, values]) => {
     translations[lang][key] = values[index];
   });
 });
+  
+const bowOutlineTranslations = {
+  en: "Bow outline",
+  de: "Schleifenkontur",
+  es: "Contorno del lazo",
+  fr: "Contour du nœud",
+  it: "Contorno del fiocco",
+  nl: "Strikcontour",
+  pl: "Kontur kokardy",
+  pt: "Contorno do laço",
+  tr: "Fiyonk konturu",
+  ru: "Контур банта",
+  uk: "Контур банта",
+  ar: "حدود الفيونكة",
+  zh: "蝴蝶结轮廓",
+  ja: "リボンの輪郭",
+  ko: "리본 윤곽선",
+  hi: "रिबन की बाहरी रेखा",
+  th: "เส้นขอบโบ"
+};
+
+Object.entries(bowOutlineTranslations)
+  .forEach(([lang, value]) => {
+    translations[lang].bowOutlineColor = value;
+  });
+
+
   if (document.readyState === "loading") {
     document.addEventListener(
       "DOMContentLoaded", initialise
