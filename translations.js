@@ -1100,6 +1100,192 @@ Object.entries(dressingLabelTranslations)
       translations[code][key] = values[index];
     });
   });
+  const conditioningKeys = [
+  "condition",
+  "conditioning",
+  "conditioningDesc",
+  "lengthen",
+  "flexibility",
+  "flexibilityDesc",
+  "strengthen",
+  "strength",
+  "strengthDesc"
+];
+
+const conditioningTranslations = {
+  en: [
+    "CONDITION",
+    "Flexibility & Strength",
+    "Develop mobility, strength and control.",
+    "LENGTHEN",
+    "Flexibility",
+    "Develop mobility and active flexibility.",
+    "STRENGTHEN",
+    "Strength",
+    "Build stability, balance and muscular control."
+  ],
+  nl: [
+    "CONDITIE",
+    "Lenigheid & kracht",
+    "Ontwikkel mobiliteit, kracht en controle.",
+    "VERLENGEN",
+    "Lenigheid",
+    "Ontwikkel mobiliteit en actieve lenigheid.",
+    "VERSTERKEN",
+    "Kracht",
+    "Ontwikkel stabiliteit, balans en spiercontrole."
+  ],
+  fr: [
+    "CONDITIONNEMENT",
+    "Souplesse et force",
+    "Développez votre mobilité, votre force et votre contrôle.",
+    "ALLONGER",
+    "Souplesse",
+    "Développez votre mobilité et votre souplesse active.",
+    "RENFORCER",
+    "Force",
+    "Développez votre stabilité, votre équilibre et votre contrôle musculaire."
+  ],
+  it: [
+    "PREPARAZIONE",
+    "Flessibilità e forza",
+    "Sviluppa mobilità, forza e controllo.",
+    "ALLUNGARE",
+    "Flessibilità",
+    "Sviluppa mobilità e flessibilità attiva.",
+    "RAFFORZARE",
+    "Forza",
+    "Sviluppa stabilità, equilibrio e controllo muscolare."
+  ],
+  de: [
+    "KONDITION",
+    "Beweglichkeit und Kraft",
+    "Entwickle Beweglichkeit, Kraft und Kontrolle.",
+    "DEHNEN",
+    "Beweglichkeit",
+    "Entwickle Mobilität und aktive Beweglichkeit.",
+    "KRÄFTIGEN",
+    "Kraft",
+    "Verbessere Stabilität, Gleichgewicht und Muskelkontrolle."
+  ],
+  es: [
+    "ACONDICIONAR",
+    "Flexibilidad y fuerza",
+    "Desarrolla movilidad, fuerza y control.",
+    "ALARGAR",
+    "Flexibilidad",
+    "Desarrolla movilidad y flexibilidad activa.",
+    "FORTALECER",
+    "Fuerza",
+    "Desarrolla estabilidad, equilibrio y control muscular."
+  ],
+  pt: [
+    "CONDICIONAMENTO",
+    "Flexibilidade e força",
+    "Desenvolva mobilidade, força e controlo.",
+    "ALONGAR",
+    "Flexibilidade",
+    "Desenvolva mobilidade e flexibilidade ativa.",
+    "FORTALECER",
+    "Força",
+    "Desenvolva estabilidade, equilíbrio e controlo muscular."
+  ],
+  tr: [
+    "KONDİSYON",
+    "Esneklik ve kuvvet",
+    "Hareket kabiliyetinizi, kuvvetinizi ve kontrolünüzü geliştirin.",
+    "ESNETME",
+    "Esneklik",
+    "Hareket kabiliyetinizi ve aktif esnekliğinizi geliştirin.",
+    "GÜÇLENDİRME",
+    "Kuvvet",
+    "Stabilite, denge ve kas kontrolünüzü geliştirin."
+  ],
+  ru: [
+    "ПОДГОТОВКА",
+    "Гибкость и сила",
+    "Развивайте подвижность, силу и контроль движений.",
+    "РАСТЯЖКА",
+    "Гибкость",
+    "Развивайте подвижность и активную гибкость.",
+    "УКРЕПЛЕНИЕ",
+    "Сила",
+    "Развивайте устойчивость, равновесие и мышечный контроль."
+  ],
+  uk: [
+    "ПІДГОТОВКА",
+    "Гнучкість і сила",
+    "Розвивайте рухливість, силу та контроль рухів.",
+    "РОЗТЯГУВАННЯ",
+    "Гнучкість",
+    "Розвивайте рухливість та активну гнучкість.",
+    "ЗМІЦНЕННЯ",
+    "Сила",
+    "Розвивайте стійкість, рівновагу та м’язовий контроль."
+  ],
+  pl: [
+    "KONDYCJA",
+    "Elastyczność i siła",
+    "Rozwijaj mobilność, siłę i kontrolę ruchu.",
+    "ROZCIĄGANIE",
+    "Elastyczność",
+    "Rozwijaj mobilność i aktywną elastyczność.",
+    "WZMACNIANIE",
+    "Siła",
+    "Rozwijaj stabilność, równowagę i kontrolę mięśni."
+  ],
+  ar: [
+    "الإعداد البدني",
+    "المرونة والقوة",
+    "طوّر قدرتك على الحركة والقوة والتحكم.",
+    "الإطالة",
+    "المرونة",
+    "طوّر قدرتك على الحركة والمرونة النشطة.",
+    "التقوية",
+    "القوة",
+    "طوّر الثبات والتوازن والتحكم العضلي."
+  ],
+  zh: [
+    "体能训练",
+    "柔韧性与力量",
+    "提升活动能力、力量与控制力。",
+    "伸展",
+    "柔韧性",
+    "提升活动能力与主动柔韧性。",
+    "强化",
+    "力量",
+    "增强稳定性、平衡能力与肌肉控制力。"
+  ],
+  ja: [
+    "コンディショニング",
+    "柔軟性と筋力",
+    "可動性、筋力、身体のコントロールを高めましょう。",
+    "ストレッチ",
+    "柔軟性",
+    "可動性と能動的な柔軟性を高めましょう。",
+    "強化",
+    "筋力",
+    "安定性、バランス、筋肉のコントロールを高めましょう。"
+  ],
+  ko: [
+    "컨디셔닝",
+    "유연성과 근력",
+    "가동성, 근력 및 신체 조절 능력을 향상시키세요.",
+    "스트레칭",
+    "유연성",
+    "가동성과 능동적 유연성을 향상시키세요.",
+    "강화",
+    "근력",
+    "안정성, 균형 및 근육 조절 능력을 기르세요."
+  ]
+};
+
+Object.entries(conditioningTranslations).forEach(([code, values]) => {
+  if (!translations[code]) return;
+  conditioningKeys.forEach((key, index) => {
+    translations[code][key] = values[index];
+  });
+});
   let currentLanguage = "en";
 
   try {
