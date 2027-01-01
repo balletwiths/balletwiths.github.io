@@ -14,7 +14,9 @@
   ar: "العربية",
   zh: "中文",
   ja: "日本語",
-  ko: "한국어"
+  ko: "한국어",
+hi: "हिन्दी",
+th: "ไทย"
 };
 
   const translations = {
@@ -1631,6 +1633,123 @@ Object.assign(translations.ja, {
 Object.assign(translations.ko, {
   disclaimerTitle: "발레 훈련에 관한 안내",
   disclaimerText: "Ballet with S.는 전문적인 발레 교육을 보완하기 위해 만들어졌으며, 이를 대체하지 않습니다. 가정에서의 연습, 복습 및 예술적 발전을 위한 보조 자료를 제공합니다. 항상 자신의 능력 범위 내에서 연습하고 자격을 갖춘 발레 지도자의 지도를 받으세요."
+});
+
+  const bowOutlineTranslations = {
+  en: "Bow outline",
+  de: "Schleifenkontur",
+  es: "Contorno del lazo",
+  fr: "Contour du nœud",
+  it: "Contorno del fiocco",
+  nl: "Strikcontour",
+  pl: "Kontur kokardy",
+  pt: "Contorno do laço",
+  tr: "Fiyonk konturu",
+  ru: "Контур банта",
+  uk: "Контур банта",
+  ar: "حدود الفيونكة",
+  zh: "蝴蝶结轮廓",
+  ja: "リボンの輪郭",
+  ko: "리본 윤곽선",
+  hi: "रिबन की बाहरी रेखा",
+  th: "เส้นขอบโบ"
+};
+
+Object.entries(bowOutlineTranslations).forEach(([lang, value]) => {
+  translations[lang] = translations[lang] || {};
+  translations[lang].bowOutlineColor = value;
+});
+
+  Object.assign(translations.hi, {
+  disclaimerTitle: "बैले प्रशिक्षण के बारे में",
+  disclaimerText: "Ballet with S. पेशेवर बैले प्रशिक्षण का पूरक है, उसका विकल्प नहीं। यह घर पर अभ्यास, पुनरावृत्ति और कलात्मक विकास के लिए अतिरिक्त संसाधन प्रदान करता है। हमेशा अपनी क्षमता के अनुसार अभ्यास करें और योग्य बैले शिक्षक से मार्गदर्शन लें।",
+  personalisation: "वैयक्तिकरण स्टूडियो",
+  personalisationDesc: "बैले की इस छोटी सी दुनिया को अपना बनाएँ।",
+  personalise: "अनुकूलित करें",
+  sparkles: "चमक",
+  enableSparkles: "चमक सक्रिय करें",
+  sparkleColor: "चमक का रंग",
+  sparkleGlow: "आंतरिक आभा",
+  sparkleGlowOuter: "बाहरी आभा",
+  restoreDefaults: "मूल सेटिंग्स बहाल करें",
+  preferencesSaved: "आपकी प्राथमिकताएँ सहेज ली गई हैं।",
+  contact: "मुझसे संपर्क करें",
+  contactDesc: "प्रश्नों, सुझावों और बैले से संबंधित पूछताछ के लिए।",
+  email: "ईमेल",
+  train: "अभ्यास करें",
+  create: "रचना करें",
+  discover: "खोजें",
+  learn: "सीखें",
+  listen: "सुनें",
+  grow: "आगे बढ़ें",
+  reflect: "चिंतन करें",
+  plan: "योजना बनाएँ",
+  practiceDesc: "वार्म-अप, बार, सेंटर और रिकवरी।",
+  atelierDesc: "अपने अभ्यास क्रम और कक्षाएँ तैयार करें।",
+  dictionaryDesc: "शास्त्रीय बैले की शब्दावली जानें।",
+  classroomDesc: "प्रश्नोत्तरी, शब्दावली और तकनीक की पुनरावृत्ति।",
+  musicDesc: "संगीतात्मकता, लय, गति और गिनती।",
+  journalDesc: "अपनी व्यक्तिगत बैले यात्रा दर्ज करें।",
+  notesDesc: "अपने सुधार, खोज और प्रेरणाएँ सहेजें।",
+  plannerDesc: "अपनी कक्षाएँ, अभ्यास सत्र और अनुस्मारक व्यवस्थित करें।",
+  welcome: "अपने स्टूडियो में आपका स्वागत है",
+  welcomeDesc: "हर नर्तक, हर पद्धति और यात्रा के हर चरण के लिए एक स्थान।",
+  home: "मुखपृष्ठ",
+  language: "भाषा",
+  subtitle: "शास्त्रीय बैले की कला",
+  tagline: "लावण्य · ज्ञान · कलात्मकता",
+  practice: "निर्देशित अभ्यास",
+  atelier: "अभ्यास संयोजन स्टूडियो",
+  dictionary: "बैले शब्दकोश",
+  classroom: "बैले कक्षा",
+  music: "संगीत स्टूडियो",
+  journal: "मेरी बैले डायरी"
+});
+
+Object.assign(translations.th, {
+  disclaimerTitle: "ข้อแนะนำเกี่ยวกับการฝึกบัลเลต์",
+  disclaimerText: "Ballet with S. ออกแบบมาเพื่อเสริมการเรียนบัลเลต์กับผู้เชี่ยวชาญ ไม่ใช่เพื่อทดแทนการเรียน โดยมีสื่อเพิ่มเติมสำหรับการฝึกที่บ้าน การทบทวน และการพัฒนาด้านศิลปะ ควรฝึกตามความสามารถของตนเองและขอคำแนะนำจากครูบัลเลต์ที่มีคุณสมบัติเหมาะสม",
+  personalisation: "สตูดิโอปรับแต่งส่วนตัว",
+  personalisationDesc: "สร้างโลกบัลเลต์เล็ก ๆ แห่งนี้ให้เป็นของคุณเอง",
+  personalise: "ปรับแต่ง",
+  sparkles: "ประกายระยิบระยับ",
+  enableSparkles: "เปิดใช้งานประกาย",
+  sparkleColor: "สีประกาย",
+  sparkleGlow: "แสงเรืองด้านใน",
+  sparkleGlowOuter: "แสงเรืองด้านนอก",
+  restoreDefaults: "คืนค่าเริ่มต้น",
+  preferencesSaved: "บันทึกการตั้งค่าของคุณแล้ว",
+  contact: "ติดต่อฉัน",
+  contactDesc: "สำหรับคำถาม ข้อเสนอแนะ และเรื่องเกี่ยวกับบัลเลต์",
+  email: "อีเมล",
+  train: "ฝึกฝน",
+  create: "สร้างสรรค์",
+  discover: "ค้นพบ",
+  learn: "เรียนรู้",
+  listen: "รับฟัง",
+  grow: "พัฒนา",
+  reflect: "ทบทวน",
+  plan: "วางแผน",
+  practiceDesc: "อบอุ่นร่างกาย บาร์ เซ็นเตอร์ และฟื้นฟูร่างกาย",
+  atelierDesc: "ออกแบบชุดท่าฝึกและคลาสของคุณเอง",
+  dictionaryDesc: "สำรวจคำศัพท์บัลเลต์คลาสสิก",
+  classroomDesc: "แบบทดสอบ คำศัพท์ และการทบทวนเทคนิค",
+  musicDesc: "ความเป็นดนตรี จังหวะ ความเร็ว และการนับจังหวะ",
+  journalDesc: "บันทึกเส้นทางบัลเลต์ของคุณ",
+  notesDesc: "เก็บบันทึกคำแนะนำแก้ไข สิ่งที่ค้นพบ และแรงบันดาลใจ",
+  plannerDesc: "จัดตารางเรียน การฝึกซ้อม และการแจ้งเตือน",
+  welcome: "ยินดีต้อนรับสู่สตูดิโอของคุณ",
+  welcomeDesc: "พื้นที่สำหรับนักเต้นทุกคน ทุกแนวทาง และทุกช่วงของการเดินทาง",
+  home: "หน้าหลัก",
+  language: "ภาษา",
+  subtitle: "ศิลปะแห่งบัลเลต์คลาสสิก",
+  tagline: "ความสง่างาม · ความรู้ · ศิลปะ",
+  practice: "การฝึกแบบมีคำแนะนำ",
+  atelier: "สตูดิโอสร้างชุดท่าฝึก",
+  dictionary: "พจนานุกรมบัลเลต์",
+  classroom: "ห้องเรียนบัลเลต์",
+  music: "สตูดิโอดนตรี",
+  journal: "บันทึกบัลเลต์ของฉัน"
 });
   if (document.readyState === "loading") {
     document.addEventListener(
