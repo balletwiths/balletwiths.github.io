@@ -1592,21 +1592,63 @@ white-space: normal;
 </section>
 
 <footer>
- <button id="homeButton" type="button"
-  aria-label="Return to homepage"
-  onclick="showPage('home')"
-  style="display:block; margin:0 auto 8px; background:none; border:none; color:var(--burgundy); padding:8px; cursor:pointer;">
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M3 10 L12 3 L21 10 M5 9 V21 H10 V14 H14 V21 H19 V9"/>
-  </svg>
-</button>
+<div id="footerNavigation">
+  <button id="returnButton" type="button"
+    aria-label="Return to previous page"
+    onclick="returnToPreviousPage()">
+    <svg width="26" height="26" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <path d="M19 12H5 M12 5L5 12L12 19"/>
+    </svg>
+  </button>
+
+  <button id="homeButton" type="button"
+    aria-label="Return to homepage"
+    onclick="showPage('home')">
+    <svg width="26" height="26" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 10 L12 3 L21 10 M5 9 V21 H10 V14 H14 V21 H19 V9"/>
+    </svg>
+  </button>
+</div>
+
 <style>
-  body:has(#home.active) #homeButton {
-    display:none !important;
+  #footerNavigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    margin: 0 auto 8px;
+  }
+
+  #footerNavigation button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: var(--burgundy);
+    padding: 8px;
+    cursor: pointer;
+  }
+
+  body:has(#home.active) #footerNavigation {
+    display: none !important;
   }
 </style>
   <span role="img" aria-label="Yours, S." style="display:inline-block; width:160px; max-width:80%; background:var(--burgundy); mask:url('yours-s.burgundy.png') center / contain no-repeat; -webkit-mask:url('yours-s.burgundy.png') center / contain no-repeat; height:80px;"></span>
-
+<div id="trainingDisclaimer" style="max-width:480px; margin:24px auto 10px; padding:16px 10px; border-top:1px solid #D8BEC6; text-align:center; font-family:'Cormorant Garamond',serif; font-style:normal;">
+  <h4 data-i18n="disclaimerTitle" style="font-size:18px; font-weight:600; color:var(--burgundy); margin:0 0 8px;">
+    A note on ballet training
+  </h4>
+  <p data-i18n="disclaimerText" style="font-size:15px; line-height:1.5; color:var(--text); margin:0;">
+    Ballet with S. is designed to complement professional ballet instruction, not replace it. It provides supplementary resources for home practice, revision and artistic development. Always practise within your abilities and seek guidance from a qualified ballet teacher.
+  </p>
+</div>
 </footer>
  
 </main>
@@ -1638,12 +1680,18 @@ function showPage(id, updateUrl = true) {
   document.getElementById(id).classList.add('active');
 
   if (updateUrl && location.hash !== '#' + id) {
-    history.pushState(null, '', '#' + id);
+    history.pushState({ balletNavigation: true }, '', '#' + id);
   }
 
   window.scrollTo(0, 0);
 }
-
+function returnToPreviousPage() {
+  if (history.state && history.state.balletNavigation) {
+    history.back();
+  } else {
+    showPage('home');
+  }
+}
 window.addEventListener('hashchange', () => {
   showPage(location.hash.slice(1) || 'home', false);
 });
