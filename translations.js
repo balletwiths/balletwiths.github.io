@@ -1751,6 +1751,63 @@ Object.assign(translations.th, {
   music: "สตูดิโอดนตรี",
   journal: "บันทึกบัลเลต์ของฉัน"
 });
+
+  const decorationKeys = [
+  "ornamentOutline",
+  "rosePetalColor",
+  "roseLeafColor",
+  "roseOutlineColor",
+  "bowColor",
+  "decorativeLace",
+  "originalLace",
+  "laceColor",
+  "floralLace",
+  "scallopedLace"
+];
+
+const decorationTranslations = {
+  en: ["Shoe outline", "Rose petals", "Rose leaves", "Rose outline", "Bow colour", "Decorative lace", "Original lace", "Lace colour", "Floral lace", "Scalloped lace"],
+
+  de: ["Schuhkontur", "Rosenblütenblätter", "Rosenblätter", "Rosenkontur", "Schleifenfarbe", "Dekorative Spitze", "Originalspitze", "Spitzenfarbe", "Blumenspitze", "Spitze mit Bogenrand"],
+
+  es: ["Contorno del zapato", "Pétalos de rosa", "Hojas de rosa", "Contorno de la rosa", "Color del lazo", "Encaje decorativo", "Encaje original", "Color del encaje", "Encaje floral", "Encaje festoneado"],
+
+  fr: ["Contour du chausson", "Pétales de rose", "Feuilles de rose", "Contour de la rose", "Couleur du nœud", "Dentelle décorative", "Dentelle originale", "Couleur de la dentelle", "Dentelle florale", "Dentelle festonnée"],
+
+  it: ["Contorno della scarpetta", "Petali di rosa", "Foglie di rosa", "Contorno della rosa", "Colore del fiocco", "Pizzo decorativo", "Pizzo originale", "Colore del pizzo", "Pizzo floreale", "Pizzo smerlato"],
+
+  nl: ["Schoencontour", "Rozenblaadjes", "Rozenbladeren", "Rozencontour", "Strikkleur", "Decoratief kant", "Origineel kant", "Kleur van het kant", "Bloemenkant", "Geschulpt kant"],
+
+  pl: ["Kontur baletki", "Płatki róży", "Liście róży", "Kontur róży", "Kolor kokardy", "Koronka dekoracyjna", "Oryginalna koronka", "Kolor koronki", "Koronka kwiatowa", "Koronka z falistym brzegiem"],
+
+  pt: ["Contorno da sapatilha", "Pétalas de rosa", "Folhas de rosa", "Contorno da rosa", "Cor do laço", "Renda decorativa", "Renda original", "Cor da renda", "Renda floral", "Renda recortada"],
+
+  tr: ["Bale ayakkabısı konturu", "Gül taç yaprakları", "Gül yaprakları", "Gül konturu", "Fiyonk rengi", "Dekoratif dantel", "Orijinal dantel", "Dantel rengi", "Çiçekli dantel", "Dilimli kenarlı dantel"],
+
+  ru: ["Контур пуантов", "Лепестки розы", "Листья розы", "Контур розы", "Цвет банта", "Декоративное кружево", "Исходное кружево", "Цвет кружева", "Цветочное кружево", "Кружево с фестонами"],
+
+  uk: ["Контур пуантів", "Пелюстки троянди", "Листя троянди", "Контур троянди", "Колір банта", "Декоративне мереживо", "Початкове мереживо", "Колір мережива", "Квіткове мереживо", "Мереживо з фестонами"],
+
+  ar: ["حدود حذاء الباليه", "بتلات الوردة", "أوراق الوردة", "حدود الوردة", "لون الفيونكة", "دانتيل زخرفي", "الدانتيل الأصلي", "لون الدانتيل", "دانتيل مزهر", "دانتيل بحواف متموجة"],
+
+  zh: ["舞鞋轮廓", "玫瑰花瓣", "玫瑰叶片", "玫瑰轮廓", "蝴蝶结颜色", "装饰蕾丝", "原始蕾丝", "蕾丝颜色", "花卉蕾丝", "波浪边蕾丝"],
+
+  ja: ["シューズの輪郭", "バラの花びら", "バラの葉", "バラの輪郭", "リボンの色", "装飾レース", "オリジナルレース", "レースの色", "花柄レース", "スカラップレース"],
+
+  ko: ["발레 슈즈 윤곽선", "장미 꽃잎", "장미 잎", "장미 윤곽선", "리본 색상", "장식 레이스", "기본 레이스", "레이스 색상", "꽃무늬 레이스", "물결 가장자리 레이스"],
+
+  hi: ["बैले जूते की बाहरी रेखा", "गुलाब की पंखुड़ियाँ", "गुलाब की पत्तियाँ", "गुलाब की बाहरी रेखा", "रिबन का रंग", "सजावटी लेस", "मूल लेस", "लेस का रंग", "फूलों वाली लेस", "लहरदार किनारे वाली लेस"],
+
+  th: ["เส้นขอบรองเท้าบัลเลต์", "กลีบกุหลาบ", "ใบกุหลาบ", "เส้นขอบดอกกุหลาบ", "สีโบ", "ลูกไม้ตกแต่ง", "ลูกไม้แบบดั้งเดิม", "สีลูกไม้", "ลูกไม้ลายดอกไม้", "ลูกไม้ขอบหยัก"]
+};
+
+Object.entries(decorationTranslations).forEach(([lang, values]) => {
+  translations[lang] = translations[lang] || {};
+
+  decorationKeys.forEach((key, index) => {
+    translations[lang][key] = values[index];
+  });
+});
   if (document.readyState === "loading") {
     document.addEventListener(
       "DOMContentLoaded", initialise
