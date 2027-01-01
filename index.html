@@ -7,8 +7,8 @@
 <title>Ballet with S</title>
 <script src="dancer-model.js?v=2" defer></script>
 <script src="dressing-room.js?v=8" defer></script>
-<script src="translations.js?v=20" defer></script>
-<script src="personalisation.js?v=20" defer></script>
+<script src="translations.js?v=21" defer></script>
+<script src="personalisation.js?v=21" defer></script>
 <script src="music-player.js?v=2" defer></script>
  <style>
  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
@@ -3306,5 +3306,72 @@ document.querySelectorAll(
     });
 })();
 </script>
+ <script>
+(function () {
+  document.addEventListener('pointerdown', function (event) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const mode = document.body.dataset.touchEffects || 'sparkles';
+
+    if (mode === 'off') return;
+
+    function createEffect(isFeather) {
+      const effect = document.createElement(
+        isFeather ? 'img' : 'span'
+      );
+
+      if (isFeather) {
+        effect.src = 'swan-feather.png';
+        effect.alt = '';
+      } else {
+        effect.textContent = '✦';
+      }
+
+      effect.setAttribute('aria-hidden', 'true');
+
+      effect.style.cssText = `
+        position: fixed;
+        left: ${event.clientX}px;
+        top: ${event.clientY}px;
+        pointer-events: none;
+        z-index: 99999;
+        width: ${isFeather ? 32 : 24}px;
+        font-size: 24px;
+        font-family: 'Cormorant Garamond', serif;
+        color: var(--sparkle-color, #FFF9E5);
+        text-shadow:
+          0 0 6px var(--sparkle-glow, #FFD98A),
+          0 0 12px var(--sparkle-glow-outer, #E8B85C);
+      `;
+
+      document.body.appendChild(effect);
+
+      const animation = effect.animate([
+        {
+          opacity: 1,
+          transform: 'translate(-50%, -50%) scale(0.5)'
+        },
+        {
+          opacity: 0,
+          transform: `translate(${Math.random() * 60 - 30}px, -65px) rotate(35deg) scale(1.2)`
+        }
+      ], {
+        duration: isFeather ? 1300 : 800,
+        easing: 'ease-out'
+      });
+
+      animation.onfinish = () => effect.remove();
+    }
+
+    if (mode === 'sparkles' || mode === 'both') {
+      createEffect(false);
+    }
+
+    if (mode === 'feathers' || mode === 'both') {
+      createEffect(true);
+    }
+  }, { passive: true });
+})();
+ </script>
 </body>
 </html>
