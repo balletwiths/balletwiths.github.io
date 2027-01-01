@@ -622,7 +622,7 @@ border-radius: 0;
   display: block;
 }
 
- #home .home-carousel {
+:is(#home, #contact) .home-carousel {
   display: flex;
   flex-wrap: nowrap;
   gap: 16px;
@@ -632,11 +632,11 @@ border-radius: 0;
   scrollbar-width: none;
 }
 
-#home .home-carousel::-webkit-scrollbar {
+:is(#home, #contact) .home-carousel::-webkit-scrollbar {
   display: none;
 }
 
-#home .home-carousel .tile {
+:is(#home, #contact) .home-carousel .tile {
   flex: 0 0 78%;
   min-width: 0;
   scroll-snap-align: start;
@@ -672,7 +672,7 @@ border-radius: 0;
   padding-bottom: 0;
 }
 
-#home .home-carousel {
+:is(#home, #contact) .home-carousel {
   padding: 8px 11% 5px;
   scroll-padding-inline: 11%;
 }
@@ -1045,9 +1045,9 @@ white-space: normal;
 
 <p data-i18n="contactDesc" style="text-align:center;">For questions, suggestions and ballet-related enquiries.</p>
 
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;">
+<div class="grid home-carousel">
 
-  <a href="https://www.instagram.com/ballet.with.s/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="background:var(--pink);border:1px solid #B99BA5;border-radius:6px;box-shadow:inset 0 0 0 5px var(--pink),inset 0 0 0 6px #B99BA5;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;color:var(--burgundy);text-decoration:none;">
+<a  class="tile" href="https://www.instagram.com/ballet.with.s/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="background:var(--pink);border:1px solid #B99BA5;border-radius:6px;box-shadow:inset 0 0 0 5px var(--pink),inset 0 0 0 6px #B99BA5;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;color:var(--burgundy);text-decoration:none;">
 
     <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
       <rect x="3" y="3" width="18" height="18" rx="5"/>
@@ -1061,7 +1061,7 @@ white-space: normal;
 
   </a>
 
-  <a href="mailto:balletwith.s@gmail.com" aria-label="Email" style="background:var(--pink);border:1px solid #B99BA5;border-radius:6px;box-shadow:inset 0 0 0 5px var(--pink),inset 0 0 0 6px #B99BA5;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;color:var(--burgundy);text-decoration:none;">
+ <a class="tile" href="mailto:balletwith.s@gmail.com" aria-label="Email" style="background:var(--pink);border:1px solid #B99BA5;border-radius:6px;box-shadow:inset 0 0 0 5px var(--pink),inset 0 0 0 6px #B99BA5;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;color:var(--burgundy);text-decoration:none;">
 
     <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect x="2" y="4" width="20" height="16" rx="2"/>
@@ -2459,7 +2459,7 @@ renderSaved();
 
  <script>
 document.querySelectorAll(
-  '#home .home-carousel, #practice .home-carousel, #conditioning .home-carousel'
+  '#home .home-carousel, #practice .home-carousel, #conditioning .home-carousel, #contact .home-carousel'
 ).forEach(function (carousel) {
 
   const cards = Array.from(carousel.querySelectorAll('.tile'));
@@ -2496,12 +2496,13 @@ document.querySelectorAll(
   new ResizeObserver(updateFocus).observe(carousel);
 
   updateFocus();
-});
+}); 
+  
  </script>
  <script>
 (function () {
   const cards = document.querySelectorAll(
-    '#home .home-carousel .tile, #practice .home-carousel .tile, #conditioning .home-carousel .tile'
+    '#home .home-carousel .tile, #practice .home-carousel .tile, #conditioning .home-carousel .tile, #contact .home-carousel .tile'
   );
 
   const positions = [
