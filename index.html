@@ -1006,9 +1006,15 @@ html[data-ornament="pointe-shoes"] .tile::after {
 <aside id="slideMenu" aria-label="Main navigation">
  <button type="button" id="menuClose" aria-label="Close navigation menu">×</button>
   <h2 style="text-align:center;">
-  <img src="ballet-with-s.ivory.png"
-       alt="Ballet with S."
-       style="width:100%; max-width:240px; height:auto; filter:brightness(0) saturate(100%) invert(34%) sepia(24%) saturate(1300%) hue-rotate(293deg);">
+  <span role="img" aria-label="Ballet with S."
+  style="display:inline-block;
+    width:100%;
+    max-width:240px;
+    height:100px;
+    background:var(--burgundy);
+    mask:url('ballet-with-s.ivory.png') center / contain no-repeat;
+    -webkit-mask:url('ballet-with-s.ivory.png') center / contain no-repeat;">
+</span>
   </h2>
 
   <button data-i18n="home" onclick="showPage('home')">Home</button>
