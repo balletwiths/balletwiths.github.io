@@ -5,6 +5,7 @@
 
   const defaults = {
     sparkles: true,
+touchEffects: 'sparkles',
     sparkleColor: '#FFF9E5',
     sparkleGlow: '#FFD98A',
     sparkleGlowOuter: '#E8B85C',
@@ -45,7 +46,7 @@ laceColor: '#EFD9DF'
       'sparkles-off',
       !settings.sparkles
     );
-
+    document.body.dataset.touchEffects = settings.touchEffects || 'sparkles';
     const root = document.documentElement;
 root.style.setProperty('--burgundy', settings.themePrimary);
 root.style.setProperty('--ivory', settings.themeBackground);
@@ -162,7 +163,9 @@ root.style.setProperty('--lace-color', settings.laceColor);
 
     if (name === 'sparkles') {
   if (typeof value !== 'boolean') return;
-} else if (name === 'ornamentType') {
+    } else if (name === 'touchEffects') {
+      if (!['off', 'sparkles', 'feathers', 'both'].includes(value)) return;
+    } else if (name === 'ornamentType') {
   if (!['pointe-shoes', 'rose', 'bow', 'none'].includes(value)) return;
 } else if (name === 'laceStyle') {
   if (!['original', 'floral', 'scalloped', 'none'].includes(value)) return;
@@ -204,7 +207,15 @@ function buildPersonalisationControls() {
         <input type="checkbox" id="sparklesToggle">
         <span data-i18n="enableSparkles">Enable sparkles</span>
       </label>
-
+        <p>
+          <label for="touchEffects" data-i18n="touchEffects">Touch Effects</label>
+          <select id="touchEffects" style="font-family:inherit;">
+            <option value="off" data-i18n="touchEffectsOff">None</option>
+            <option value="sparkles" data-i18n="touchEffectsSparkles">Sparkles</option>
+            <option value="feathers" data-i18n="touchEffectsFeathers">Swan feathers</option>
+            <option value="both" data-i18n="touchEffectsBoth">Sparkles &amp; swan feathers</option>
+          </select>
+        </p>
       <p>
         <label for="sparkleColor" data-i18n="sparkleColor">Sparkle colour</label>
         <input type="color" id="sparkleColor">
@@ -331,7 +342,7 @@ function buildPersonalisationControls() {
 
   function syncControls() {
     toggle.checked = settings.sparkles;
-
+    document.getElementById('touchEffects').value = settings.touchEffects;
     [
   'sparkleColor',
   'sparkleGlow',
@@ -361,7 +372,9 @@ function buildPersonalisationControls() {
   toggle.addEventListener('change', function () {
     updateSetting('sparkles', toggle.checked);
   });
-
+  document.getElementById('touchEffects').addEventListener('change', function () {
+    updateSetting('touchEffects', this.value);
+  });
   [
   'sparkleColor',
   'sparkleGlow',
@@ -1165,9 +1178,9 @@ if (!selectedPreset) {
 
 settings = {
   ...defaults,
-  ...selectedPreset
+  ...selectedPreset,
+  touchEffects: settings.touchEffects
 };
-
 const appliedPresetName = readySelect.value;
 
 localStorage.setItem(
@@ -1280,7 +1293,11 @@ savedActions.appendChild(
 
     if (!preset) return;
 
-    settings = { ...defaults, ...preset };
+    settings = {
+  ...defaults,
+  ...preset,
+  touchEffects: settings.touchEffects
+};
     refreshStudio();
 applySettings();
 saveSettings();
