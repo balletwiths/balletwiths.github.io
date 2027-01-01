@@ -1030,9 +1030,15 @@ html[data-ornament="pointe-shoes"] .tile::after {
 <div id="languagePanel" hidden>
   <button type="button" id="languageClose" aria-label="Close language menu">×</button>
 <div style="text-align:center;">
-  <img src="ballet-with-s.ivory.png"
-       alt="Ballet with S."
-       style="width:100%; max-width:240px; height:auto; filter:brightness(0) saturate(100%) invert(34%) sepia(24%) saturate(1300%) hue-rotate(293deg);">
+<span role="img" aria-label="Ballet with S."
+  style="display:inline-block;
+    width:100%;
+    max-width:240px;
+    height:100px;
+    background:var(--burgundy);
+    mask:url('ballet-with-s.ivory.png') center / contain no-repeat;
+    -webkit-mask:url('ballet-with-s.ivory.png') center / contain no-repeat;">
+</span>
 </div>
 
   <div id="languageList"></div>
