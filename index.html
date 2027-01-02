@@ -1930,7 +1930,158 @@ html[data-ornament="pointe-shoes"] .tile::after {
       </button>
 
     </div>
+<div id="accountRegister" hidden>
 
+  <p class="account-welcome" data-i18n="registrationWelcome">
+    Your journey begins here.
+  </p>
+
+  <form id="registerForm">
+
+    <label for="registerEmail" data-i18n="emailAddress">
+      Email address
+    </label>
+
+    <input type="email"
+           id="registerEmail"
+           autocomplete="email"
+           required>
+
+    <label for="registerPassword" data-i18n="password">
+      Password
+    </label>
+
+    <div class="account-password">
+      <input type="password"
+             id="registerPassword"
+             autocomplete="new-password"
+             minlength="8"
+             required>
+
+      <button type="button"
+              id="toggleRegisterPassword"
+              class="account-password-toggle"
+              aria-label="Show password"
+              data-i18n-aria="showPassword">
+        <svg viewBox="0 0 24 24"
+             width="20"
+             height="20"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5"
+             aria-hidden="true">
+          <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+    </div>
+
+    <label for="confirmRegisterPassword" data-i18n="confirmPassword">
+      Confirm password
+    </label>
+
+    <div class="account-password">
+      <input type="password"
+             id="confirmRegisterPassword"
+             autocomplete="new-password"
+             minlength="8"
+             required>
+
+      <button type="button"
+              id="toggleConfirmPassword"
+              class="account-password-toggle"
+              aria-label="Show password"
+              data-i18n-aria="showPassword">
+        <svg viewBox="0 0 24 24"
+             width="20"
+             height="20"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5"
+             aria-hidden="true">
+          <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+    </div>
+
+    <p data-i18n="passwordRequirements">
+      Use at least 8 characters.
+    </p>
+
+    <button type="submit"
+            class="account-primary-button"
+            data-i18n="createAccount"
+            disabled>
+      Create an account
+    </button>
+
+  </form>
+
+  <div class="account-divider"></div>
+
+  <button type="button"
+          id="registerBackButton"
+          class="account-secondary-button"
+          data-i18n="backToSignIn">
+    Return to sign in
+  </button>
+
+</div>
+
+<div id="accountVerification" hidden>
+
+  <p class="account-welcome" data-i18n="verifyEmail">
+    Verify your email address
+  </p>
+
+  <p data-i18n="verificationInstructions">
+    Please enter the six-digit verification code sent to your email address.
+  </p>
+
+  <p id="verificationEmail"></p>
+
+  <form id="verificationForm">
+
+    <label for="verificationCode" data-i18n="verificationCode">
+      Verification code
+    </label>
+
+    <input type="text"
+           id="verificationCode"
+           inputmode="numeric"
+           autocomplete="one-time-code"
+           maxlength="6"
+           minlength="6"
+           pattern="[0-9]{6}"
+           required>
+
+    <button type="submit"
+            class="account-primary-button"
+            data-i18n="verifyAccount"
+            disabled>
+      Verify account
+    </button>
+
+  </form>
+
+  <button type="button"
+          id="resendVerificationButton"
+          class="account-text-button"
+          data-i18n="resendCode">
+    Resend verification code
+  </button>
+
+  <div class="account-divider"></div>
+
+  <button type="button"
+          id="verificationBackButton"
+          class="account-secondary-button"
+          data-i18n="backToSignIn">
+    Return to sign in
+  </button>
+
+</div>
     <p id="accountMessage" role="status" aria-live="polite"></p>
 
     <div class="account-signature">
