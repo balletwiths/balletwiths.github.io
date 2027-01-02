@@ -192,7 +192,7 @@ function updateRegistrationButton() {
   const password = passwordInput.value;
   const confirmation = confirmInput.value;
 
-  const longEnough = password.length >= 8;
+  const longEnough = password.length >= 15;
   const passwordsMatch =
     password === confirmation && confirmation.length > 0;
 
