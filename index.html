@@ -1343,6 +1343,190 @@ html[data-ornament="pointe-shoes"] .tile::after {
   text-align: center;
   font-size: 16px;
 }
+  /* ACCOUNT STUDIO */
+
+#account {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+#account .account-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 460px;
+  margin: 24px auto;
+  padding: 28px 22px;
+  border: 6px double var(--burgundy);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--pink) 25%, transparent);
+  color: var(--burgundy);
+  text-align: center;
+  box-shadow: 0 4px 24px color-mix(in srgb, var(--burgundy) 10%, transparent);
+}
+
+#account h3 {
+  font-size: clamp(24px, 6vw, 32px);
+  font-weight: 500;
+  margin: 0;
+  color: var(--burgundy);
+}
+
+#account .account-ornament {
+  font-size: 30px;
+  line-height: 1;
+  margin: 12px auto 20px;
+  color: var(--burgundy);
+}
+
+#account p {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+#account .account-welcome {
+  font-style: italic;
+  margin-bottom: 24px;
+}
+
+#account form {
+  text-align: left;
+}
+
+#account label {
+  display: block;
+  font-size: 19px;
+  font-weight: 600;
+  margin: 18px 0 7px;
+  color: var(--burgundy);
+}
+
+#account input,
+#account button {
+  font-family: 'Cormorant Garamond', serif;
+  box-sizing: border-box;
+}
+
+#account input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  margin: 0;
+  border: 1px solid var(--burgundy);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--pink) 10%, var(--ivory, #fffaf5));
+  color: var(--burgundy);
+  font-size: 20px;
+  box-shadow: none;
+}
+
+#account input:focus {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 2px;
+}
+
+#account .account-password {
+  position: relative;
+}
+
+#account .account-password input {
+  padding-right: 48px;
+}
+
+#account .account-password-toggle {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  color: var(--burgundy);
+  cursor: pointer;
+}
+
+#account .account-text-button {
+  display: block;
+  width: auto;
+  margin: 12px 0 22px auto;
+  padding: 4px 0;
+  background: transparent;
+  border: none;
+  color: var(--burgundy);
+  font-size: 17px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#account .account-primary-button,
+#account .account-secondary-button {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  margin: 12px auto;
+  border: 1px solid var(--burgundy);
+  border-radius: 5px;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+#account .account-primary-button {
+  background: var(--burgundy);
+  color: var(--ivory, #fffaf5);
+}
+
+#account .account-secondary-button {
+  background: transparent;
+  color: var(--burgundy);
+}
+
+#account button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#account button:not(:disabled):hover {
+  opacity: 0.8;
+}
+
+#account .account-divider {
+  width: 75%;
+  height: 1px;
+  margin: 28px auto;
+  background: var(--burgundy);
+  opacity: 0.3;
+}
+
+#account #accountMessage {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+#account #accountMessage:empty {
+  display: none;
+}
+
+#account .account-signature {
+  margin: 24px auto 0;
+  text-align: center;
+}
+
+#account .account-signature span {
+  display: inline-block;
+  width: 100%;
+  max-width: 180px;
+  height: 85px;
+  background: var(--burgundy);
+  mask: url('yours-s.burgundy.png') center / contain no-repeat;
+  -webkit-mask: url('yours-s.burgundy.png') center / contain no-repeat;
+}
 </style>
 </head>
 <body>
@@ -1395,6 +1579,7 @@ html[data-ornament="pointe-shoes"] .tile::after {
 <button data-i18n="home" onclick="showPage('entrance')">Home</button>
 <button data-i18n="explore" onclick="showPage('home')">Explore</button>
  <button data-i18n="aboutMe" onclick="showPage('about')">About me</button>
+ <button data-i18n="myAccount" onclick="showPage('account')">My account</button>
 <button data-i18n="practice" onclick="showPage('practice')">Guided Practice</button>
 <button data-i18n="atelier" onclick="showPage('atelier')">The Combination Atelier</button>
 <button data-i18n="dictionary" onclick="showPage('dictionary')">Ballet Dictionary</button>
@@ -1661,6 +1846,103 @@ html[data-ornament="pointe-shoes"] .tile::after {
   </button>
 
 </section>
+ 
+<section id="account" class="page">
+
+  <h2 data-i18n="myAccount">My account</h2>
+
+  <div class="account-card">
+
+    <h3 data-i18n="accountHeading">Your studio account</h3>
+
+    <p class="account-ornament" aria-hidden="true">❦</p>
+
+    <div id="accountSignIn">
+
+      <p class="account-welcome" data-i18n="accountWelcome">
+        Welcome back, dancer.
+      </p>
+
+      <form id="signInForm">
+
+        <label for="signInEmail" data-i18n="emailAddress">
+          Email address
+        </label>
+
+        <input type="email"
+               id="signInEmail"
+               autocomplete="email"
+               required>
+
+        <label for="signInPassword" data-i18n="password">
+          Password
+        </label>
+
+        <div class="account-password">
+          <input type="password"
+                 id="signInPassword"
+                 autocomplete="current-password"
+                 required>
+
+          <button type="button"
+                  id="toggleSignInPassword"
+                  class="account-password-toggle"
+                  aria-label="Show password"
+                  data-i18n-aria="showPassword">
+            <svg viewBox="0 0 24 24"
+                 width="20"
+                 height="20"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+              <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+
+        <button type="button"
+                id="forgotPasswordButton"
+                class="account-text-button"
+                data-i18n="forgotPassword">
+          Forgot your password?
+        </button>
+
+        <button type="submit"
+                class="account-primary-button"
+                data-i18n="signIn"
+                disabled>
+          Sign in
+        </button>
+
+      </form>
+
+      <div class="account-divider"></div>
+
+      <p data-i18n="newToStudio">New to our studio?</p>
+
+      <button type="button"
+              id="createAccountButton"
+              class="account-secondary-button"
+              data-i18n="createAccount">
+        Create an account
+      </button>
+
+    </div>
+
+    <p id="accountMessage" role="status" aria-live="polite"></p>
+
+    <div class="account-signature">
+      <span role="img"
+            aria-label="Yours, S."></span>
+    </div>
+
+  </div>
+
+</section>
+
+
 <section id="about" class="page">
 
   <h2 data-i18n="aboutMe">About me</h2>
