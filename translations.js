@@ -1410,6 +1410,376 @@ Object.entries(dontShowAgainTranslations).forEach(([code, label]) => {
   if (!translations[code]) translations[code] = {};
   translations[code].dontShowAgain = label;
 });
+  const aboutKeys = [
+  "aboutMe",
+  "aboutHeading",
+  "aboutP1",
+  "aboutP2",
+  "aboutP3",
+  "aboutP4",
+  "aboutP5",
+  "aboutFreeHeading",
+  "aboutP6",
+  "aboutP7",
+  "aboutP8",
+  "aboutP9",
+  "aboutP10",
+  "aboutP11",
+  "aboutP12"
+];
+
+const aboutTranslations = {
+  en: [
+    "About me",
+    "The heart behind Ballet with S.",
+    "My ballet journey began in 2025.",
+    "I am an adult ballet student, still a beginner myself, with a deep love for classical ballet, its traditions, musicality, discipline and artistry.",
+    "I am not a professional dancer or a qualified ballet teacher. Like many of you, I am still learning, making mistakes, discovering new movements and celebrating the little achievements along the way.",
+    "Ballet with S. was born from my own experiences as a student and my desire to create a beautiful, organised and welcoming space dedicated entirely to classical ballet.",
+    "Rather than waiting until I had mastered the art, I decided to build something that could grow alongside me.",
+    "Why Ballet with S. is free",
+    "Ballet is already an expensive pursuit. Between classes, shoes, clothing, equipment and transportation, following our passion can come at a considerable cost.",
+    "I never wanted this little studio to become another financial obstacle between someone and something they love.",
+    "That is why Ballet with S. is completely free and ad-free. A quiet little corner of the world where we can learn without distractions, regardless of our financial circumstances or the language we speak.",
+    "This platform is intended to complement professional ballet instruction, never to replace it.",
+    "Wherever you are in your ballet journey, whether you are taking your very first steps or rediscovering a childhood dream, I hope you find something here that makes you feel welcome, encouraged and inspired to continue.",
+    "We do not have to be perfect to belong here. We simply have to love what we do.",
+    "We are learning together."
+  ],
+
+  de: [
+    "Über mich",
+    "Das Herz hinter Ballet with S.",
+    "Meine Ballettreise begann im Jahr 2025.",
+    "Ich bin eine erwachsene Ballettschülerin, selbst noch Anfängerin, mit einer tiefen Liebe zum klassischen Ballett, seinen Traditionen, seiner Musikalität, Disziplin und Kunstfertigkeit.",
+    "Ich bin weder professionelle Tänzerin noch ausgebildete Ballettlehrerin. Wie viele von euch lerne ich noch, mache Fehler, entdecke neue Bewegungen und freue mich über die kleinen Erfolge auf diesem Weg.",
+    "Ballet with S. entstand aus meinen eigenen Erfahrungen als Schülerin und meinem Wunsch, einen schönen, übersichtlichen und einladenden Ort zu schaffen, der ganz dem klassischen Ballett gewidmet ist.",
+    "Anstatt zu warten, bis ich diese Kunst beherrsche, beschloss ich, etwas aufzubauen, das mit mir wachsen kann.",
+    "Warum Ballet with S. kostenlos ist",
+    "Ballett ist bereits eine kostspielige Leidenschaft. Unterricht, Schuhe, Kleidung, Ausstattung und Fahrtkosten können sich zu erheblichen Ausgaben summieren.",
+    "Ich wollte nie, dass dieses kleine Studio zu einer weiteren finanziellen Hürde zwischen einem Menschen und seiner Leidenschaft wird.",
+    "Deshalb ist Ballet with S. vollkommen kostenlos und werbefrei. Ein ruhiger kleiner Ort auf dieser Welt, an dem wir unabhängig von unseren finanziellen Möglichkeiten oder unserer Sprache ungestört lernen können.",
+    "Diese Plattform soll professionellen Ballettunterricht ergänzen, niemals ersetzen.",
+    "Ganz gleich, wo ihr auf eurer Ballettreise steht, ob ihr eure ersten Schritte macht oder einen Kindheitstraum wiederentdeckt, ich hoffe, dass ihr hier etwas findet, das euch willkommen fühlen lässt, ermutigt und zum Weitermachen inspiriert.",
+    "Wir müssen nicht perfekt sein, um hier dazuzugehören. Wir müssen nur lieben, was wir tun.",
+    "Wir lernen gemeinsam."
+  ],
+
+  es: [
+    "Sobre mí",
+    "El corazón de Ballet with S.",
+    "Mi camino en el ballet comenzó en 2025.",
+    "Soy una estudiante adulta de ballet, todavía principiante, con un profundo amor por el ballet clásico, sus tradiciones, su musicalidad, su disciplina y su arte.",
+    "No soy bailarina profesional ni profesora de ballet titulada. Como muchos de vosotros, sigo aprendiendo, cometiendo errores, descubriendo nuevos movimientos y celebrando los pequeños logros del camino.",
+    "Ballet with S. nació de mis propias experiencias como estudiante y de mi deseo de crear un espacio hermoso, organizado y acogedor dedicado por completo al ballet clásico.",
+    "En lugar de esperar hasta dominar este arte, decidí construir algo que pudiera crecer conmigo.",
+    "Por qué Ballet with S. es gratuito",
+    "El ballet ya es una actividad costosa. Entre clases, zapatillas, ropa, material y transporte, seguir nuestra pasión puede suponer un gasto considerable.",
+    "Nunca quise que este pequeño estudio se convirtiera en otro obstáculo económico entre una persona y aquello que ama.",
+    "Por eso Ballet with S. es completamente gratuito y no contiene publicidad. Un pequeño rincón tranquilo del mundo donde podemos aprender sin distracciones, independientemente de nuestra situación económica o del idioma que hablamos.",
+    "Esta plataforma pretende complementar la enseñanza profesional del ballet, nunca sustituirla.",
+    "Estés donde estés en tu camino por el ballet, ya sea dando tus primeros pasos o redescubriendo un sueño de infancia, espero que encuentres aquí algo que te haga sentir bienvenido, te anime y te inspire a continuar.",
+    "No tenemos que ser perfectos para formar parte de este lugar. Solo tenemos que amar lo que hacemos.",
+    "Estamos aprendiendo juntos."
+  ],
+
+  fr: [
+    "À propos de moi",
+    "Le cœur de Ballet with S.",
+    "Mon parcours dans le ballet a commencé en 2025.",
+    "Je suis une élève adulte en danse classique, encore débutante, profondément attachée au ballet classique, à ses traditions, à sa musicalité, à sa discipline et à son art.",
+    "Je ne suis ni danseuse professionnelle ni professeure de danse classique diplômée. Comme beaucoup d’entre vous, je continue à apprendre, à faire des erreurs, à découvrir de nouveaux mouvements et à célébrer les petites réussites en chemin.",
+    "Ballet with S. est né de mes propres expériences d’élève et de mon désir de créer un espace beau, organisé et accueillant, entièrement consacré au ballet classique.",
+    "Plutôt que d’attendre de maîtriser cet art, j’ai décidé de créer quelque chose qui pourrait grandir avec moi.",
+    "Pourquoi Ballet with S. est gratuit",
+    "Le ballet est déjà une passion coûteuse. Entre les cours, les chaussons, les vêtements, le matériel et les déplacements, suivre notre passion peut représenter une dépense considérable.",
+    "Je n’ai jamais voulu que ce petit studio devienne un obstacle financier supplémentaire entre une personne et ce qu’elle aime.",
+    "C’est pourquoi Ballet with S. est entièrement gratuit et sans publicité. Un petit coin paisible du monde où nous pouvons apprendre sans distraction, quelles que soient nos ressources financières ou la langue que nous parlons.",
+    "Cette plateforme a pour vocation de compléter l’enseignement professionnel du ballet, jamais de le remplacer.",
+    "Où que vous en soyez dans votre parcours, que vous fassiez vos premiers pas ou que vous redécouvriez un rêve d’enfance, j’espère que vous trouverez ici de quoi vous sentir accueillis, encouragés et inspirés à poursuivre.",
+    "Nous n’avons pas besoin d’être parfaits pour avoir notre place ici. Il suffit d’aimer ce que nous faisons.",
+    "Nous apprenons ensemble."
+  ],
+
+  it: [
+    "Chi sono",
+    "Il cuore di Ballet with S.",
+    "Il mio percorso nel balletto è iniziato nel 2025.",
+    "Sono un’allieva adulta di danza classica, ancora principiante, con un profondo amore per il balletto classico, le sue tradizioni, la musicalità, la disciplina e l’arte.",
+    "Non sono una ballerina professionista né un’insegnante di danza qualificata. Come molti di voi, sto ancora imparando, commettendo errori, scoprendo nuovi movimenti e celebrando i piccoli traguardi lungo il cammino.",
+    "Ballet with S. è nato dalle mie esperienze di allieva e dal desiderio di creare uno spazio bello, organizzato e accogliente, interamente dedicato al balletto classico.",
+    "Anziché aspettare di padroneggiare quest’arte, ho deciso di costruire qualcosa che potesse crescere insieme a me.",
+    "Perché Ballet with S. è gratuito",
+    "Il balletto è già una passione costosa. Tra lezioni, scarpette, abbigliamento, attrezzatura e trasporti, seguire la nostra passione può comportare spese considerevoli.",
+    "Non ho mai voluto che questo piccolo studio diventasse un ulteriore ostacolo economico tra una persona e ciò che ama.",
+    "Per questo Ballet with S. è completamente gratuito e privo di pubblicità. Un piccolo angolo tranquillo del mondo in cui possiamo imparare senza distrazioni, indipendentemente dalle nostre condizioni economiche o dalla lingua che parliamo.",
+    "Questa piattaforma è pensata per integrare l’insegnamento professionale del balletto, mai per sostituirlo.",
+    "Ovunque vi troviate nel vostro percorso, che stiate muovendo i primi passi o riscoprendo un sogno d’infanzia, spero che qui troviate qualcosa che vi faccia sentire accolti, incoraggiati e ispirati a continuare.",
+    "Non dobbiamo essere perfetti per appartenere a questo luogo. Dobbiamo semplicemente amare ciò che facciamo.",
+    "Impariamo insieme."
+  ],
+
+  nl: [
+    "Over mij",
+    "Het hart achter Ballet with S.",
+    "Mijn balletreis begon in 2025.",
+    "Ik ben een volwassen balletleerlinge, zelf nog een beginner, met een diepe liefde voor klassiek ballet, zijn tradities, muzikaliteit, discipline en artistieke expressie.",
+    "Ik ben geen professionele danseres of gediplomeerde balletdocente. Net als velen van jullie ben ik nog aan het leren, maak ik fouten, ontdek ik nieuwe bewegingen en vier ik onderweg de kleine successen.",
+    "Ballet with S. is ontstaan uit mijn eigen ervaringen als leerlinge en mijn wens om een mooie, overzichtelijke en uitnodigende plek te creëren die volledig in het teken staat van klassiek ballet.",
+    "In plaats van te wachten totdat ik deze kunst volledig beheerste, besloot ik iets te bouwen dat met mij mee kon groeien.",
+    "Waarom Ballet with S. gratis is",
+    "Ballet is al een kostbare bezigheid. Met lessen, balletschoenen, kleding, benodigdheden en reiskosten kan het volgen van onze passie behoorlijk duur zijn.",
+    "Ik heb nooit gewild dat deze kleine studio nog een financiële drempel zou vormen tussen iemand en datgene waarvan diegene houdt.",
+    "Daarom is Ballet with S. volledig gratis en reclamevrij. Een klein, rustig hoekje van de wereld waar we zonder afleiding kunnen leren, ongeacht onze financiële omstandigheden of de taal die we spreken.",
+    "Dit platform is bedoeld als aanvulling op professioneel balletonderwijs, nooit als vervanging daarvan.",
+    "Waar je je ook bevindt op jouw balletreis, of je nu je allereerste stappen zet of een kinderdroom herontdekt, ik hoop dat je hier iets vindt waardoor je je welkom, aangemoedigd en geïnspireerd voelt om verder te gaan.",
+    "We hoeven niet perfect te zijn om hier thuis te horen. We hoeven alleen maar te houden van wat we doen.",
+    "We leren samen."
+  ],
+
+  pl: [
+    "O mnie",
+    "Serce Ballet with S.",
+    "Moja przygoda z baletem rozpoczęła się w 2025 roku.",
+    "Jestem dorosłą uczennicą baletu, wciąż początkującą, głęboko zakochaną w balecie klasycznym, jego tradycjach, muzykalności, dyscyplinie i artyzmie.",
+    "Nie jestem zawodową tancerką ani wykwalifikowaną nauczycielką baletu. Podobnie jak wielu z was, wciąż się uczę, popełniam błędy, odkrywam nowe ruchy i cieszę się z małych osiągnięć.",
+    "Ballet with S. powstało z moich własnych doświadczeń jako uczennicy oraz pragnienia stworzenia pięknej, uporządkowanej i przyjaznej przestrzeni poświęconej wyłącznie baletowi klasycznemu.",
+    "Zamiast czekać, aż opanuję tę sztukę, postanowiłam stworzyć coś, co mogłoby rozwijać się razem ze mną.",
+    "Dlaczego Ballet with S. jest bezpłatne",
+    "Balet jest już kosztowną pasją. Zajęcia, obuwie, odzież, wyposażenie i dojazdy mogą wiązać się ze znacznymi wydatkami.",
+    "Nigdy nie chciałam, aby to małe studio stało się kolejną przeszkodą finansową między człowiekiem a tym, co kocha.",
+    "Dlatego Ballet with S. jest całkowicie bezpłatne i pozbawione reklam. To mały, spokojny zakątek świata, w którym możemy uczyć się bez rozpraszania uwagi, niezależnie od naszej sytuacji finansowej czy języka, którym mówimy.",
+    "Platforma ta ma uzupełniać profesjonalną naukę baletu, nigdy jej zastępować.",
+    "Niezależnie od tego, na jakim etapie baletowej drogi jesteście, czy stawiacie pierwsze kroki, czy odkrywacie na nowo marzenie z dzieciństwa, mam nadzieję, że znajdziecie tutaj coś, co pozwoli wam poczuć się mile widzianymi, doda odwagi i zainspiruje do dalszej nauki.",
+    "Nie musimy być doskonali, aby mieć tutaj swoje miejsce. Wystarczy kochać to, co robimy.",
+    "Uczymy się razem."
+  ],
+
+  pt: [
+    "Sobre mim",
+    "O coração de Ballet with S.",
+    "O meu percurso no ballet começou em 2025.",
+    "Sou uma aluna adulta de ballet, ainda principiante, com um profundo amor pelo ballet clássico, pelas suas tradições, musicalidade, disciplina e arte.",
+    "Não sou bailarina profissional nem professora de ballet qualificada. Tal como muitos de vocês, continuo a aprender, a cometer erros, a descobrir novos movimentos e a celebrar as pequenas conquistas ao longo do caminho.",
+    "Ballet with S. nasceu das minhas próprias experiências como aluna e do desejo de criar um espaço bonito, organizado e acolhedor, inteiramente dedicado ao ballet clássico.",
+    "Em vez de esperar até dominar esta arte, decidi construir algo que pudesse crescer comigo.",
+    "Por que Ballet with S. é gratuito",
+    "O ballet já é uma paixão dispendiosa. Entre aulas, sapatilhas, roupa, equipamento e transportes, seguir a nossa paixão pode representar uma despesa considerável.",
+    "Nunca quis que este pequeno estúdio se tornasse mais um obstáculo financeiro entre alguém e aquilo que ama.",
+    "É por isso que Ballet with S. é completamente gratuito e sem publicidade. Um pequeno recanto tranquilo do mundo onde podemos aprender sem distrações, independentemente da nossa situação financeira ou da língua que falamos.",
+    "Esta plataforma destina-se a complementar o ensino profissional de ballet, nunca a substituí-lo.",
+    "Onde quer que estejam no vosso percurso, quer estejam a dar os primeiros passos ou a redescobrir um sonho de infância, espero que encontrem aqui algo que vos faça sentir acolhidos, encorajados e inspirados a continuar.",
+    "Não precisamos de ser perfeitos para pertencer a este lugar. Basta amarmos aquilo que fazemos.",
+    "Estamos a aprender juntos."
+  ],
+
+  tr: [
+    "Hakkımda",
+    "Ballet with S.'in ardındaki kalp",
+    "Bale yolculuğum 2025 yılında başladı.",
+    "Ben yetişkin bir bale öğrencisiyim. Henüz başlangıç seviyesinde olmama rağmen klasik baleye, geleneklerine, müzikalitesine, disiplinine ve sanatına derin bir sevgi duyuyorum.",
+    "Profesyonel bir balerin ya da yetkin bir bale eğitmeni değilim. Birçoğunuz gibi ben de hâlâ öğreniyor, hatalar yapıyor, yeni hareketler keşfediyor ve yol boyunca küçük başarıların sevincini yaşıyorum.",
+    "Ballet with S., bir öğrenci olarak kendi deneyimlerimden ve tamamen klasik baleye adanmış, güzel, düzenli ve sıcak bir alan yaratma arzumdan doğdu.",
+    "Bu sanatta ustalaşmayı beklemek yerine benimle birlikte gelişebilecek bir şey inşa etmeye karar verdim.",
+    "Ballet with S. neden ücretsiz?",
+    "Bale zaten masraflı bir uğraş. Dersler, bale ayakkabıları, kıyafetler, ekipman ve ulaşım derken tutkumuzun peşinden gitmek oldukça maliyetli olabiliyor.",
+    "Bu küçük stüdyonun, bir insanla sevdiği şey arasında yeni bir maddi engel olmasını hiçbir zaman istemedim.",
+    "Bu nedenle Ballet with S. tamamen ücretsiz ve reklamsızdır. Maddi koşullarımız veya konuştuğumuz dil ne olursa olsun, dikkatimizi dağıtan unsurlar olmadan öğrenebileceğimiz, dünyanın küçük ve huzurlu bir köşesi.",
+    "Bu platform, profesyonel bale eğitimini tamamlamak amacıyla oluşturulmuştur; hiçbir zaman onun yerini almak için değil.",
+    "Bale yolculuğunuzun neresinde olursanız olun, ister ilk adımlarınızı atıyor ister bir çocukluk hayalinizi yeniden keşfediyor olun, umarım burada kendinizi hoş karşılanmış hissettiren, sizi cesaretlendiren ve devam etmeniz için ilham veren bir şey bulursunuz.",
+    "Buraya ait olmak için kusursuz olmamız gerekmiyor. Yaptığımız şeyi sevmemiz yeterli.",
+    "Birlikte öğreniyoruz."
+  ],
+
+  ru: [
+    "Обо мне",
+    "Сердце Ballet with S.",
+    "Мой путь в балете начался в 2025 году.",
+    "Я взрослая ученица балетной студии, пока ещё начинающая, с глубокой любовью к классическому балету, его традициям, музыкальности, дисциплине и искусству.",
+    "Я не профессиональная балерина и не дипломированный педагог по балету. Как и многие из вас, я продолжаю учиться, совершать ошибки, открывать для себя новые движения и радоваться маленьким достижениям на этом пути.",
+    "Ballet with S. родился из моего собственного опыта ученицы и желания создать красивое, организованное и уютное пространство, полностью посвящённое классическому балету.",
+    "Вместо того чтобы ждать, пока я овладею этим искусством, я решила создать нечто, что могло бы расти вместе со мной.",
+    "Почему Ballet with S. бесплатен",
+    "Балет сам по себе является дорогостоящим увлечением. Занятия, балетная обувь, одежда, оборудование и транспорт могут потребовать значительных расходов.",
+    "Я никогда не хотела, чтобы эта маленькая студия стала ещё одним финансовым препятствием между человеком и тем, что он любит.",
+    "Именно поэтому Ballet with S. совершенно бесплатен и не содержит рекламы. Маленький тихий уголок мира, где мы можем учиться, не отвлекаясь, независимо от нашего финансового положения или языка, на котором говорим.",
+    "Эта платформа призвана дополнять профессиональное обучение балету, но никогда не заменять его.",
+    "На каком бы этапе своего балетного пути вы ни находились, делаете ли вы первые шаги или вновь открываете для себя мечту детства, я надеюсь, что здесь вы почувствуете, что вам рады, обретёте поддержку и вдохновение продолжать.",
+    "Нам не нужно быть идеальными, чтобы быть здесь своими. Достаточно любить то, что мы делаем.",
+    "Мы учимся вместе."
+  ],
+
+  uk: [
+    "Про мене",
+    "Серце Ballet with S.",
+    "Мій шлях у балеті розпочався у 2025 році.",
+    "Я доросла учениця балетної студії, поки що початківиця, з глибокою любов’ю до класичного балету, його традицій, музикальності, дисципліни та мистецтва.",
+    "Я не професійна балерина й не дипломована викладачка балету. Як і багато хто з вас, я продовжую вчитися, припускатися помилок, відкривати нові рухи та радіти маленьким досягненням на цьому шляху.",
+    "Ballet with S. народився з мого власного досвіду учениці та бажання створити красивий, упорядкований і затишний простір, повністю присвячений класичному балету.",
+    "Замість того щоб чекати, доки я опаную це мистецтво, я вирішила створити щось, що могло б зростати разом зі мною.",
+    "Чому Ballet with S. безкоштовний",
+    "Балет уже сам по собі є дорогим захопленням. Заняття, балетне взуття, одяг, обладнання та транспорт можуть потребувати значних витрат.",
+    "Я ніколи не хотіла, щоб ця маленька студія стала ще однією фінансовою перешкодою між людиною і тим, що вона любить.",
+    "Саме тому Ballet with S. цілком безкоштовний і не містить реклами. Маленький тихий куточок світу, де ми можемо навчатися без відволікань, незалежно від нашого фінансового становища чи мови, якою розмовляємо.",
+    "Ця платформа покликана доповнювати професійне навчання балету, але ніколи не замінювати його.",
+    "На якому б етапі балетного шляху ви не перебували, чи робите ви перші кроки, чи знову відкриваєте для себе дитячу мрію, сподіваюся, що тут ви відчуєте, що вам раді, знайдете підтримку та натхнення продовжувати.",
+    "Нам не потрібно бути досконалими, щоб мати тут своє місце. Достатньо любити те, що ми робимо.",
+    "Ми навчаємося разом."
+  ]
+};
+  Object.assign(aboutTranslations, {
+  ar: [
+    "نبذة عني",
+    "القلب وراء Ballet with S.",
+    "بدأت رحلتي مع الباليه في عام 2025.",
+    "أنا طالبة باليه بالغة، وما زلت في مرحلة المبتدئين، وأحمل حباً عميقاً للباليه الكلاسيكي وتقاليده وموسيقاه وانضباطه وفنه.",
+    "لست راقصة محترفة ولا معلمة باليه مؤهلة. ومثل الكثيرين منكم، ما زلت أتعلم وأرتكب الأخطاء وأكتشف حركات جديدة وأحتفل بالإنجازات الصغيرة على طول الطريق.",
+    "ولد Ballet with S. من تجاربي الشخصية كطالبة ومن رغبتي في إنشاء مساحة جميلة ومنظمة ومرحبة مكرسة بالكامل للباليه الكلاسيكي.",
+    "بدلاً من الانتظار حتى أتقن هذا الفن، قررت أن أبني شيئاً يمكنه أن ينمو معي.",
+    "لماذا Ballet with S. مجاني",
+    "الباليه شغف مكلف بالفعل. فبين الدروس والأحذية والملابس والمعدات والمواصلات، قد يتطلب اتباع شغفنا نفقات كبيرة.",
+    "لم أرد يوماً أن يصبح هذا الاستوديو الصغير عقبة مالية أخرى بين الإنسان وما يحب.",
+    "لهذا فإن Ballet with S. مجاني تماماً وخالٍ من الإعلانات. إنه ركن صغير وهادئ من العالم يمكننا فيه التعلم دون تشتيت، بغض النظر عن ظروفنا المالية أو اللغة التي نتحدث بها.",
+    "تهدف هذه المنصة إلى استكمال تعليم الباليه الاحترافي، وليس إلى استبداله أبداً.",
+    "أينما كنتم في رحلتكم مع الباليه، سواء كنتم تخطون خطواتكم الأولى أو تعيدون اكتشاف حلم من أحلام الطفولة، آمل أن تجدوا هنا ما يشعركم بالترحيب والتشجيع ويلهمكم للاستمرار.",
+    "لا يجب أن نكون مثاليين حتى ننتمي إلى هذا المكان. يكفي أن نحب ما نفعله.",
+    "نحن نتعلم معاً."
+  ],
+
+  zh: [
+    "关于我",
+    "Ballet with S. 背后的初心",
+    "我的芭蕾之旅始于2025年。",
+    "我是一名成年芭蕾学员，目前仍处于初学阶段，却深深热爱古典芭蕾及其传统、音乐性、纪律与艺术魅力。",
+    "我不是职业舞者，也不是具备专业资质的芭蕾教师。和许多人一样，我仍在学习、犯错、探索新的动作，并为一路上的小小进步而欣喜。",
+    "Ballet with S. 源于我作为学员的亲身经历，以及创造一个美丽、有序、温馨且完全致力于古典芭蕾的空间的愿望。",
+    "与其等待自己完全掌握这门艺术，我决定创造一个能够与我共同成长的空间。",
+    "为什么 Ballet with S. 是免费的",
+    "芭蕾本身就是一项花费不菲的爱好。从课程、舞鞋、服装到器材和交通，追寻我们的热爱可能需要相当大的开支。",
+    "我从未希望这个小小的工作室成为人们与自己所热爱之事之间的又一道经济障碍。",
+    "因此，Ballet with S. 完全免费且没有广告。这是世界上一个宁静的小角落，无论经济状况如何，也无论使用何种语言，我们都可以在这里专心学习。",
+    "本平台旨在辅助专业芭蕾教学，而绝非取代它。",
+    "无论你正处于芭蕾之旅的哪个阶段，无论是迈出最初的步伐，还是重新拾起童年的梦想，我都希望你能在这里感受到欢迎与鼓励，并获得继续前行的灵感。",
+    "我们不必完美，也能在这里找到归属。只需要热爱自己所做的事。",
+    "我们一起学习。"
+  ],
+
+  ja: [
+    "私について",
+    "Ballet with S. に込めた想い",
+    "私のバレエの旅は2025年に始まりました。",
+    "私は大人になってからバレエを学び始めた、まだ初心者の生徒です。クラシックバレエとその伝統、音楽性、規律、芸術性を心から愛しています。",
+    "私はプロのダンサーでも、有資格のバレエ講師でもありません。皆さんの多くと同じように、今も学び、失敗し、新しい動きを発見しながら、小さな達成を喜んでいます。",
+    "Ballet with S. は、生徒としての私自身の経験と、クラシックバレエに捧げられた美しく整った温かな場所を作りたいという想いから生まれました。",
+    "この芸術を完全に習得するまで待つのではなく、自分とともに成長できるものを作ろうと決めました。",
+    "Ballet with S. が無料である理由",
+    "バレエはもともと費用のかかる趣味です。レッスン、シューズ、衣装、用具、交通費など、情熱を追い続けるにはかなりの費用がかかることがあります。",
+    "この小さなスタジオが、誰かとその人の愛するものとの間に、新たな経済的な壁を作ることは望んでいませんでした。",
+    "だからこそ、Ballet with S. は完全無料で、広告もありません。経済状況や話す言語に関係なく、気を散らされずに学べる、世界の小さな静かな片隅です。",
+    "このプラットフォームは専門的なバレエ指導を補うためのものであり、決してその代わりとなるものではありません。",
+    "バレエの旅のどの段階にいても、初めての一歩を踏み出す方も、幼い頃の夢を再び見つけた方も、ここで温かく迎えられ、励まされ、続けていく力を見つけられることを願っています。",
+    "ここに居場所を持つために、完璧である必要はありません。ただ、自分たちのしていることを愛していればいいのです。",
+    "私たちは一緒に学んでいます。"
+  ],
+
+  ko: [
+    "저에 대해",
+    "Ballet with S.에 담긴 마음",
+    "저의 발레 여정은 2025년에 시작되었습니다.",
+    "저는 아직 초보 단계에 있는 성인 발레 수강생으로, 클래식 발레와 그 전통, 음악성, 규율, 예술성을 깊이 사랑합니다.",
+    "저는 전문 무용수도, 자격을 갖춘 발레 강사도 아닙니다. 여러분 중 많은 분들처럼 저 역시 여전히 배우고, 실수하고, 새로운 동작을 발견하며 작은 성취를 기뻐하고 있습니다.",
+    "Ballet with S.는 학생으로서의 제 경험과 클래식 발레만을 위한 아름답고 체계적이며 따뜻한 공간을 만들고 싶다는 바람에서 탄생했습니다.",
+    "이 예술을 완전히 익힐 때까지 기다리기보다 저와 함께 성장할 수 있는 무언가를 만들기로 했습니다.",
+    "Ballet with S.가 무료인 이유",
+    "발레는 이미 비용이 많이 드는 취미입니다. 수업, 발레 슈즈, 의류, 장비, 교통비까지 우리의 열정을 이어가는 데 상당한 비용이 들 수 있습니다.",
+    "저는 이 작은 스튜디오가 누군가와 그 사람이 사랑하는 것 사이에 또 하나의 경제적 장벽이 되는 것을 원하지 않았습니다.",
+    "그래서 Ballet with S.는 완전히 무료이며 광고도 없습니다. 경제적 상황이나 사용하는 언어에 관계없이 방해받지 않고 배울 수 있는 세상의 작고 평온한 공간입니다.",
+    "이 플랫폼은 전문적인 발레 교육을 보완하기 위한 것이며, 결코 이를 대체하기 위한 것이 아닙니다.",
+    "발레 여정의 어느 단계에 있든, 첫걸음을 내딛고 있든 어린 시절의 꿈을 다시 발견하고 있든, 이곳에서 환영받는 느낌과 격려, 그리고 계속 나아갈 영감을 얻으시기를 바랍니다.",
+    "이곳에 함께하기 위해 완벽할 필요는 없습니다. 우리가 하는 일을 사랑하면 충분합니다.",
+    "우리는 함께 배우고 있습니다."
+  ],
+
+  hi: [
+    "मेरे बारे में",
+    "Ballet with S. के पीछे की भावना",
+    "मेरी बैले यात्रा 2025 में शुरू हुई।",
+    "मैं एक वयस्क बैले छात्रा हूँ और अभी शुरुआती स्तर पर हूँ। मुझे शास्त्रीय बैले, उसकी परंपराओं, संगीतात्मकता, अनुशासन और कलात्मकता से गहरा प्रेम है।",
+    "मैं न तो पेशेवर नृत्यांगना हूँ और न ही योग्य बैले शिक्षिका। आप में से कई लोगों की तरह मैं भी अभी सीख रही हूँ, गलतियाँ कर रही हूँ, नई मुद्राएँ और गतियाँ खोज रही हूँ तथा छोटी-छोटी उपलब्धियों का आनंद ले रही हूँ।",
+    "Ballet with S. का जन्म एक छात्रा के रूप में मेरे अपने अनुभवों और शास्त्रीय बैले को समर्पित एक सुंदर, सुव्यवस्थित और स्वागतपूर्ण स्थान बनाने की इच्छा से हुआ।",
+    "इस कला में पूरी तरह निपुण होने की प्रतीक्षा करने के बजाय मैंने कुछ ऐसा बनाने का निर्णय लिया जो मेरे साथ विकसित हो सके।",
+    "Ballet with S. निःशुल्क क्यों है",
+    "बैले पहले से ही एक महँगा शौक है। कक्षाओं, जूतों, कपड़ों, उपकरणों और आने-जाने के खर्च के कारण अपने जुनून को आगे बढ़ाना काफी महँगा हो सकता है।",
+    "मैं कभी नहीं चाहती थी कि यह छोटा-सा स्टूडियो किसी व्यक्ति और उसकी प्रिय चीज़ के बीच एक और आर्थिक बाधा बन जाए।",
+    "इसीलिए Ballet with S. पूरी तरह निःशुल्क और विज्ञापन-मुक्त है। दुनिया का एक छोटा-सा शांत कोना, जहाँ हम अपनी आर्थिक परिस्थितियों या भाषा की परवाह किए बिना, बिना किसी व्यवधान के सीख सकते हैं।",
+    "यह मंच पेशेवर बैले प्रशिक्षण का पूरक बनने के लिए है, उसका स्थान लेने के लिए नहीं।",
+    "आप अपनी बैले यात्रा के किसी भी पड़ाव पर हों, चाहे पहला कदम उठा रहे हों या बचपन के किसी सपने को फिर से खोज रहे हों, मुझे आशा है कि यहाँ आपको अपनापन, प्रोत्साहन और आगे बढ़ने की प्रेरणा मिलेगी।",
+    "यहाँ अपना स्थान पाने के लिए हमें पूर्ण होने की आवश्यकता नहीं है। हमें बस अपने काम से प्रेम होना चाहिए।",
+    "हम साथ मिलकर सीख रहे हैं।"
+  ],
+
+  th: [
+    "เกี่ยวกับฉัน",
+    "หัวใจเบื้องหลัง Ballet with S.",
+    "เส้นทางบัลเลต์ของฉันเริ่มต้นขึ้นในปี 2025",
+    "ฉันเป็นนักเรียนบัลเลต์วัยผู้ใหญ่ที่ยังอยู่ในระดับเริ่มต้น และมีความรักอย่างลึกซึ้งต่อบัลเลต์คลาสสิก ประเพณี ความเป็นดนตรี ระเบียบวินัย และศิลปะของบัลเลต์",
+    "ฉันไม่ใช่นักเต้นมืออาชีพหรือครูบัลเลต์ที่มีคุณวุฒิ เช่นเดียวกับหลาย ๆ คน ฉันยังคงเรียนรู้ ทำผิดพลาด ค้นพบการเคลื่อนไหวใหม่ ๆ และชื่นชมความสำเร็จเล็ก ๆ ระหว่างทาง",
+    "Ballet with S. เกิดจากประสบการณ์ของฉันในฐานะนักเรียน และความปรารถนาที่จะสร้างพื้นที่ที่สวยงาม เป็นระเบียบ และอบอุ่น ซึ่งอุทิศให้กับบัลเลต์คลาสสิกโดยเฉพาะ",
+    "แทนที่จะรอจนเชี่ยวชาญศิลปะแขนงนี้ ฉันตัดสินใจสร้างบางสิ่งที่สามารถเติบโตไปพร้อมกับฉันได้",
+    "เหตุใด Ballet with S. จึงเปิดให้ใช้ฟรี",
+    "บัลเลต์เป็นความหลงใหลที่มีค่าใช้จ่ายสูงอยู่แล้ว ทั้งค่าเรียน รองเท้า เสื้อผ้า อุปกรณ์ และการเดินทาง การทำตามความรักของเราอาจมีค่าใช้จ่ายไม่น้อย",
+    "ฉันไม่เคยต้องการให้สตูดิโอเล็ก ๆ แห่งนี้กลายเป็นอุปสรรคทางการเงินอีกอย่างหนึ่งระหว่างใครสักคนกับสิ่งที่เขารัก",
+    "ด้วยเหตุนี้ Ballet with S. จึงเปิดให้ใช้ฟรีอย่างสมบูรณ์และไม่มีโฆษณา เป็นมุมเล็ก ๆ ที่สงบของโลก ซึ่งเราสามารถเรียนรู้ได้โดยไม่มีสิ่งรบกวน ไม่ว่าสถานะทางการเงินหรือภาษาที่เราใช้จะเป็นอย่างไร",
+    "แพลตฟอร์มนี้มีจุดประสงค์เพื่อเสริมการเรียนบัลเลต์กับผู้สอนมืออาชีพ ไม่ใช่เพื่อทดแทนการเรียนดังกล่าว",
+    "ไม่ว่าคุณจะอยู่ในช่วงใดของเส้นทางบัลเลต์ กำลังก้าวเดินเป็นครั้งแรกหรือค้นพบความฝันในวัยเด็กอีกครั้ง ฉันหวังว่าที่นี่จะทำให้คุณรู้สึกได้รับการต้อนรับ มีกำลังใจ และมีแรงบันดาลใจที่จะก้าวต่อไป",
+    "เราไม่จำเป็นต้องสมบูรณ์แบบเพื่อเป็นส่วนหนึ่งของที่นี่ เพียงแค่รักในสิ่งที่เราทำก็เพียงพอแล้ว",
+    "เรากำลังเรียนรู้ไปด้วยกัน"
+  ],
+
+  vi: [
+    "Về tôi",
+    "Trái tim đằng sau Ballet with S.",
+    "Hành trình ballet của tôi bắt đầu vào năm 2025.",
+    "Tôi là một học viên ballet trưởng thành, vẫn đang ở trình độ nhập môn, với tình yêu sâu sắc dành cho ballet cổ điển, những truyền thống, tính âm nhạc, kỷ luật và nghệ thuật của bộ môn này.",
+    "Tôi không phải là vũ công chuyên nghiệp hay giáo viên ballet có chuyên môn được chứng nhận. Cũng như nhiều bạn, tôi vẫn đang học hỏi, mắc lỗi, khám phá những động tác mới và vui mừng trước những thành tựu nhỏ trên hành trình của mình.",
+    "Ballet with S. ra đời từ những trải nghiệm của tôi với tư cách là một học viên và mong muốn tạo nên một không gian đẹp đẽ, ngăn nắp, thân thiện, dành riêng cho ballet cổ điển.",
+    "Thay vì chờ đến khi thành thạo bộ môn nghệ thuật này, tôi quyết định xây dựng một điều gì đó có thể trưởng thành cùng mình.",
+    "Vì sao Ballet with S. miễn phí",
+    "Ballet vốn là một niềm đam mê tốn kém. Từ các lớp học, giày múa, trang phục, dụng cụ đến chi phí đi lại, việc theo đuổi đam mê có thể đòi hỏi một khoản chi phí đáng kể.",
+    "Tôi chưa bao giờ muốn studio nhỏ này trở thành một rào cản tài chính nữa giữa một người và điều họ yêu thích.",
+    "Đó là lý do Ballet with S. hoàn toàn miễn phí và không có quảng cáo. Một góc nhỏ yên bình của thế giới, nơi chúng ta có thể học tập mà không bị phân tâm, bất kể hoàn cảnh tài chính hay ngôn ngữ chúng ta sử dụng.",
+    "Nền tảng này được tạo ra để bổ trợ cho việc đào tạo ballet chuyên nghiệp, chứ không bao giờ thay thế nó.",
+    "Dù bạn đang ở đâu trên hành trình ballet, dù mới bước những bước đầu tiên hay đang tìm lại giấc mơ thời thơ ấu, tôi hy vọng bạn sẽ tìm thấy ở đây sự chào đón, động viên và nguồn cảm hứng để tiếp tục.",
+    "Chúng ta không cần phải hoàn hảo để thuộc về nơi này. Chỉ cần yêu những gì mình làm.",
+    "Chúng ta đang học cùng nhau."
+  ],
+
+  id: [
+    "Tentang saya",
+    "Hati di balik Ballet with S.",
+    "Perjalanan balet saya dimulai pada tahun 2025.",
+    "Saya adalah seorang pelajar balet dewasa yang masih berada di tingkat pemula, dengan kecintaan yang mendalam terhadap balet klasik, tradisi, musikalitas, disiplin, dan nilai seninya.",
+    "Saya bukan penari profesional ataupun pengajar balet yang berkualifikasi. Seperti banyak dari kalian, saya masih belajar, melakukan kesalahan, menemukan gerakan baru, dan merayakan pencapaian-pencapaian kecil sepanjang perjalanan.",
+    "Ballet with S. lahir dari pengalaman saya sendiri sebagai pelajar dan keinginan untuk menciptakan ruang yang indah, tertata, dan ramah, yang sepenuhnya didedikasikan untuk balet klasik.",
+    "Alih-alih menunggu hingga saya menguasai seni ini, saya memutuskan untuk membangun sesuatu yang dapat tumbuh bersama saya.",
+    "Mengapa Ballet with S. gratis",
+    "Balet sudah merupakan kegiatan yang membutuhkan biaya besar. Mulai dari kelas, sepatu, pakaian, perlengkapan hingga transportasi, mengikuti kecintaan kita dapat memerlukan biaya yang cukup besar.",
+    "Saya tidak pernah ingin studio kecil ini menjadi hambatan finansial tambahan antara seseorang dan sesuatu yang dicintainya.",
+    "Itulah sebabnya Ballet with S. sepenuhnya gratis dan bebas iklan. Sebuah sudut kecil yang tenang di dunia, tempat kita dapat belajar tanpa gangguan, terlepas dari kondisi keuangan atau bahasa yang kita gunakan.",
+    "Platform ini dimaksudkan untuk melengkapi pengajaran balet profesional, bukan untuk menggantikannya.",
+    "Di mana pun kalian berada dalam perjalanan balet, baik sedang mengambil langkah pertama maupun menemukan kembali impian masa kecil, saya berharap kalian menemukan sesuatu di sini yang membuat kalian merasa diterima, didukung, dan terinspirasi untuk terus melangkah.",
+    "Kita tidak harus sempurna untuk menjadi bagian dari tempat ini. Kita hanya perlu mencintai apa yang kita lakukan.",
+    "Kita belajar bersama."
+  ]
+});
+
+Object.entries(aboutTranslations).forEach(([code, values]) => {
+  if (!translations[code]) translations[code] = {};
+
+  aboutKeys.forEach((key, index) => {
+    translations[code][key] = values[index];
+  });
+});
   let currentLanguage = "en";
 
   try {
