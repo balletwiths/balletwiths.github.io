@@ -2344,6 +2344,10 @@ function showPage(id, updateUrl = true) {
  }
 }
  function showPortalDisclaimer() {
+  try {
+    if (localStorage.getItem('balletHidePortalDisclaimer') === 'true') return;
+  } catch (error) {}
+
   if (document.getElementById('portalDisclaimer')) return;
 
   const source = document.getElementById('trainingDisclaimer');
@@ -2365,7 +2369,40 @@ function showPage(id, updateUrl = true) {
   button.textContent = 'I understand';
   button.dataset.i18n = 'iUnderstand';
 
+  const label = document.createElement('label');
+  label.style.cssText = `
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: var(--burgundy);
+    cursor: pointer;
+  `;
+
+  const checkbox = document.createElement('input');
+  checkbox.type = 'checkbox';
+  checkbox.style.cssText = `
+    accent-color: var(--burgundy);
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  `;
+
+  const checkboxText = document.createElement('span');
+  checkboxText.textContent = "Don't show again";
+  checkboxText.dataset.i18n = 'dontShowAgain';
+
+  label.append(checkbox, checkboxText);
+
   button.addEventListener('click', () => {
+    if (checkbox.checked) {
+      try {
+        localStorage.setItem('balletHidePortalDisclaimer', 'true');
+      } catch (error) {}
+    }
     dialog.close();
   });
 
@@ -2377,12 +2414,21 @@ function showPage(id, updateUrl = true) {
     dialog.remove();
   });
 
-  dialog.append(title, message, button);
+  dialog.append(title, message, button, label);
   document.body.appendChild(dialog);
 
-  window.BalletLanguage?.applyLanguage();
+  const translatePopup = () => {
+    window.BalletLanguage?.applyLanguage();
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', translatePopup, { once: true });
+  } else {
+    translatePopup();
+  }
+
   dialog.showModal();
- }
+}
 function returnToPreviousPage() {
   if (history.state && history.state.balletNavigation) {
     history.back();
