@@ -27,8 +27,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 55vh;
-  padding: 30px 20px;
+  box-sizing: border-box;
+  min-height: 100dvh;
+  padding: 20px;
 }
 #about {
   font-family: 'Cormorant Garamond', serif;
@@ -1791,9 +1792,11 @@ html[data-ornament="pointe-shoes"] .tile::after {
 </section>
 <section id="entrance" class="page active">
 
-  <button class="swan-portal"
-          onclick="enterSwanPortal(this)">
-
+  <<button class="swan-portal"
+        type="button"
+        aria-label="Explore"
+        data-i18n-aria="explore"
+        onclick="enterSwanPortal(this)">
     <div class="portal-scene">
 
       <div class="portal-halo"></div>
@@ -3099,9 +3102,12 @@ html.portal-locked body {
   overflow: hidden;
   overscroll-behavior: none;
 }
- html.portal-locked footer {
+html.portal-locked header,
+html.portal-locked footer,
+html.portal-locked .portal-label {
   display: none !important;
- }
+}
+
  #portalDisclaimer {
   box-sizing: border-box;
   width: 90%;
