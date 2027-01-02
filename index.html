@@ -2335,7 +2335,54 @@ function showPage(id, updateUrl = true) {
   }
 
   window.scrollTo(0, 0);
+ document.documentElement.classList.toggle(
+  'portal-locked',
+  id === 'entrance'
+);
+ if (id === 'entrance') {
+  showPortalDisclaimer();
+ }
 }
+ function showPortalDisclaimer() {
+  if (document.getElementById('portalDisclaimer')) return;
+
+  const source = document.getElementById('trainingDisclaimer');
+  if (!source) return;
+
+  const dialog = document.createElement('dialog');
+  dialog.id = 'portalDisclaimer';
+  dialog.setAttribute('aria-labelledby', 'portalDisclaimerTitle');
+
+  const title = source.querySelector('h4').cloneNode(true);
+  title.id = 'portalDisclaimerTitle';
+  title.removeAttribute('style');
+
+  const message = source.querySelector('p').cloneNode(true);
+  message.removeAttribute('style');
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = 'I understand';
+  button.dataset.i18n = 'iUnderstand';
+
+  button.addEventListener('click', () => {
+    dialog.close();
+  });
+
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+  });
+
+  dialog.addEventListener('close', () => {
+    dialog.remove();
+  });
+
+  dialog.append(title, message, button);
+  document.body.appendChild(dialog);
+
+  window.BalletLanguage?.applyLanguage();
+  dialog.showModal();
+ }
 function returnToPreviousPage() {
   if (history.state && history.state.balletNavigation) {
     history.back();
@@ -2379,6 +2426,59 @@ showPage(location.hash.slice(1) || 'entrance', false);
   padding:16px;
   margin:12px 0;
   border-radius:12px;
+}
+ html.portal-locked,
+html.portal-locked body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+ html.portal-locked footer {
+  display: none !important;
+ }
+ #portalDisclaimer {
+  box-sizing: border-box;
+  width: 90%;
+  max-width: 440px;
+  max-height: 85dvh;
+  overflow-y: auto;
+  margin: auto;
+  padding: 28px 24px;
+  background: var(--ivory);
+  color: var(--burgundy);
+  border: 6px double var(--burgundy);
+  border-radius: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  text-align: center;
+}
+
+#portalDisclaimer::backdrop {
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(5px);
+}
+
+#portalDisclaimer h4 {
+  font-size: 28px;
+  font-weight: 600;
+  font-style: italic;
+  margin: 0 0 18px;
+}
+
+#portalDisclaimer p {
+  font-size: 19px;
+  line-height: 1.5;
+  margin: 0 0 24px;
+}
+
+#portalDisclaimer button {
+  font-family: inherit;
+  font-size: 20px;
+  background: var(--burgundy);
+  color: var(--ivory);
+  border: none;
+  border-radius: 8px;
+  padding: 12px 26px;
+  cursor: pointer;
 }
 </style>
 
