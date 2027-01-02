@@ -87,3 +87,257 @@ signInForm.addEventListener("submit", async (event) => {
     signInButton.disabled = false;
   }
 });
+
+// ACCOUNT NAVIGATION
+
+const accountSignIn = document.getElementById("accountSignIn");
+const accountRegister = document.getElementById("accountRegister");
+const accountVerification = document.getElementById("accountVerification");
+
+function showAccountView(view) {
+  accountSignIn.hidden = view !== "signin";
+  accountRegister.hidden = view !== "register";
+  accountVerification.hidden = view !== "verify";
+
+  accountMessage.textContent = "";
+}
+
+document.getElementById("createAccountButton")
+  .addEventListener("click", () => {
+    showAccountView("register");
+  });
+
+document.getElementById("registerBackButton")
+  .addEventListener("click", () => {
+    showAccountView("signin");
+  });
+
+document.getElementById("verificationBackButton")
+  .addEventListener("click", () => {
+    showAccountView("signin");
+  });
+
+// REGISTRATION PASSWORD VISIBILITY
+
+function connectPasswordToggle(inputId, buttonId) {
+  const input = document.getElementById(inputId);
+  const button = document.getElementById(buttonId);
+  const originalIcon = button.innerHTML;
+
+  button.addEventListener("click", () => {
+    const reveal = input.type === "password";
+
+    input.type = reveal ? "text" : "password";
+
+    button.setAttribute(
+      "aria-label",
+      reveal ? "Hide password" : "Show password"
+    );
+
+    button.setAttribute(
+      "data-i18n-aria",
+      reveal ? "hidePassword" : "showPassword"
+    );
+
+    button.innerHTML = reveal
+      ? originalIcon.replace(
+          "</svg>",
+          '<path d="M3 3L21 21"/></svg>'
+        )
+      : originalIcon;
+  });
+}
+
+connectPasswordToggle(
+  "registerPassword",
+  "toggleRegisterPassword"
+);
+
+connectPasswordToggle(
+  "confirmRegisterPassword",
+  "toggleConfirmPassword"
+);
+
+// REGISTRATION AND EMAIL VERIFICATION
+
+const registerForm =
+  document.getElementById("registerForm");
+
+const verificationForm =
+  document.getElementById("verificationForm");
+
+const verificationCode =
+  document.getElementById("verificationCode");
+
+const registerSubmitButton =
+  registerForm.querySelector('button[type="submit"]');
+
+const verifySubmitButton =
+  verificationForm.querySelector('button[type="submit"]');
+
+const resendVerificationButton =
+  document.getElementById("resendVerificationButton");
+
+let pendingVerificationEmail = "";
+let registrationBusy = false;
+let verificationBusy = false;
+
+function updateRegistrationButton() {
+  registerSubmitButton.disabled =
+    registrationBusy || !registerForm.checkValidity();
+}
+
+registerForm.addEventListener("input", updateRegistrationButton);
+
+updateRegistrationButton();
+
+registerForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (registrationBusy) return;
+
+  const email =
+    document.getElementById("registerEmail").value.trim();
+
+  const password =
+    document.getElementById("registerPassword").value;
+
+  const confirmPassword =
+    document.getElementById("confirmRegisterPassword").value;
+
+  if (password !== confirmPassword) {
+    accountMessage.textContent =
+      "Your passwords do not match.";
+    return;
+  }
+
+  registrationBusy = true;
+  updateRegistrationButton();
+
+  accountMessage.textContent =
+    "Creating your studio account...";
+
+  try {
+    const { data, error } =
+      await supabaseClient.auth.signUp({
+        email,
+        password
+      });
+
+    if (error) {
+      accountMessage.textContent = error.message;
+      return;
+    }
+
+    registerForm.reset();
+
+    if (data.session) {
+      showAccountView("signin");
+      accountMessage.textContent =
+        "Your studio account has been created.";
+      return;
+    }
+
+    pendingVerificationEmail = email;
+
+    document.getElementById("verificationEmail")
+      .textContent = email;
+
+    verificationForm.reset();
+    verifySubmitButton.disabled = true;
+
+    showAccountView("verify");
+
+    accountMessage.textContent =
+      "Please check your email for your verification code.";
+
+  } catch (error) {
+    accountMessage.textContent =
+      "Unable to connect. Please try again.";
+  } finally {
+    registrationBusy = false;
+    updateRegistrationButton();
+  }
+});
+
+// VERIFY SIX-DIGIT CODE
+
+verificationCode.addEventListener("input", () => {
+  verificationCode.value =
+    verificationCode.value.replace(/\D/g, "").slice(0, 6);
+
+  verifySubmitButton.disabled =
+    verificationBusy || verificationCode.value.length !== 6;
+});
+
+verificationForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (verificationBusy || !pendingVerificationEmail) return;
+
+  verificationBusy = true;
+  verifySubmitButton.disabled = true;
+
+  accountMessage.textContent =
+    "Verifying your email address...";
+
+  try {
+    const { error } =
+      await supabaseClient.auth.verifyOtp({
+        email: pendingVerificationEmail,
+        token: verificationCode.value,
+        type: "email"
+      });
+
+    if (error) {
+      accountMessage.textContent =
+        "Invalid or expired code. Please try again.";
+      return;
+    }
+
+    pendingVerificationEmail = "";
+    verificationForm.reset();
+
+    showAccountView("signin");
+
+    accountMessage.textContent =
+      "Your email has been verified. Welcome to our studio!";
+
+  } catch (error) {
+    accountMessage.textContent =
+      "Unable to connect. Please try again.";
+  } finally {
+    verificationBusy = false;
+    verifySubmitButton.disabled =
+      verificationCode.value.length !== 6;
+  }
+});
+
+// RESEND VERIFICATION CODE
+
+resendVerificationButton.addEventListener("click", async () => {
+  if (!pendingVerificationEmail) return;
+
+  resendVerificationButton.disabled = true;
+
+  accountMessage.textContent =
+    "Sending a new verification code...";
+
+  try {
+    const { error } =
+      await supabaseClient.auth.resend({
+        type: "signup",
+        email: pendingVerificationEmail
+      });
+
+    accountMessage.textContent = error
+      ? "Unable to resend the code. Please wait and try again."
+      : "A new verification code has been sent.";
+
+  } catch (error) {
+    accountMessage.textContent =
+      "Unable to connect. Please try again.";
+  } finally {
+    resendVerificationButton.disabled = false;
+  }
+});
