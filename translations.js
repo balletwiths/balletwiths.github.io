@@ -1362,7 +1362,30 @@ Object.entries(touchEffectsTranslations).forEach(([code, labels]) => {
     touchEffectsBoth: labels[4]
   });
 });
+const portalDisclaimerTranslations = {
+  en: "I understand",
+  de: "Ich verstehe",
+  es: "Entiendo",
+  fr: "Je comprends",
+  it: "Ho capito",
+  nl: "Ik begrijp het",
+  pl: "Rozumiem",
+  pt: "Compreendo",
+  tr: "Anladım",
+  ru: "Понятно",
+  uk: "Зрозуміло",
+  ar: "فهمت",
+  zh: "我明白了",
+  ja: "理解しました",
+  ko: "이해했습니다",
+  hi: "मैं समझ गया/गई",
+  th: "เข้าใจแล้ว"
+};
 
+Object.entries(portalDisclaimerTranslations).forEach(([code, label]) => {
+  if (!translations[code]) translations[code] = {};
+  translations[code].iUnderstand = label;
+});
   let currentLanguage = "en";
 
   try {
