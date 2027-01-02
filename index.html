@@ -55,7 +55,7 @@
 
 #about .about-letter h3 {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 30px;
+font-size: clamp(16px, 5vw, 26px);
   font-weight: 600;
   color: var(--burgundy);
   line-height: 1.25;
@@ -1715,7 +1715,15 @@ html[data-ornament="pointe-shoes"] .tile::after {
     </p>
 
     <p class="about-signature">
-      Yours, S.
+  <span role="img" aria-label="Yours, S."
+    style="display:inline-block;
+    width:100%;
+    max-width:180px;
+    height:85px;
+    background:var(--burgundy);
+    mask:url('yours-s.burgundy.png') center / contain no-repeat;
+    -webkit-mask:url('yours-s.burgundy.png') center / contain no-repeat;">
+  </span>
     </p>
 
   </div>
