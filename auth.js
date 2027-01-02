@@ -6,3 +6,17 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+
+async function testSupabaseConnection() {
+  try {
+    const { error } = await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    console.log("Ballet with S. authentication initialized.");
+  } catch (error) {
+    console.error("Authentication error:", error.message);
+  }
+}
+
+testSupabaseConnection();
