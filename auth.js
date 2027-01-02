@@ -183,8 +183,55 @@ let registrationBusy = false;
 let verificationBusy = false;
 
 function updateRegistrationButton() {
+  const passwordInput =
+    document.getElementById("registerPassword");
+
+  const confirmInput =
+    document.getElementById("confirmRegisterPassword");
+
+  const password = passwordInput.value;
+  const confirmation = confirmInput.value;
+
+  const longEnough = password.length >= 8;
+  const passwordsMatch =
+    password === confirmation && confirmation.length > 0;
+
+  confirmInput.setCustomValidity(
+    confirmation && !passwordsMatch
+      ? "Passwords do not match."
+      : ""
+  );
+  const matchStatus =
+    document.getElementById("passwordMatchStatus");
+
+  const matchText =
+    document.getElementById("passwordMatchText");
+
+  const heartCrack =
+    document.getElementById("passwordHeartCrack");
+
+  if (confirmation.length === 0) {
+    matchStatus.style.display = "none";
+    matchText.textContent = "";
+  } else {
+    matchStatus.style.display = "flex";
+
+    matchStatus.style.color =
+      passwordsMatch ? "#548064" : "#b44d59";
+
+    heartCrack.style.display =
+      passwordsMatch ? "none" : "inline";
+
+    matchText.textContent =
+      passwordsMatch
+        ? "Passwords match."
+        : "Passwords do not match.";
+  }
   registerSubmitButton.disabled =
-    registrationBusy || !registerForm.checkValidity();
+    registrationBusy ||
+    !registerForm.checkValidity() ||
+    !longEnough ||
+    !passwordsMatch;
 }
 
 registerForm.addEventListener("input", updateRegistrationButton);
