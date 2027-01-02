@@ -48,6 +48,8 @@ const signInForm = document.getElementById("signInForm");
 const accountMessage = document.getElementById("accountMessage");
 const signInButton = signInForm.querySelector('button[type="submit"]');
 
+signInButton.before(accountMessage);
+
 signInButton.disabled = false;
 
 signInForm.addEventListener("submit", async (event) => {
@@ -77,8 +79,7 @@ signInForm.addEventListener("submit", async (event) => {
       toggleSignInPassword.click();
     }
 
-    accountMessage.textContent =
-      "Welcome back! You are now signed in.";
+    showPage("home");
 
   } catch (error) {
     accountMessage.textContent =
@@ -98,6 +99,18 @@ function showAccountView(view) {
   accountSignIn.hidden = view !== "signin";
   accountRegister.hidden = view !== "register";
   accountVerification.hidden = view !== "verify";
+
+  const activeForm = {
+    signin: signInForm,
+    register: document.getElementById("registerForm"),
+    verify: document.getElementById("verificationForm")
+  }[view];
+
+  const submitButton = activeForm?.querySelector('button[type="submit"]');
+
+  if (submitButton) {
+    submitButton.before(accountMessage);
+  }
 
   accountMessage.textContent = "";
 }
