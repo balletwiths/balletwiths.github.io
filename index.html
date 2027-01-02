@@ -2418,14 +2418,19 @@ function showPage(id, updateUrl = true) {
   document.body.appendChild(dialog);
 
   const translatePopup = () => {
-    window.BalletLanguage?.applyLanguage();
-  };
+  const language = window.BalletLanguage;
+  if (!language) return;
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', translatePopup, { once: true });
-  } else {
-    translatePopup();
-  }
+  dialog.querySelectorAll('[data-i18n]').forEach(element => {
+    element.textContent = language.translate(element.dataset.i18n);
+  });
+};
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', translatePopup, { once: true });
+} else {
+  translatePopup();
+}
 
   dialog.showModal();
 }
