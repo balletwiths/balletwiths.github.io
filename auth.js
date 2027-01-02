@@ -216,16 +216,22 @@ function updateRegistrationButton() {
   } else {
     matchStatus.style.display = "flex";
 
-    matchStatus.style.color =
-      passwordsMatch ? "#548064" : "#b44d59";
+        matchStatus.style.color =
+      !passwordsMatch
+        ? "#b44d59"
+        : longEnough
+          ? "#548064"
+          : "var(--burgundy)";
 
     heartCrack.style.display =
       passwordsMatch ? "none" : "inline";
 
     matchText.textContent =
-      passwordsMatch
-        ? "Passwords match."
-        : "Passwords do not match.";
+      !passwordsMatch
+        ? "Passwords do not match."
+        : longEnough
+          ? "Passwords match."
+          : "Passwords match, but are too short.";
   }
   registerSubmitButton.disabled =
     registrationBusy ||
