@@ -1386,6 +1386,30 @@ Object.entries(portalDisclaimerTranslations).forEach(([code, label]) => {
   if (!translations[code]) translations[code] = {};
   translations[code].iUnderstand = label;
 });
+  const dontShowAgainTranslations = {
+  en: "Don't show again",
+  de: "Nicht mehr anzeigen",
+  es: "No volver a mostrar",
+  fr: "Ne plus afficher",
+  it: "Non mostrare più",
+  nl: "Niet meer weergeven",
+  pl: "Nie pokazuj ponownie",
+  pt: "Não mostrar novamente",
+  tr: "Bir daha gösterme",
+  ru: "Больше не показывать",
+  uk: "Більше не показувати",
+  ar: "عدم العرض مرة أخرى",
+  zh: "不再显示",
+  ja: "今後表示しない",
+  ko: "다시 표시하지 않기",
+  hi: "दोबारा न दिखाएँ",
+  th: "ไม่ต้องแสดงอีก"
+};
+
+Object.entries(dontShowAgainTranslations).forEach(([code, label]) => {
+  if (!translations[code]) translations[code] = {};
+  translations[code].dontShowAgain = label;
+});
   let currentLanguage = "en";
 
   try {
